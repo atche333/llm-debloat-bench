@@ -1,0 +1,2875 @@
+[
+{
+"kind": "function",
+"function": "bkm_scale___0",
+"lines": [
+609,
+612,
+613,
+614,
+616,
+617
+],
+"id": "mkdir-0000",
+"start": 609,
+"end": 617
+},
+{
+"kind": "function",
+"function": "bkm_scale_by_power___0",
+"lines": [
+620,
+627,
+630,
+631,
+632,
+633,
+634,
+637,
+638,
+643,
+644
+],
+"id": "mkdir-0001",
+"start": 620,
+"end": 644
+},
+{
+"kind": "stretch",
+"function": "xstrtoul",
+"lines": [
+670,
+678
+],
+"id": "mkdir-0002",
+"start": 670,
+"end": 678
+},
+{
+"kind": "stretch",
+"function": "xstrtoul",
+"lines": [
+685
+],
+"id": "mkdir-0003",
+"start": 685,
+"end": 685
+},
+{
+"kind": "stretch",
+"function": "xstrtoul",
+"lines": [
+697
+],
+"id": "mkdir-0004",
+"start": 697,
+"end": 697
+},
+{
+"kind": "stretch",
+"function": "xstrtoul",
+"lines": [
+703
+],
+"id": "mkdir-0005",
+"start": 703,
+"end": 703
+},
+{
+"kind": "stretch",
+"function": "xstrtoul",
+"lines": [
+712,
+713,
+715,
+717,
+718,
+720,
+723,
+726
+],
+"id": "mkdir-0006",
+"start": 712,
+"end": 726
+},
+{
+"kind": "stretch",
+"function": "xstrtoul",
+"lines": [
+732,
+734,
+735,
+737
+],
+"id": "mkdir-0007",
+"start": 732,
+"end": 737
+},
+{
+"kind": "stretch",
+"function": "xstrtoul",
+"lines": [
+741,
+742
+],
+"id": "mkdir-0008",
+"start": 741,
+"end": 742
+},
+{
+"kind": "stretch",
+"function": "xstrtoul",
+"lines": [
+746,
+747,
+748,
+750,
+751,
+752,
+754,
+755,
+756,
+757,
+759,
+760,
+762,
+763,
+765,
+766,
+767,
+768,
+770,
+771,
+772,
+773,
+774,
+775,
+777,
+778,
+780,
+781,
+783,
+784,
+786,
+787,
+789,
+790,
+792,
+793,
+795,
+796,
+798,
+799,
+801,
+802,
+804,
+805,
+807,
+808,
+810,
+811,
+813,
+814,
+816,
+817,
+819,
+820,
+822,
+823,
+825,
+826,
+827,
+828,
+829,
+830,
+831,
+832,
+833,
+834,
+835,
+836,
+837,
+838,
+839,
+840,
+841,
+842,
+843,
+844,
+845,
+846,
+847,
+848,
+849,
+850,
+851,
+852,
+853,
+854,
+855,
+856,
+857,
+858
+],
+"id": "mkdir-0009",
+"start": 746,
+"end": 858
+},
+{
+"kind": "function",
+"function": "xalloc_die",
+"lines": [
+925,
+929,
+931,
+935,
+936,
+937
+],
+"id": "mkdir-0010",
+"start": 925,
+"end": 937
+},
+{
+"kind": "function",
+"function": "xnmalloc_inline",
+"lines": [
+941,
+947,
+951,
+953,
+956,
+957,
+959,
+963
+],
+"id": "mkdir-0011",
+"start": 941,
+"end": 963
+},
+{
+"kind": "function",
+"function": "xmalloc",
+"lines": [
+966,
+970,
+971
+],
+"id": "mkdir-0012",
+"start": 966,
+"end": 971
+},
+{
+"kind": "function",
+"function": "xnrealloc_inline",
+"lines": [
+974,
+979,
+983,
+985,
+988,
+989,
+991,
+995
+],
+"id": "mkdir-0013",
+"start": 974,
+"end": 995
+},
+{
+"kind": "function",
+"function": "xrealloc",
+"lines": [
+998,
+1002,
+1003
+],
+"id": "mkdir-0014",
+"start": 998,
+"end": 1003
+},
+{
+"kind": "function",
+"function": "xgetcwd",
+"lines": [
+1010,
+1017,
+1018,
+1020,
+1022,
+1024,
+1026,
+1030
+],
+"id": "mkdir-0015",
+"start": 1010,
+"end": 1030
+},
+{
+"kind": "function",
+"function": "version_etc_va",
+"lines": [
+1048,
+1078,
+1079,
+1083,
+1084,
+1085,
+1086,
+1088,
+1092,
+1093,
+1095,
+1101,
+1105,
+1106,
+1108,
+1109,
+1111,
+1112,
+1114,
+1115,
+1117,
+1118,
+1120,
+1121,
+1123,
+1124,
+1126,
+1127,
+1129,
+1130,
+1132,
+1133,
+1135,
+1136,
+1137,
+1138,
+1139,
+1142,
+1143,
+1144,
+1145,
+1148,
+1149,
+1150,
+1151,
+1154,
+1155,
+1156,
+1157,
+1160,
+1161,
+1162,
+1163,
+1166,
+1167,
+1168,
+1169,
+1172,
+1173,
+1174,
+1175,
+1178,
+1179,
+1180,
+1181,
+1184,
+1185,
+1186,
+1187,
+1190,
+1191,
+1192,
+1194,
+1197,
+1198,
+1199,
+1200,
+1201,
+1203,
+1205,
+1208,
+1211
+],
+"id": "mkdir-0016",
+"start": 1048,
+"end": 1211
+},
+{
+"kind": "function",
+"function": "version_etc",
+"lines": [
+1214,
+1220,
+1221,
+1223
+],
+"id": "mkdir-0017",
+"start": 1214,
+"end": 1223
+},
+{
+"kind": "stretch",
+"function": "save_cwd",
+"lines": [
+1453
+],
+"id": "mkdir-0018",
+"start": 1453,
+"end": 1453
+},
+{
+"kind": "stretch",
+"function": "save_cwd",
+"lines": [
+1458,
+1460,
+1461
+],
+"id": "mkdir-0019",
+"start": 1458,
+"end": 1461
+},
+{
+"kind": "stretch",
+"function": "restore_cwd",
+"lines": [
+1478,
+1479
+],
+"id": "mkdir-0020",
+"start": 1478,
+"end": 1479
+},
+{
+"kind": "stretch",
+"function": "free_cwd",
+"lines": [
+1493
+],
+"id": "mkdir-0021",
+"start": 1493,
+"end": 1493
+},
+{
+"kind": "function",
+"function": "same_name",
+"lines": [
+1508,
+1536,
+1537,
+1538,
+1539,
+1540,
+1541,
+1542,
+1543,
+1545,
+1547,
+1550,
+1551,
+1553,
+1556,
+1558,
+1559,
+1560,
+1561,
+1563,
+1564,
+1566,
+1569,
+1571,
+1572,
+1577,
+1580,
+1582,
+1583,
+1586,
+1587,
+1588,
+1590,
+1593,
+1596,
+1597,
+1598,
+1601
+],
+"id": "mkdir-0022",
+"start": 1508,
+"end": 1601
+},
+{
+"kind": "function",
+"function": "set_char_quoting",
+"lines": [
+1650,
+1658,
+1659,
+1660,
+1662,
+1664,
+1665,
+1666,
+1667,
+1668
+],
+"id": "mkdir-0023",
+"start": 1650,
+"end": 1668
+},
+{
+"kind": "stretch",
+"function": "gettext_quote",
+"lines": [
+1683
+],
+"id": "mkdir-0024",
+"start": 1683,
+"end": 1683
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+1735
+],
+"id": "mkdir-0025",
+"start": 1735,
+"end": 1735
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+1738
+],
+"id": "mkdir-0026",
+"start": 1738,
+"end": 1738
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+1741
+],
+"id": "mkdir-0027",
+"start": 1741,
+"end": 1741
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+1746,
+1747,
+1749,
+1750,
+1752,
+1754,
+1755,
+1757,
+1758,
+1762,
+1763,
+1764,
+1765,
+1766,
+1767,
+1768,
+1769
+],
+"id": "mkdir-0028",
+"start": 1746,
+"end": 1769
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+1807,
+1809,
+1811,
+1812,
+1814,
+1815,
+1819,
+1820,
+1821,
+1822,
+1823,
+1824
+],
+"id": "mkdir-0029",
+"start": 1807,
+"end": 1824
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+1834
+],
+"id": "mkdir-0030",
+"start": 1834,
+"end": 1834
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+1849,
+1851,
+1852,
+1854,
+1855,
+1859
+],
+"id": "mkdir-0031",
+"start": 1849,
+"end": 1859
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+1866
+],
+"id": "mkdir-0032",
+"start": 1866,
+"end": 1866
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+1869
+],
+"id": "mkdir-0033",
+"start": 1869,
+"end": 1869
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+1872
+],
+"id": "mkdir-0034",
+"start": 1872,
+"end": 1872
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+1875
+],
+"id": "mkdir-0035",
+"start": 1875,
+"end": 1875
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+1878
+],
+"id": "mkdir-0036",
+"start": 1878,
+"end": 1878
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+1881
+],
+"id": "mkdir-0037",
+"start": 1881,
+"end": 1881
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+1884
+],
+"id": "mkdir-0038",
+"start": 1884,
+"end": 1884
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+1887
+],
+"id": "mkdir-0039",
+"start": 1887,
+"end": 1887
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+1890
+],
+"id": "mkdir-0040",
+"start": 1890,
+"end": 1890
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+1893
+],
+"id": "mkdir-0041",
+"start": 1893,
+"end": 1893
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+1896
+],
+"id": "mkdir-0042",
+"start": 1896,
+"end": 1896
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+1899
+],
+"id": "mkdir-0043",
+"start": 1899,
+"end": 1899
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+1902
+],
+"id": "mkdir-0044",
+"start": 1902,
+"end": 1902
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+1905
+],
+"id": "mkdir-0045",
+"start": 1905,
+"end": 1905
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+1908
+],
+"id": "mkdir-0046",
+"start": 1908,
+"end": 1908
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+1911
+],
+"id": "mkdir-0047",
+"start": 1911,
+"end": 1911
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+1914
+],
+"id": "mkdir-0048",
+"start": 1914,
+"end": 1914
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+1917
+],
+"id": "mkdir-0049",
+"start": 1917,
+"end": 1917
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+1920
+],
+"id": "mkdir-0050",
+"start": 1920,
+"end": 1920
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+1923
+],
+"id": "mkdir-0051",
+"start": 1923,
+"end": 1923
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+1926
+],
+"id": "mkdir-0052",
+"start": 1926,
+"end": 1926
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+1929
+],
+"id": "mkdir-0053",
+"start": 1929,
+"end": 1929
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+1932
+],
+"id": "mkdir-0054",
+"start": 1932,
+"end": 1932
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+1935
+],
+"id": "mkdir-0055",
+"start": 1935,
+"end": 1935
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+1938
+],
+"id": "mkdir-0056",
+"start": 1938,
+"end": 1938
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+1941
+],
+"id": "mkdir-0057",
+"start": 1941,
+"end": 1941
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+1944
+],
+"id": "mkdir-0058",
+"start": 1944,
+"end": 1944
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+1947
+],
+"id": "mkdir-0059",
+"start": 1947,
+"end": 1947
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+1950
+],
+"id": "mkdir-0060",
+"start": 1950,
+"end": 1950
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+1953
+],
+"id": "mkdir-0061",
+"start": 1953,
+"end": 1953
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+1956
+],
+"id": "mkdir-0062",
+"start": 1956,
+"end": 1956
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+1959
+],
+"id": "mkdir-0063",
+"start": 1959,
+"end": 1959
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+1962
+],
+"id": "mkdir-0064",
+"start": 1962,
+"end": 1962
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+1965
+],
+"id": "mkdir-0065",
+"start": 1965,
+"end": 1965
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+1968
+],
+"id": "mkdir-0066",
+"start": 1968,
+"end": 1968
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+1971
+],
+"id": "mkdir-0067",
+"start": 1971,
+"end": 1971
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+1974
+],
+"id": "mkdir-0068",
+"start": 1974,
+"end": 1974
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+1977
+],
+"id": "mkdir-0069",
+"start": 1977,
+"end": 1977
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+1980
+],
+"id": "mkdir-0070",
+"start": 1980,
+"end": 1980
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+1983
+],
+"id": "mkdir-0071",
+"start": 1983,
+"end": 1983
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+1986
+],
+"id": "mkdir-0072",
+"start": 1986,
+"end": 1986
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+1989
+],
+"id": "mkdir-0073",
+"start": 1989,
+"end": 1989
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+1992
+],
+"id": "mkdir-0074",
+"start": 1992,
+"end": 1992
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+1995
+],
+"id": "mkdir-0075",
+"start": 1995,
+"end": 1995
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+1998
+],
+"id": "mkdir-0076",
+"start": 1998,
+"end": 1998
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+2001
+],
+"id": "mkdir-0077",
+"start": 2001,
+"end": 2001
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+2004
+],
+"id": "mkdir-0078",
+"start": 2004,
+"end": 2004
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+2007
+],
+"id": "mkdir-0079",
+"start": 2007,
+"end": 2007
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+2010
+],
+"id": "mkdir-0080",
+"start": 2010,
+"end": 2010
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+2013
+],
+"id": "mkdir-0081",
+"start": 2013,
+"end": 2013
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+2016
+],
+"id": "mkdir-0082",
+"start": 2016,
+"end": 2016
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+2019
+],
+"id": "mkdir-0083",
+"start": 2019,
+"end": 2019
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+2025
+],
+"id": "mkdir-0084",
+"start": 2025,
+"end": 2025
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+2028
+],
+"id": "mkdir-0085",
+"start": 2028,
+"end": 2028
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+2031
+],
+"id": "mkdir-0086",
+"start": 2031,
+"end": 2031
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+2034
+],
+"id": "mkdir-0087",
+"start": 2034,
+"end": 2034
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+2037
+],
+"id": "mkdir-0088",
+"start": 2037,
+"end": 2037
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+2040
+],
+"id": "mkdir-0089",
+"start": 2040,
+"end": 2040
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+2043
+],
+"id": "mkdir-0090",
+"start": 2043,
+"end": 2043
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+2046
+],
+"id": "mkdir-0091",
+"start": 2046,
+"end": 2046
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+2049
+],
+"id": "mkdir-0092",
+"start": 2049,
+"end": 2049
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+2052
+],
+"id": "mkdir-0093",
+"start": 2052,
+"end": 2052
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+2055
+],
+"id": "mkdir-0094",
+"start": 2055,
+"end": 2055
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+2058
+],
+"id": "mkdir-0095",
+"start": 2058,
+"end": 2058
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+2061
+],
+"id": "mkdir-0096",
+"start": 2061,
+"end": 2061
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+2064
+],
+"id": "mkdir-0097",
+"start": 2064,
+"end": 2064
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+2067
+],
+"id": "mkdir-0098",
+"start": 2067,
+"end": 2067
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+2070
+],
+"id": "mkdir-0099",
+"start": 2070,
+"end": 2070
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+2073
+],
+"id": "mkdir-0100",
+"start": 2073,
+"end": 2073
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+2076
+],
+"id": "mkdir-0101",
+"start": 2076,
+"end": 2076
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+2079
+],
+"id": "mkdir-0102",
+"start": 2079,
+"end": 2079
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+2082
+],
+"id": "mkdir-0103",
+"start": 2082,
+"end": 2082
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+2085
+],
+"id": "mkdir-0104",
+"start": 2085,
+"end": 2085
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+2088
+],
+"id": "mkdir-0105",
+"start": 2088,
+"end": 2088
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+2091
+],
+"id": "mkdir-0106",
+"start": 2091,
+"end": 2091
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+2094
+],
+"id": "mkdir-0107",
+"start": 2094,
+"end": 2094
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+2097
+],
+"id": "mkdir-0108",
+"start": 2097,
+"end": 2097
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+2100
+],
+"id": "mkdir-0109",
+"start": 2100,
+"end": 2100
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+2103
+],
+"id": "mkdir-0110",
+"start": 2103,
+"end": 2103
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+2106
+],
+"id": "mkdir-0111",
+"start": 2106,
+"end": 2106
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+2109
+],
+"id": "mkdir-0112",
+"start": 2109,
+"end": 2109
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+2112
+],
+"id": "mkdir-0113",
+"start": 2112,
+"end": 2112
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+2115
+],
+"id": "mkdir-0114",
+"start": 2115,
+"end": 2115
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+2118
+],
+"id": "mkdir-0115",
+"start": 2118,
+"end": 2118
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+2121
+],
+"id": "mkdir-0116",
+"start": 2121,
+"end": 2121
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+2124
+],
+"id": "mkdir-0117",
+"start": 2124,
+"end": 2124
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+2127
+],
+"id": "mkdir-0118",
+"start": 2127,
+"end": 2127
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+2130
+],
+"id": "mkdir-0119",
+"start": 2130,
+"end": 2130
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+2133
+],
+"id": "mkdir-0120",
+"start": 2133,
+"end": 2133
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+2136
+],
+"id": "mkdir-0121",
+"start": 2136,
+"end": 2136
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+2151
+],
+"id": "mkdir-0122",
+"start": 2151,
+"end": 2151
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+2156,
+2157,
+2159,
+2160,
+2162,
+2163,
+2165,
+2166,
+2168,
+2169,
+2171,
+2172,
+2173,
+2176,
+2178,
+2179,
+2181,
+2182,
+2186,
+2189,
+2191,
+2192,
+2194,
+2195,
+2199,
+2202,
+2204,
+2205,
+2207,
+2208,
+2212,
+2213,
+2215,
+2216,
+2217,
+2218,
+2220,
+2221,
+2223,
+2224,
+2225,
+2226,
+2227,
+2228,
+2229,
+2230,
+2232,
+2233,
+2235,
+2236,
+2238,
+2239,
+2241,
+2242,
+2244,
+2245,
+2247,
+2248,
+2250,
+2251,
+2253,
+2254,
+2256,
+2257,
+2258,
+2259,
+2262,
+2264,
+2265,
+2267,
+2268,
+2272,
+2275,
+2277,
+2278,
+2280,
+2281,
+2285,
+2288,
+2290,
+2291,
+2293,
+2294,
+2298,
+2299,
+2300,
+2303,
+2304,
+2305,
+2306,
+2307,
+2308,
+2309,
+2310,
+2311,
+2312,
+2313,
+2314,
+2315,
+2316,
+2317,
+2318,
+2319,
+2320,
+2321,
+2322,
+2323,
+2324,
+2325,
+2326,
+2327,
+2328,
+2329,
+2330,
+2331,
+2332,
+2333,
+2334,
+2336,
+2337,
+2338,
+2339,
+2341,
+2342,
+2343,
+2344,
+2346,
+2347,
+2348,
+2350,
+2351,
+2352,
+2353,
+2355,
+2356,
+2358,
+2359,
+2360,
+2361,
+2363,
+2365,
+2366,
+2368,
+2369,
+2373,
+2376,
+2378,
+2379,
+2381,
+2382,
+2386,
+2389,
+2391,
+2392,
+2394,
+2395,
+2399,
+2400,
+2401,
+2402,
+2403,
+2404
+],
+"id": "mkdir-0123",
+"start": 2156,
+"end": 2404
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+2407,
+2408,
+2410,
+2411,
+2412,
+2416,
+2417,
+2418,
+2420,
+2422,
+2427,
+2430,
+2431,
+2432,
+2434,
+2436,
+2437,
+2439,
+2440,
+2441,
+2443,
+2444,
+2447,
+2449,
+2450,
+2451,
+2454,
+2456,
+2460,
+2461,
+2463,
+2464,
+2465,
+2467,
+2471,
+2472,
+2473,
+2478,
+2480,
+2481,
+2483,
+2484,
+2485,
+2486,
+2489,
+2491,
+2492,
+2495,
+2497,
+2498,
+2500,
+2501,
+2505,
+2508,
+2510,
+2511,
+2513,
+2514,
+2518,
+2521,
+2523,
+2524,
+2526,
+2527,
+2531,
+2532,
+2535,
+2536,
+2540,
+2542,
+2543,
+2545,
+2546,
+2550,
+2551,
+2552,
+2556,
+2557,
+2561
+],
+"id": "mkdir-0124",
+"start": 2407,
+"end": 2561
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+2568,
+2570,
+2572,
+2574,
+2575,
+2577,
+2578,
+2582
+],
+"id": "mkdir-0125",
+"start": 2568,
+"end": 2582
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer_restyled",
+"lines": [
+2632,
+2633,
+2636
+],
+"id": "mkdir-0126",
+"start": 2632,
+"end": 2636
+},
+{
+"kind": "stretch",
+"function": "quotearg_buffer",
+"lines": [
+2653
+],
+"id": "mkdir-0127",
+"start": 2653,
+"end": 2653
+},
+{
+"kind": "stretch",
+"function": "quotearg_n_options",
+"lines": [
+2698
+],
+"id": "mkdir-0128",
+"start": 2698,
+"end": 2698
+},
+{
+"kind": "stretch",
+"function": "quotearg_n_options",
+"lines": [
+2702,
+2704,
+2708,
+2710,
+2713,
+2715,
+2716,
+2717,
+2722,
+2723,
+2724,
+2725,
+2726
+],
+"id": "mkdir-0129",
+"start": 2702,
+"end": 2726
+},
+{
+"kind": "stretch",
+"function": "quotearg_n_options",
+"lines": [
+2736,
+2737,
+2738,
+2740,
+2744,
+2745,
+2746,
+2747
+],
+"id": "mkdir-0130",
+"start": 2736,
+"end": 2747
+},
+{
+"kind": "function",
+"function": "quotearg_char",
+"lines": [
+2787,
+2794,
+2795,
+2796,
+2799
+],
+"id": "mkdir-0131",
+"start": 2787,
+"end": 2799
+},
+{
+"kind": "function",
+"function": "quotearg_colon",
+"lines": [
+2802,
+2806,
+2807
+],
+"id": "mkdir-0132",
+"start": 2802,
+"end": 2807
+},
+{
+"kind": "stretch",
+"function": "make_node_op_equals",
+"lines": [
+2864
+],
+"id": "mkdir-0133",
+"start": 2864,
+"end": 2864
+},
+{
+"kind": "stretch",
+"function": "mode_append_entry",
+"lines": [
+2885,
+2886
+],
+"id": "mkdir-0134",
+"start": 2885,
+"end": 2886
+},
+{
+"kind": "stretch",
+"function": "mode_compile",
+"lines": [
+3031
+],
+"id": "mkdir-0135",
+"start": 3031,
+"end": 3031
+},
+{
+"kind": "stretch",
+"function": "mode_compile",
+"lines": [
+3037,
+3038,
+3039,
+3043,
+3044,
+3045,
+3046,
+3047,
+3048,
+3051,
+3053,
+3054,
+3056,
+3057,
+3059,
+3060,
+3062,
+3063,
+3065,
+3066,
+3067,
+3068,
+3069,
+3070,
+3071,
+3072,
+3073,
+3074,
+3075,
+3076,
+3078,
+3079,
+3080,
+3081,
+3082,
+3087,
+3088,
+3089,
+3091,
+3092,
+3093,
+3097,
+3099,
+3100,
+3101,
+3102,
+3107,
+3108,
+3110,
+3112,
+3114,
+3116,
+3117,
+3118,
+3119,
+3120,
+3121,
+3123,
+3125,
+3127,
+3128,
+3130,
+3131,
+3133,
+3136,
+3137,
+3139,
+3140,
+3142,
+3144,
+3146,
+3147,
+3150,
+3151,
+3152,
+3153,
+3154,
+3158,
+3160,
+3161,
+3163,
+3164,
+3166,
+3167,
+3169,
+3170,
+3172,
+3173,
+3175,
+3176,
+3178,
+3179,
+3181,
+3182,
+3184,
+3185,
+3187,
+3188,
+3189,
+3190,
+3192,
+3193,
+3194,
+3195,
+3197,
+3198,
+3199,
+3200,
+3201,
+3202,
+3204,
+3205,
+3206,
+3207,
+3208,
+3209,
+3210,
+3211,
+3212,
+3213,
+3215,
+3216,
+3217,
+3218,
+3219,
+3220,
+3222,
+3223,
+3224,
+3225,
+3226,
+3227,
+3229,
+3230,
+3231,
+3232,
+3233,
+3234,
+3235,
+3240,
+3244,
+3245,
+3246,
+3251,
+3252,
+3253,
+3255,
+3256
+],
+"id": "mkdir-0136",
+"start": 3037,
+"end": 3256
+},
+{
+"kind": "stretch",
+"function": "mode_adjust",
+"lines": [
+3282,
+3283,
+3284,
+3285,
+3287,
+3289,
+3290,
+3292,
+3294,
+3295,
+3297,
+3299,
+3301,
+3302,
+3303,
+3305,
+3307,
+3308,
+3310,
+3312,
+3313,
+3315,
+3317,
+3319,
+3320,
+3322,
+3324,
+3325,
+3327,
+3329,
+3330,
+3332,
+3334,
+3337
+],
+"id": "mkdir-0137",
+"start": 3282,
+"end": 3337
+},
+{
+"kind": "stretch",
+"function": "mode_adjust",
+"lines": [
+3341,
+3342,
+3344
+],
+"id": "mkdir-0138",
+"start": 3341,
+"end": 3344
+},
+{
+"kind": "stretch",
+"function": "mode_adjust",
+"lines": [
+3352,
+3353,
+3355,
+3356,
+3358
+],
+"id": "mkdir-0139",
+"start": 3352,
+"end": 3358
+},
+{
+"kind": "stretch",
+"function": "mode_adjust",
+"lines": [
+3362,
+3363,
+3364,
+3365,
+3366,
+3367
+],
+"id": "mkdir-0140",
+"start": 3362,
+"end": 3367
+},
+{
+"kind": "function",
+"function": "mode_free",
+"lines": [
+3377,
+3383,
+3385,
+3386,
+3389,
+3390,
+3391,
+3396,
+3397
+],
+"id": "mkdir-0141",
+"start": 3377,
+"end": 3397
+},
+{
+"kind": "stretch",
+"function": "make_dir",
+"lines": [
+3482,
+3483,
+3484,
+3485
+],
+"id": "mkdir-0142",
+"start": 3482,
+"end": 3485
+},
+{
+"kind": "stretch",
+"function": "make_path",
+"lines": [
+3621,
+3622
+],
+"id": "mkdir-0143",
+"start": 3621,
+"end": 3622
+},
+{
+"kind": "stretch",
+"function": "make_path",
+"lines": [
+3625
+],
+"id": "mkdir-0144",
+"start": 3625,
+"end": 3625
+},
+{
+"kind": "stretch",
+"function": "make_path",
+"lines": [
+3628,
+3629,
+3630,
+3631,
+3633,
+3634
+],
+"id": "mkdir-0145",
+"start": 3628,
+"end": 3634
+},
+{
+"kind": "stretch",
+"function": "make_path",
+"lines": [
+3644
+],
+"id": "mkdir-0146",
+"start": 3644,
+"end": 3644
+},
+{
+"kind": "stretch",
+"function": "make_path",
+"lines": [
+3652,
+3654,
+3655
+],
+"id": "mkdir-0147",
+"start": 3652,
+"end": 3655
+},
+{
+"kind": "stretch",
+"function": "make_path",
+"lines": [
+3667
+],
+"id": "mkdir-0148",
+"start": 3667,
+"end": 3667
+},
+{
+"kind": "stretch",
+"function": "make_path",
+"lines": [
+3683
+],
+"id": "mkdir-0149",
+"start": 3683,
+"end": 3683
+},
+{
+"kind": "stretch",
+"function": "make_path",
+"lines": [
+3693,
+3694,
+3697,
+3699,
+3701,
+3703,
+3705,
+3706,
+3707,
+3709,
+3710,
+3711,
+3712,
+3713,
+3715,
+3717,
+3719,
+3723,
+3724,
+3728,
+3729
+],
+"id": "mkdir-0150",
+"start": 3693,
+"end": 3729
+},
+{
+"kind": "stretch",
+"function": "make_path",
+"lines": [
+3734,
+3735
+],
+"id": "mkdir-0151",
+"start": 3734,
+"end": 3735
+},
+{
+"kind": "stretch",
+"function": "make_path",
+"lines": [
+3739
+],
+"id": "mkdir-0152",
+"start": 3739,
+"end": 3739
+},
+{
+"kind": "stretch",
+"function": "make_path",
+"lines": [
+3742,
+3743,
+3745,
+3747,
+3749,
+3750,
+3751,
+3755,
+3756,
+3759,
+3761,
+3764,
+3766,
+3768,
+3769,
+3770,
+3772,
+3773,
+3774,
+3775,
+3776,
+3778,
+3780,
+3782,
+3786,
+3787,
+3791,
+3792
+],
+"id": "mkdir-0153",
+"start": 3742,
+"end": 3792
+},
+{
+"kind": "stretch",
+"function": "make_path",
+"lines": [
+3798,
+3799,
+3800,
+3801,
+3802
+],
+"id": "mkdir-0154",
+"start": 3798,
+"end": 3802
+},
+{
+"kind": "stretch",
+"function": "make_path",
+"lines": [
+3812,
+3813,
+3814,
+3815,
+3819,
+3820,
+3823,
+3825,
+3828,
+3830,
+3832,
+3833,
+3834,
+3836,
+3837,
+3838,
+3839,
+3840,
+3842,
+3844,
+3846,
+3850,
+3851,
+3855,
+3856
+],
+"id": "mkdir-0155",
+"start": 3812,
+"end": 3856
+},
+{
+"kind": "stretch",
+"function": "make_path",
+"lines": [
+3869
+],
+"id": "mkdir-0156",
+"start": 3869,
+"end": 3869
+},
+{
+"kind": "stretch",
+"function": "make_path",
+"lines": [
+3879
+],
+"id": "mkdir-0157",
+"start": 3879,
+"end": 3879
+},
+{
+"kind": "stretch",
+"function": "make_path",
+"lines": [
+3889,
+3890,
+3893,
+3895,
+3897,
+3899,
+3901,
+3902,
+3903,
+3905,
+3906,
+3907,
+3908,
+3909,
+3911,
+3913,
+3915,
+3919,
+3920,
+3924,
+3925
+],
+"id": "mkdir-0158",
+"start": 3889,
+"end": 3925
+},
+{
+"kind": "stretch",
+"function": "make_path",
+"lines": [
+3929,
+3930
+],
+"id": "mkdir-0159",
+"start": 3929,
+"end": 3930
+},
+{
+"kind": "stretch",
+"function": "make_path",
+"lines": [
+3934
+],
+"id": "mkdir-0160",
+"start": 3934,
+"end": 3934
+},
+{
+"kind": "stretch",
+"function": "make_path",
+"lines": [
+3937,
+3938,
+3940,
+3941,
+3942,
+3943,
+3944
+],
+"id": "mkdir-0161",
+"start": 3937,
+"end": 3944
+},
+{
+"kind": "stretch",
+"function": "make_path",
+"lines": [
+3951,
+3953,
+3955,
+3956,
+3957,
+3958,
+3959
+],
+"id": "mkdir-0162",
+"start": 3951,
+"end": 3959
+},
+{
+"kind": "stretch",
+"function": "make_path",
+"lines": [
+3973,
+3974,
+3976,
+3977,
+3978,
+3979,
+3980,
+3981,
+3983
+],
+"id": "mkdir-0163",
+"start": 3973,
+"end": 3983
+},
+{
+"kind": "stretch",
+"function": "make_path",
+"lines": [
+4001,
+4002,
+4004,
+4006,
+4007,
+4008,
+4009,
+4010,
+4013
+],
+"id": "mkdir-0164",
+"start": 4001,
+"end": 4013
+},
+{
+"kind": "stretch",
+"function": "make_path",
+"lines": [
+4022,
+4023,
+4024,
+4026
+],
+"id": "mkdir-0165",
+"start": 4022,
+"end": 4026
+},
+{
+"kind": "stretch",
+"function": "make_path",
+"lines": [
+4029,
+4030,
+4032,
+4033,
+4034,
+4036,
+4037,
+4038,
+4039,
+4040,
+4045,
+4046,
+4048,
+4049,
+4050,
+4051,
+4052
+],
+"id": "mkdir-0166",
+"start": 4029,
+"end": 4052
+},
+{
+"kind": "function",
+"function": "rpl_getcwd",
+"lines": [
+4438,
+4448,
+4449,
+4451,
+4452,
+4454,
+4455,
+4456,
+4458,
+4459,
+4460,
+4464,
+4465,
+4466,
+4468
+],
+"id": "mkdir-0167",
+"start": 4438,
+"end": 4468
+},
+{
+"kind": "function",
+"function": "rpl_free",
+"lines": [
+4486,
+4489,
+4491,
+4494
+],
+"id": "mkdir-0168",
+"start": 4486,
+"end": 4494
+},
+{
+"kind": "function",
+"function": "dir_len",
+"lines": [
+4513,
+4520,
+4521,
+4522,
+4526,
+4528,
+4529,
+4531,
+4532,
+4534,
+4538,
+4539,
+4540
+],
+"id": "mkdir-0169",
+"start": 4513,
+"end": 4540
+},
+{
+"kind": "function",
+"function": "dir_name",
+"lines": [
+4543,
+4553,
+4554,
+4555,
+4556,
+4557,
+4558,
+4561,
+4562,
+4563,
+4564,
+4566,
+4567
+],
+"id": "mkdir-0170",
+"start": 4543,
+"end": 4567
+},
+{
+"kind": "stretch",
+"function": "close_stdout",
+"lines": [
+4709
+],
+"id": "mkdir-0171",
+"start": 4709,
+"end": 4709
+},
+{
+"kind": "stretch",
+"function": "close_stdout",
+"lines": [
+4722,
+4723,
+4725,
+4726,
+4729,
+4731,
+4732,
+4734,
+4736,
+4737,
+4740,
+4743
+],
+"id": "mkdir-0172",
+"start": 4722,
+"end": 4743
+},
+{
+"kind": "stretch",
+"function": "base_name",
+"lines": [
+4781,
+4782,
+4784
+],
+"id": "mkdir-0173",
+"start": 4781,
+"end": 4784
+},
+{
+"kind": "stretch",
+"function": "base_len",
+"lines": [
+4810,
+4812,
+4813,
+4814
+],
+"id": "mkdir-0174",
+"start": 4810,
+"end": 4814
+},
+{
+"kind": "stretch",
+"function": "usage",
+"lines": [
+4892,
+4893,
+4895,
+4897,
+4899,
+4901,
+4903,
+4908,
+4910,
+4911,
+4914,
+4915,
+4917,
+4918
+],
+"id": "mkdir-0175",
+"start": 4892,
+"end": 4918
+},
+{
+"kind": "stretch",
+"function": "main",
+"lines": [
+4984
+],
+"id": "mkdir-0176",
+"start": 4984,
+"end": 4984
+},
+{
+"kind": "stretch",
+"function": "main",
+"lines": [
+4992,
+4993,
+4995,
+4996,
+4998,
+4999,
+5001,
+5002,
+5003
+],
+"id": "mkdir-0177",
+"start": 4992,
+"end": 5003
+},
+{
+"kind": "stretch",
+"function": "main",
+"lines": [
+5010,
+5011,
+5012,
+5014,
+5015,
+5016,
+5017,
+5018,
+5020,
+5023
+],
+"id": "mkdir-0178",
+"start": 5010,
+"end": 5023
+},
+{
+"kind": "stretch",
+"function": "main",
+"lines": [
+5059
+],
+"id": "mkdir-0179",
+"start": 5059,
+"end": 5059
+},
+{
+"kind": "stretch",
+"function": "main",
+"lines": [
+5088,
+5089,
+5090,
+5091
+],
+"id": "mkdir-0180",
+"start": 5088,
+"end": 5091
+},
+{
+"kind": "stretch",
+"function": "main",
+"lines": [
+5097
+],
+"id": "mkdir-0181",
+"start": 5097,
+"end": 5097
+},
+{
+"kind": "stretch",
+"function": "main",
+"lines": [
+5100,
+5101
+],
+"id": "mkdir-0182",
+"start": 5100,
+"end": 5101
+},
+{
+"kind": "stretch",
+"function": "main",
+"lines": [
+5114,
+5116,
+5117,
+5118
+],
+"id": "mkdir-0183",
+"start": 5114,
+"end": 5118
+}
+]

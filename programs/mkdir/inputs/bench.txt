@@ -1,0 +1,14 @@
+# ChiselBench desired() commands (mkdir-5.2.1/merged/test.sh)
+$BIN d1
+$BIN d1/d2
+$BIN -m 123124 d1/d2
+$BIN -m d1/d2
+$BIN -m 400 d1
+$BIN -m 555 d1
+$BIN -m 644 d1
+$BIN -m 610 d1
+$BIN -m 777 d1
+$BIN -p d1/d2
+$BIN -p d1/d2/d3/d4
+mkdir d1; $BIN -p d1
+mkdir d1; $BIN -p d1/d2

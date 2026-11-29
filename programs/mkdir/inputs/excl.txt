@@ -1,0 +1,11 @@
+# Excluded features only: -v/--verbose, --help, --version
+$BIN -v a
+$BIN --verbose a b
+$BIN -v -p a/b/c
+$BIN -v -m 700 a
+mkdir a; $BIN -v a
+$BIN --help
+$BIN --version
+$BIN --verb a
+@mem $BIN --help
+@mem $BIN --version

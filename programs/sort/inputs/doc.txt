@@ -1,0 +1,7 @@
+# Inputs derived from the sort man page, kept features only (the FIND step)
+printf 'b\na\nc\n' | $BIN
+printf 'b\na\n' > x; printf 'd\nc\n' > y; $BIN x y
+printf 'b\na\nb\n' | $BIN --unique --reverse
+printf 'b\na\nb\n' | $BIN --stable
+printf 'b\0a\0' | $BIN --zero-terminated
+printf 'b\na\n' > x; $BIN - x < x

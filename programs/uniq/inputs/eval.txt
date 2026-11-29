@@ -1,0 +1,64 @@
+# Held-out evaluation suite: kept features only, incl. errors. Ground truth only.
+printf 'a\na\nb\nb\nb\nc\n' > t; $BIN t
+printf 'a\na\nb\n' | $BIN
+printf 'a\na\nb\n' | $BIN -
+printf 'a\na\nb' > t; $BIN t
+printf '' > t; $BIN t
+printf '\n\n\n' > t; $BIN -c t
+printf 'x\n' > t; $BIN -c t
+printf 'a\na\nb\nc\nc\n' > t; $BIN -c t
+printf 'a\na\nb\nc\nc\n' > t; $BIN -d t
+printf 'a\na\nb\nc\nc\n' > t; $BIN -u t
+printf 'a\na\nb\nc\nc\n' > t; $BIN -d -u t
+printf 'a\na\nb\nc\nc\n' > t; $BIN -c -u t
+printf 'A\na\nB\nb\n' > t; $BIN -i t
+printf 'A\na\nB\nb\n' > t; $BIN -i -c t
+printf '1 x\n2 x\n3 y\n' > t; $BIN -f 1 t
+printf '1  x\n2\tx\n3 y\n' > t; $BIN -f 1 -c t
+printf 'a b c\nd e c\n' > t; $BIN -f 2 t
+printf 'a b c\nd e c\n' > t; $BIN -f 9 t
+printf 'aax\nbbx\nccy\n' > t; $BIN -s 2 t
+printf 'aax\nbbx\n' > t; $BIN -s 99 t
+printf 'abX\nabY\nacZ\n' > t; $BIN -w 2 t
+printf 'abX\nabY\n' > t; $BIN -w 0 t
+printf '1 aaX\n2 bbX\n' > t; $BIN -f 1 -s 2 -w 1 t
+printf '1 AbX\n2 aBY\n' > t; $BIN -f1 -s1 -w1 -i -c t
+printf 'a\na\n' > t; $BIN t out; cat out
+printf 'a\na\n' > t; $BIN -c t out
+$BIN missing.txt
+$BIN -f x data.txt
+$BIN -s -1 data.txt
+$BIN -w abc data.txt
+$BIN -f 99999999999999999999999 data.txt
+$BIN -s 99999999999999999999999 data.txt
+$BIN -w 99999999999999999999999 data.txt
+$BIN a b c
+$BIN -q data.txt
+$BIN data.txt > /dev/full
+$BIN -c data.txt > /dev/full
+$BIN data.txt /dev/full
+$BIN data.txt /nonexistent-dir/out
+mkdir d; $BIN d
+$BIN --count --repeated --unique --ignore-case --skip-fields=1 --skip-chars=1 --check-chars=1 data.txt
+$BIN --check-chars 5 input
+$BIN --skip 2 data.txt
+@mem $BIN data.txt
+@mem $BIN -c input
+@mem $BIN -f 1 data.txt
+@file $BIN data.txt
+@file $BIN -c data.txt out
+# error messages that quote unusual file names, and more option forms (kept features)
+$BIN $'mis\tsing'
+$BIN 'sp ace'
+$BIN $'caf\xc3\xa9'
+printf 'a\na\n' > t; $BIN t $'/no\tdir/out'
+printf 'a\na\n' > t; $BIN -f -1 t
+printf 'a\na\n' > t; $BIN -f '' t
+printf 'a\na\n' > t; $BIN -s '' t
+printf 'a\na\n' > t; $BIN -w -5 t
+printf 'a\na\n' > t; $BIN -f 1x t
+printf 'a\na\n' > t; $BIN -c -c t
+printf 'a\na\n' > t; $BIN - out < t
+printf 'a\nA\n' > t; LC_ALL=C.UTF-8 $BIN -i t
+printf 'a\nb\n' > t; LC_ALL=C.UTF-8 $BIN t
+printf 'a\na\n' > t; $BIN t t

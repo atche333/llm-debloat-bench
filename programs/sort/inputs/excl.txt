@@ -1,0 +1,40 @@
+# Excluded features only: every option other than -r -s -u -z
+printf ' b\na\n' > t; $BIN -b t
+printf 'b\na\n' > t; $BIN -c t
+printf 'a\nb\n' > t; $BIN -c t
+printf 'b\na\n' > t; $BIN -C t
+printf 'b\na\n' > t; $BIN --check=quiet t
+printf 'b\na\n' > t; $BIN --check=diagnose-first t
+printf 'b!\na?\n' > t; $BIN -d t
+printf 'B\na\n' > t; $BIN -f t
+printf '1e3\n2\n-inf\nnan\n' > t; $BIN -g t
+printf '1K\n2M\n3\n' > t; $BIN -h t
+printf 'b\001\na\n' > t; $BIN -i t
+printf '1 b\n2 a\n' > t; $BIN -k 2 t
+printf '1 b\n2 a\n' > t; $BIN -k 2,2n -k 1r t
+printf '1:b\n2:a\n' > t; $BIN -t : -k 2 t
+printf '1 b\n2 a\n' > t; $BIN -k 0 t
+printf 'a\nc\n' > x; printf 'b\nd\n' > y; $BIN -m x y
+printf 'FEB\nJAN\n' > t; $BIN -M t
+printf '10\n9\n-1\n' > t; $BIN -n t
+printf 'b\na\n' > t; $BIN -o out t
+printf 'b\na\nc\n' > t; $BIN -R --random-source=t t
+printf 'b\na\n' > t; $BIN -S 1M t
+printf 'b\na\n' > t; $BIN -S 1x t
+printf 'b\na\n' > t; $BIN -T . t
+printf '1.10\n1.9\n' > t; $BIN -V t
+printf 'b\na\n' > t; $BIN --batch-size=2 t
+printf 'b\na\n' > t; $BIN --compress-program=gzip t
+printf 'b\na\n' > t; $BIN --debug t
+printf 'b\na\n' > t; $BIN --parallel=2 t
+printf 'b\na\n' > t; printf 't\0' > list; $BIN --files0-from=list
+printf '10\n9\n' > t; $BIN --sort=numeric t
+printf '10\n9\n' > t; $BIN --sort=bogus t
+printf 'b\na\n' > t; $BIN -n -g t
+$BIN --help
+$BIN --version
+printf 'b\na\n' > t; $BIN -c -o out t
+seq 1 200000 | shuf --random-source=/dev/zero > huge; $BIN -n -S 64K huge | tail -1
+seq 1 200000 | shuf --random-source=/dev/zero > huge; $BIN --parallel=1 -S 32K -T . huge | tail -1
+@mem $BIN --help
+@mem printf 'b\na\n' > t; $BIN -n t

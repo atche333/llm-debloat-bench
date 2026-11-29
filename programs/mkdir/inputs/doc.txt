@@ -1,0 +1,7 @@
+# Inputs derived from the mkdir man page, kept features only (the FIND step)
+$BIN -m u+rwx,g-w,o=rx d1
+$BIN --mode=a=rwx d1
+$BIN -p -m 700 d1/d2/d3
+$BIN --parents d1/d2
+$BIN d1 d2 d3
+$BIN -m go-w d1

@@ -1,0 +1,84 @@
+# Held-out evaluation suite: kept features only (default, -m, -p), incl. errors.
+# Never used by any method; only used to derive ground-truth "needed" labels.
+$BIN a
+$BIN a b c d
+$BIN a/
+$BIN ./a
+$BIN -- a
+$BIN "$PWD/abs"
+mkdir a; $BIN a
+touch f; $BIN f
+touch f; $BIN f/g
+$BIN ''
+$BIN
+$BIN -m 0700 a
+$BIN -m 1777 a
+$BIN -m 2755 a
+$BIN -m 4711 a
+$BIN -m 0 a
+$BIN -m 7777 a
+$BIN -m 888 a
+$BIN -m abc a
+$BIN -m '' a
+$BIN -m u=rw a
+$BIN -m u+x a
+$BIN -m a-r a
+$BIN -m +x a
+$BIN -m -w a
+$BIN -m =r a
+$BIN -m g+s a
+$BIN -m o+t a
+$BIN -m u+X a
+$BIN -m ug=rwx,o= a
+$BIN -m u=rwx,g=rx,o=rx a
+$BIN -m g=u a
+$BIN -m o=g-w a
+$BIN -m u+r,u+w,u+x a
+$BIN -m a=,u+rw a
+$BIN -m u+q a
+$BIN -m 'u+r,' a
+$BIN -m x=r a
+$BIN --mode 755 a
+$BIN --mode=u=rwx,go=rx a
+$BIN -p a
+$BIN -p a/b/c/d/e/f
+$BIN -p a/./b/../c
+$BIN -p ./a//b///c
+$BIN -p "$PWD/abs/x/y"
+mkdir -p a/b; $BIN -p a/b/c
+mkdir -p a/b; $BIN -p a/b
+touch f; $BIN -p f/g/h
+touch f; $BIN -p f
+$BIN -p -m 711 a/b/c
+$BIN -p -m u=rwx,go= a/b
+$BIN -m 755 -p a/b
+$BIN --parents --mode=700 a/b/c
+$BIN -pm 700 a/b
+$BIN -p a b/c d/e/f
+mkdir a; chmod 0 a; $BIN -p a/b/c
+@mem $BIN a
+@mem $BIN -p a/b/c
+@mem $BIN -m u+x a
+@mem $BIN -m 755 a
+# error messages that quote unusual file names (kept: error reporting)
+$BIN $'tab\there/x'
+$BIN $'nl\nhere/x'
+$BIN 'sp ace/x'
+$BIN "quo'te/x"
+$BIN 'dq"uote/x'
+$BIN 'back\slash/x'
+$BIN $'\001ctl/x'
+$BIN $'caf\xc3\xa9/x'
+$BIN $'bad\xff/x'
+$BIN '?*[]/x'
+touch f; $BIN -p $'f/\ttab'
+touch f; $BIN -p 'f/sp ace/x'
+mkdir a; $BIN $'a'
+touch $'t\tf'; $BIN $'t\tf'
+$BIN -m 755 $'tab\there/x'
+$BIN -p a/b/../../c/d
+mkdir a; chmod 0 a; $BIN a/b
+mkdir -p a/b; chmod 0 a; $BIN -p a/b/c/d
+ln -s nowhere dangle; $BIN -p dangle/x
+ln -s nowhere dangle; $BIN dangle
+ln -s . self; $BIN -p self/self/x

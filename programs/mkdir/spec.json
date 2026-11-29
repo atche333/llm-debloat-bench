@@ -1,0 +1,7 @@
+{
+  "program": "mkdir",
+  "version": "coreutils 5.2.1 (ChiselBench mkdir-5.2.1)",
+  "keep": ["default (create directories)", "-m/--mode MODE", "-p/--parents"],
+  "remove": ["-v/--verbose", "--help", "--version"],
+  "description": "Keep: creating one or more directories, setting their permission bits with -m/--mode (numeric or symbolic modes such as u+rwx,g-w), and -p/--parents (create missing parent directories, no error if the directory exists). Keep all error reporting for these features (bad mode, missing parent, existing file, out of memory). Remove: -v/--verbose messages, --help text, and --version text."
+}

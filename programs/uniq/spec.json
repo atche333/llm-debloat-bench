@@ -1,0 +1,7 @@
+{
+  "program": "uniq",
+  "version": "coreutils 8.16 (ChiselBench uniq-8.16)",
+  "keep": ["default (drop adjacent duplicate lines)", "-c/--count", "-d/--repeated", "-u/--unique", "-i/--ignore-case", "-f/--skip-fields N", "-s/--skip-chars N", "-w/--check-chars N", "reading a file or stdin, writing stdout or an output file argument"],
+  "remove": ["-D/--all-repeated[=METHOD]", "-z/--zero-terminated", "obsolete -N and +N syntax", "--help", "--version"],
+  "description": "Keep: filtering adjacent duplicate lines from a file or standard input, with -c (prefix counts), -d (only duplicated lines), -u (only unique lines), -i (case-insensitive compare), -f N (skip N fields), -s N (skip N chars), -w N (compare at most N chars), and an optional output file argument. Keep all error reporting for these features (missing file, bad number, write error, out of memory). Remove: -D/--all-repeated, -z/--zero-terminated, the obsolete -N/+N option syntax, --help text and --version text."
+}

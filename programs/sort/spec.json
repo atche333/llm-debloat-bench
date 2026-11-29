@@ -1,0 +1,7 @@
+{
+  "program": "sort",
+  "version": "coreutils 8.16 (ChiselBench sort-8.16)",
+  "keep": ["default (sort lines of files or stdin by byte order)", "-r/--reverse", "-s/--stable", "-u/--unique", "-z/--zero-terminated"],
+  "remove": ["-b", "-c/-C/--check", "-d", "-f", "-g", "-h", "-i", "-k/--key", "-m/--merge", "-M", "-n", "-o/--output", "-R/--random-sort and --random-source", "-S/--buffer-size", "-t", "-T", "-V", "--batch-size", "--compress-program", "--debug", "--files0-from", "--parallel", "--sort=WORD", "--help", "--version"],
+  "description": "Keep: sorting all lines of one or more files (or standard input) in plain byte/locale order, writing to standard output, with -r (reverse), -s (stable), -u (output only the first of equal lines) and -z (lines end with NUL instead of newline). Keep all error reporting for these features (missing file, read/write error, out of memory). Remove every other option: key fields (-k, -t), all other ordering modes (-b -d -f -g -h -i -M -n -R -V), checking (-c/-C), merging (-m), output file (-o), tuning (-S -T --batch-size --parallel --compress-program), --debug, --files0-from, --help and --version."
+}

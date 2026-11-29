@@ -1,0 +1,53 @@
+# Held-out evaluation suite: kept features only (default -r -s -u -z), incl. errors. Ground truth only.
+printf 'c\nb\na\n' > t; $BIN t
+printf 'c\nb\na' > t; $BIN t
+printf '' > t; $BIN t
+printf '\n\n\n' > t; $BIN t
+printf 'B\na\nA\nb\n' > t; $BIN t
+printf 'B\na\nA\nb\n' > t; LC_ALL=C $BIN t
+printf 'B\na\nA\nb\n' > t; LC_ALL=C.UTF-8 $BIN t
+printf 'c\nb\na\n' > t; $BIN -r t
+printf 'a\na\nb\n' > t; $BIN -u t
+printf 'a\na\nb\n' > t; $BIN -u -r t
+printf 'a\na\nb\n' > t; $BIN -s t
+printf 'a\na\nb\n' > t; $BIN -s -u -r t
+printf 'b\0a\0a\0' > t; $BIN -z t
+printf 'b\0a\0a\0' > t; $BIN -z -u t
+printf 'b\0a\0' > t; $BIN -z -r -s t
+printf 'b\na\n' > x; printf 'd\nc\n' > y; printf 'f\ne\n' > z; $BIN x y z
+printf 'b\na\n' > x; printf 'd\nc\n' > y; $BIN -r -u x y
+printf 'b\na\n' | $BIN -
+printf 'b\na\n' | $BIN
+seq 1 20000 | shuf --random-source=/dev/zero > big; $BIN big | tail -1
+seq 1 20000 | shuf --random-source=/dev/zero > big; $BIN -u -r big | head -1
+seq 1 200000 | shuf --random-source=/dev/zero > huge; $BIN huge | tail -1
+seq 1 200000 | shuf --random-source=/dev/zero > huge; $BIN -s huge | tail -1
+seq 1 200000 | shuf --random-source=/dev/zero > huge; cat huge | $BIN -r | head -1
+seq 1 600000 | shuf --random-source=/dev/zero > h2; $BIN -u h2 | tail -1
+for i in 1 2 3 4 5 6 7 8 9 10 11 12; do seq $i 1000 > f$i; done; $BIN f* | tail -1
+yes abcdefghij | head -c 3000000 > long; $BIN -u long
+head -c 100000 /dev/zero | tr '\0' 'x' > oneline; $BIN oneline | wc -c
+$BIN missing.txt
+$BIN a missing.txt
+mkdir d; $BIN d
+$BIN -q t
+printf 'a\n' > t; $BIN t > /dev/full
+printf 'b\na\n' > t; $BIN -u t > /dev/full
+printf 'b\na\n' > t; $BIN -- t
+printf 'b\na\n' > t; $BIN --reverse --stable --unique --zero-terminated t
+@mem printf 'b\na\n' | $BIN
+@mem printf 'b\na\n' > t; $BIN -u t
+@file printf 'b\na\n' > t; $BIN t
+@file printf 'b\na\n' > t; $BIN -r t
+# error messages that quote unusual file names, locales, stdin forms (kept features)
+$BIN $'mis\tsing'
+$BIN 'sp ace'
+$BIN $'caf\xc3\xa9'
+printf 'b\na\n' > t; LC_ALL=C.UTF-8 $BIN t
+printf 'b\na\n' > t; LC_ALL=C.UTF-8 $BIN -r -u t
+printf 'b\0a\0' > t; LC_ALL=C.UTF-8 $BIN -z t
+printf 'b\na\n' > t; $BIN - - < t
+printf 'b\na\n' > t; $BIN t - < t
+printf 'b\na\n' > t; chmod 0 t; su nobody -s /bin/bash -c "$BIN t" 2>/dev/null || $BIN t
+printf 'a\nb\n' > t; $BIN -s -s t
+seq 1 300000 | shuf --random-source=/dev/zero > huge; $BIN -z huge | tail -c 5

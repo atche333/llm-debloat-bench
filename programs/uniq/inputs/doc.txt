@@ -1,0 +1,7 @@
+# Inputs derived from the uniq man page, kept features only (the FIND step)
+$BIN < data.txt
+$BIN data.txt out.txt
+$BIN --count --ignore-case data.txt
+$BIN --repeated --skip-fields=1 data.txt
+$BIN --unique --skip-chars=2 --check-chars=3 data.txt
+$BIN -c -d -i input

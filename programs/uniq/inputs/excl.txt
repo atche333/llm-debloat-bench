@@ -1,0 +1,18 @@
+# Excluded features only: -D/--all-repeated, -z, obsolete -N/+N, --help, --version
+printf 'a\na\nb\nc\nc\n' > t; $BIN -D t
+printf 'a\na\nb\nc\nc\n' > t; $BIN --all-repeated=none t
+printf 'a\na\nb\nc\nc\n' > t; $BIN --all-repeated=prepend t
+printf 'a\na\nb\nc\nc\n' > t; $BIN --all-repeated=separate t
+printf 'a\na\nb\n' > t; $BIN --all-repeated=bogus t
+printf 'a\na\nb\nc\nc\n' > t; $BIN -D -c t
+printf 'a\0a\0b\0' > t; $BIN -z t
+printf 'a\0a\0b\0' > t; $BIN -z -c t
+printf '1 x\n2 x\n' > t; $BIN -1 t
+printf 'aax\nbbx\n' > t; $BIN +2 t
+printf 'aax\nbbx\n' > t; _POSIX2_VERSION=199209 $BIN +2 t
+printf '1 x\n2 x\n' > t; $BIN -12 t
+$BIN --help
+$BIN --version
+$BIN -D data.txt > /dev/full
+@mem $BIN --help
+@mem $BIN -D data.txt

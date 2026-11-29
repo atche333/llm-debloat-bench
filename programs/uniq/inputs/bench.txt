@@ -1,0 +1,17 @@
+# ChiselBench desired() commands (uniq-8.16/merged/test.sh), each on data.txt and input
+$BIN data.txt
+$BIN input
+$BIN -c data.txt
+$BIN -c input
+$BIN -d data.txt
+$BIN -d input
+$BIN -u data.txt
+$BIN -u input
+$BIN -i data.txt
+$BIN -i input
+$BIN -f 5 data.txt
+$BIN -f 5 input
+$BIN -s 10 data.txt
+$BIN -s 10 input
+$BIN -w 10 data.txt
+$BIN -w 10 input

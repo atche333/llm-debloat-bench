@@ -1,0 +1,454 @@
+{
+"uniq-0000": {
+"label": "unknown",
+"reason": "no evidence either way"
+},
+"uniq-0001": {
+"label": "unknown",
+"reason": "no evidence either way"
+},
+"uniq-0002": {
+"label": "unknown",
+"reason": "no evidence either way"
+},
+"uniq-0003": {
+"label": "needed",
+"reason": "eval suite runs it"
+},
+"uniq-0004": {
+"label": "needed",
+"reason": "eval suite runs it"
+},
+"uniq-0005": {
+"label": "needed",
+"reason": "eval suite runs it"
+},
+"uniq-0006": {
+"label": "removable",
+"reason": "only excluded features run it"
+},
+"uniq-0007": {
+"label": "removable",
+"reason": "only excluded features run it"
+},
+"uniq-0008": {
+"label": "removable",
+"reason": "only excluded features run it"
+},
+"uniq-0009": {
+"label": "removable",
+"reason": "only excluded features run it"
+},
+"uniq-0010": {
+"label": "removable",
+"reason": "only excluded features run it"
+},
+"uniq-0011": {
+"label": "removable",
+"reason": "only excluded features run it"
+},
+"uniq-0012": {
+"label": "unknown",
+"reason": "no evidence either way"
+},
+"uniq-0013": {
+"label": "unknown",
+"reason": "no evidence either way"
+},
+"uniq-0014": {
+"label": "unknown",
+"reason": "no evidence either way"
+},
+"uniq-0015": {
+"label": "unknown",
+"reason": "no evidence either way"
+},
+"uniq-0016": {
+"label": "unknown",
+"reason": "no evidence either way"
+},
+"uniq-0017": {
+"label": "needed",
+"reason": "eval suite runs it"
+},
+"uniq-0018": {
+"label": "needed",
+"reason": "eval suite runs it"
+},
+"uniq-0019": {
+"label": "needed",
+"reason": "eval suite runs it"
+},
+"uniq-0020": {
+"label": "unknown",
+"reason": "no evidence either way"
+},
+"uniq-0021": {
+"label": "needed",
+"reason": "eval suite runs it"
+},
+"uniq-0022": {
+"label": "unknown",
+"reason": "no evidence either way"
+},
+"uniq-0023": {
+"label": "needed",
+"reason": "eval suite runs it"
+},
+"uniq-0024": {
+"label": "unknown",
+"reason": "no evidence either way"
+},
+"uniq-0025": {
+"label": "removable",
+"reason": "only excluded features run it"
+},
+"uniq-0026": {
+"label": "unknown",
+"reason": "no evidence either way"
+},
+"uniq-0027": {
+"label": "needed",
+"reason": "eval suite runs it"
+},
+"uniq-0028": {
+"label": "needed",
+"reason": "eval suite runs it"
+},
+"uniq-0029": {
+"label": "removable",
+"reason": "only excluded features run it"
+},
+"uniq-0030": {
+"label": "removable",
+"reason": "only excluded features run it"
+},
+"uniq-0031": {
+"label": "removable",
+"reason": "only excluded features run it"
+},
+"uniq-0032": {
+"label": "removable",
+"reason": "only excluded features run it"
+},
+"uniq-0033": {
+"label": "unknown",
+"reason": "no evidence either way"
+},
+"uniq-0034": {
+"label": "removable",
+"reason": "only excluded features run it"
+},
+"uniq-0035": {
+"label": "needed",
+"reason": "eval suite runs it"
+},
+"uniq-0036": {
+"label": "needed",
+"reason": "eval suite runs it"
+},
+"uniq-0037": {
+"label": "needed",
+"reason": "eval suite runs it"
+},
+"uniq-0038": {
+"label": "removable",
+"reason": "only excluded features run it"
+},
+"uniq-0039": {
+"label": "unknown",
+"reason": "no evidence either way"
+},
+"uniq-0040": {
+"label": "unknown",
+"reason": "no evidence either way"
+},
+"uniq-0041": {
+"label": "unknown",
+"reason": "no evidence either way"
+},
+"uniq-0042": {
+"label": "unknown",
+"reason": "no evidence either way"
+},
+"uniq-0043": {
+"label": "needed",
+"reason": "eval suite runs it"
+},
+"uniq-0044": {
+"label": "needed",
+"reason": "eval suite runs it"
+},
+"uniq-0045": {
+"label": "unknown",
+"reason": "no evidence either way"
+},
+"uniq-0046": {
+"label": "unknown",
+"reason": "no evidence either way"
+},
+"uniq-0047": {
+"label": "unknown",
+"reason": "no evidence either way"
+},
+"uniq-0048": {
+"label": "removable",
+"reason": "only excluded features run it"
+},
+"uniq-0049": {
+"label": "needed",
+"reason": "eval suite runs it"
+},
+"uniq-0050": {
+"label": "needed",
+"reason": "eval suite runs it"
+},
+"uniq-0051": {
+"label": "needed",
+"reason": "eval suite runs it"
+},
+"uniq-0052": {
+"label": "needed",
+"reason": "eval suite runs it"
+},
+"uniq-0053": {
+"label": "unknown",
+"reason": "no evidence either way"
+},
+"uniq-0054": {
+"label": "needed",
+"reason": "eval suite runs it"
+},
+"uniq-0055": {
+"label": "needed",
+"reason": "eval suite runs it"
+},
+"uniq-0056": {
+"label": "unknown",
+"reason": "no evidence either way"
+},
+"uniq-0057": {
+"label": "unknown",
+"reason": "no evidence either way"
+},
+"uniq-0058": {
+"label": "unknown",
+"reason": "no evidence either way"
+},
+"uniq-0059": {
+"label": "needed",
+"reason": "eval suite runs it"
+},
+"uniq-0060": {
+"label": "needed",
+"reason": "eval suite runs it"
+},
+"uniq-0061": {
+"label": "unknown",
+"reason": "no evidence either way"
+},
+"uniq-0062": {
+"label": "unknown",
+"reason": "no evidence either way"
+},
+"uniq-0063": {
+"label": "unknown",
+"reason": "no evidence either way"
+},
+"uniq-0064": {
+"label": "unknown",
+"reason": "no evidence either way"
+},
+"uniq-0065": {
+"label": "unknown",
+"reason": "no evidence either way"
+},
+"uniq-0066": {
+"label": "unknown",
+"reason": "no evidence either way"
+},
+"uniq-0067": {
+"label": "needed",
+"reason": "eval suite runs it"
+},
+"uniq-0068": {
+"label": "unknown",
+"reason": "no evidence either way"
+},
+"uniq-0069": {
+"label": "unknown",
+"reason": "no evidence either way"
+},
+"uniq-0070": {
+"label": "needed",
+"reason": "eval suite runs it"
+},
+"uniq-0071": {
+"label": "unknown",
+"reason": "no evidence either way"
+},
+"uniq-0072": {
+"label": "unknown",
+"reason": "no evidence either way"
+},
+"uniq-0073": {
+"label": "removable",
+"reason": "only excluded features run it"
+},
+"uniq-0074": {
+"label": "needed",
+"reason": "eval suite runs it"
+},
+"uniq-0075": {
+"label": "needed",
+"reason": "eval suite runs it"
+},
+"uniq-0076": {
+"label": "needed",
+"reason": "eval suite runs it"
+},
+"uniq-0077": {
+"label": "needed",
+"reason": "eval suite runs it"
+},
+"uniq-0078": {
+"label": "needed",
+"reason": "eval suite runs it"
+},
+"uniq-0079": {
+"label": "needed",
+"reason": "eval suite runs it"
+},
+"uniq-0080": {
+"label": "removable",
+"reason": "only excluded features run it"
+},
+"uniq-0081": {
+"label": "needed",
+"reason": "eval suite runs it"
+},
+"uniq-0082": {
+"label": "needed",
+"reason": "eval suite runs it"
+},
+"uniq-0083": {
+"label": "needed",
+"reason": "eval suite runs it"
+},
+"uniq-0084": {
+"label": "unknown",
+"reason": "no evidence either way"
+},
+"uniq-0085": {
+"label": "unknown",
+"reason": "no evidence either way"
+},
+"uniq-0086": {
+"label": "unknown",
+"reason": "no evidence either way"
+},
+"uniq-0087": {
+"label": "unknown",
+"reason": "no evidence either way"
+},
+"uniq-0088": {
+"label": "removable",
+"reason": "only excluded features run it"
+},
+"uniq-0089": {
+"label": "removable",
+"reason": "only excluded features run it"
+},
+"uniq-0090": {
+"label": "needed",
+"reason": "eval suite runs it"
+},
+"uniq-0091": {
+"label": "unknown",
+"reason": "no evidence either way"
+},
+"uniq-0092": {
+"label": "unknown",
+"reason": "no evidence either way"
+},
+"uniq-0093": {
+"label": "unknown",
+"reason": "no evidence either way"
+},
+"uniq-0094": {
+"label": "unknown",
+"reason": "no evidence either way"
+},
+"uniq-0095": {
+"label": "unknown",
+"reason": "no evidence either way"
+},
+"uniq-0096": {
+"label": "removable",
+"reason": "only excluded features run it"
+},
+"uniq-0097": {
+"label": "removable",
+"reason": "only excluded features run it"
+},
+"uniq-0098": {
+"label": "unknown",
+"reason": "no evidence either way"
+},
+"uniq-0099": {
+"label": "unknown",
+"reason": "no evidence either way"
+},
+"uniq-0100": {
+"label": "unknown",
+"reason": "no evidence either way"
+},
+"uniq-0101": {
+"label": "unknown",
+"reason": "no evidence either way"
+},
+"uniq-0102": {
+"label": "unknown",
+"reason": "no evidence either way"
+},
+"uniq-0103": {
+"label": "unknown",
+"reason": "no evidence either way"
+},
+"uniq-0104": {
+"label": "unknown",
+"reason": "no evidence either way"
+},
+"uniq-0105": {
+"label": "removable",
+"reason": "only excluded features run it"
+},
+"uniq-0106": {
+"label": "needed",
+"reason": "eval suite runs it"
+},
+"uniq-0107": {
+"label": "removable",
+"reason": "only excluded features run it"
+},
+"uniq-0108": {
+"label": "needed",
+"reason": "eval suite runs it"
+},
+"uniq-0109": {
+"label": "removable",
+"reason": "only excluded features run it"
+},
+"uniq-0110": {
+"label": "removable",
+"reason": "only excluded features run it"
+},
+"uniq-0111": {
+"label": "needed",
+"reason": "eval suite runs it"
+},
+"uniq-0112": {
+"label": "removable",
+"reason": "only excluded features run it"
+}
+}

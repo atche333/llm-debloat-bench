@@ -1,7 +1,7 @@
 {
 "uniq-0000": {
-"label": "unknown",
-"reason": "no evidence either way"
+"label": "needed",
+"reason": "eval suite runs it"
 },
 "uniq-0001": {
 "label": "unknown",
@@ -284,12 +284,12 @@
 "reason": "eval suite runs it"
 },
 "uniq-0071": {
-"label": "unknown",
-"reason": "no evidence either way"
+"label": "needed",
+"reason": "eval suite runs it"
 },
 "uniq-0072": {
-"label": "unknown",
-"reason": "no evidence either way"
+"label": "needed",
+"reason": "eval suite runs it"
 },
 "uniq-0073": {
 "label": "removable",

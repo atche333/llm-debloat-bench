@@ -28,8 +28,8 @@ def strip_comments_strings(src):
     return src
 
 
-def reachable_functions(src_lines, funcs):
-    """Functions reachable from main/global initializers via name references."""
+def reference_graph(src_lines, funcs):
+    """refs[f] = functions whose names appear in f's body; roots = main + global uses."""
     names = set(funcs)
     owner = {}  # line -> function whose body contains it
     for name, f in funcs.items():
@@ -51,6 +51,13 @@ def reachable_functions(src_lines, funcs):
                     roots.add(tok)
             elif tok != o:
                 refs[o].add(tok)
+    return refs, roots
+
+
+def reachable_functions(src_lines, funcs):
+    """Functions reachable from main/global initializers via name references."""
+    names = set(funcs)
+    refs, roots = reference_graph(src_lines, funcs)
     seen, todo = set(), [r for r in roots if r in names]
     while todo:
         n = todo.pop()

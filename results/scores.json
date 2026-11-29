@@ -1,0 +1,212 @@
+{
+ "keep-all (no debloating)": {
+  "mkdir": {
+   "needed": 56,
+   "removable": 9,
+   "needed_deleted": 0,
+   "removable_found": 0,
+   "removed_labeled": 0,
+   "tests_broken": 0,
+   "tests": 81,
+   "lines_removed": 0,
+   "lines_exec": 1738
+  },
+  "uniq": {
+   "needed": 41,
+   "removable": 25,
+   "needed_deleted": 0,
+   "removable_found": 0,
+   "removed_labeled": 0,
+   "tests_broken": 0,
+   "tests": 62,
+   "lines_removed": 0,
+   "lines_exec": 2167
+  },
+  "sort": {
+   "needed": 55,
+   "removable": 159,
+   "needed_deleted": 0,
+   "removable_found": 0,
+   "removed_labeled": 0,
+   "tests_broken": 0,
+   "tests": 51,
+   "lines_removed": 0,
+   "lines_exec": 7418
+  }
+ },
+ "coverage-only (Chisel-style)": {
+  "mkdir": {
+   "needed": 56,
+   "removable": 9,
+   "needed_deleted": 56,
+   "removable_found": 9,
+   "removed_labeled": 65,
+   "tests_broken": 63,
+   "tests": 81,
+   "lines_removed": 1217,
+   "lines_exec": 1738
+  },
+  "uniq": {
+   "needed": 41,
+   "removable": 25,
+   "needed_deleted": 41,
+   "removable_found": 25,
+   "removed_labeled": 66,
+   "tests_broken": 36,
+   "tests": 62,
+   "lines_removed": 1714,
+   "lines_exec": 2167
+  },
+  "sort": {
+   "needed": 55,
+   "removable": 159,
+   "needed_deleted": 55,
+   "removable_found": 159,
+   "removed_labeled": 214,
+   "tests_broken": 31,
+   "tests": 51,
+   "lines_removed": 6448,
+   "lines_exec": 7418
+  }
+ },
+ "random 50% (seed 691)": {
+  "mkdir": {
+   "needed": 56,
+   "removable": 9,
+   "needed_deleted": 32,
+   "removable_found": 3,
+   "removed_labeled": 35,
+   "tests_broken": 46,
+   "tests": 81,
+   "lines_removed": 600,
+   "lines_exec": 1738
+  },
+  "uniq": {
+   "needed": 41,
+   "removable": 25,
+   "needed_deleted": 21,
+   "removable_found": 12,
+   "removed_labeled": 33,
+   "tests_broken": 34,
+   "tests": 62,
+   "lines_removed": 1237,
+   "lines_exec": 2167
+  },
+  "sort": {
+   "needed": 55,
+   "removable": 159,
+   "needed_deleted": 28,
+   "removable_found": 79,
+   "removed_labeled": 107,
+   "tests_broken": 28,
+   "tests": 51,
+   "lines_removed": 3047,
+   "lines_exec": 7418
+  }
+ },
+ "error-handling heuristic (RAZOR-style)": {
+  "mkdir": {
+   "needed": 56,
+   "removable": 9,
+   "needed_deleted": 50,
+   "removable_found": 2,
+   "removed_labeled": 52,
+   "tests_broken": 63,
+   "tests": 81,
+   "lines_removed": 850,
+   "lines_exec": 1738
+  },
+  "uniq": {
+   "needed": 41,
+   "removable": 25,
+   "needed_deleted": 28,
+   "removable_found": 19,
+   "removed_labeled": 47,
+   "tests_broken": 32,
+   "tests": 62,
+   "lines_removed": 674,
+   "lines_exec": 2167
+  },
+  "sort": {
+   "needed": 55,
+   "removable": 159,
+   "needed_deleted": 44,
+   "removable_found": 130,
+   "removed_labeled": 174,
+   "tests_broken": 24,
+   "tests": 51,
+   "lines_removed": 4546,
+   "lines_exec": 7418
+  }
+ },
+ "doc inputs (FIND)": {
+  "mkdir": {
+   "needed": 56,
+   "removable": 9,
+   "needed_deleted": 51,
+   "removable_found": 9,
+   "removed_labeled": 60,
+   "tests_broken": 49,
+   "tests": 81,
+   "lines_removed": 1048,
+   "lines_exec": 1738
+  },
+  "uniq": {
+   "needed": 41,
+   "removable": 25,
+   "needed_deleted": 38,
+   "removable_found": 25,
+   "removed_labeled": 63,
+   "tests_broken": 32,
+   "tests": 62,
+   "lines_removed": 1695,
+   "lines_exec": 2167
+  },
+  "sort": {
+   "needed": 55,
+   "removable": 159,
+   "needed_deleted": 45,
+   "removable_found": 159,
+   "removed_labeled": 204,
+   "tests_broken": 24,
+   "tests": 51,
+   "lines_removed": 6415,
+   "lines_exec": 7418
+  }
+ },
+ "doc inputs + heuristic": {
+  "mkdir": {
+   "needed": 56,
+   "removable": 9,
+   "needed_deleted": 45,
+   "removable_found": 2,
+   "removed_labeled": 47,
+   "tests_broken": 49,
+   "tests": 81,
+   "lines_removed": 681,
+   "lines_exec": 1738
+  },
+  "uniq": {
+   "needed": 41,
+   "removable": 25,
+   "needed_deleted": 26,
+   "removable_found": 19,
+   "removed_labeled": 45,
+   "tests_broken": 28,
+   "tests": 62,
+   "lines_removed": 659,
+   "lines_exec": 2167
+  },
+  "sort": {
+   "needed": 55,
+   "removable": 159,
+   "needed_deleted": 35,
+   "removable_found": 130,
+   "removed_labeled": 165,
+   "tests_broken": 16,
+   "tests": 51,
+   "lines_removed": 4517,
+   "lines_exec": 7418
+  }
+ }
+}

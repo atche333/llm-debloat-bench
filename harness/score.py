@@ -1,0 +1,174 @@
+"""Step 5: score every method's keep/remove decisions against the ground truth.
+
+Every method sees the same units (code the benchmark tests never ran) and decides
+keep or remove for each. Metrics, computed on labeled units only:
+  needed_deleted   - % of needed units the method removes   (lower is safer;
+                     the quantity Bilal et al. report as up to 94% for coverage tools)
+  removable_found  - % of removable units the method removes (higher = more debloating)
+  precision        - % of removed labeled units that were truly removable
+  tests_broken     - held-out eval tests that would execute a removed line
+  lines_removed    - executable lines removed, all units incl. unknown (size reduction)
+
+Writes results/scores.json and results/scores.md.
+"""
+import json
+import os
+import random
+import re
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PROGS = ["mkdir", "uniq", "sort"]
+ERROR_MARKERS = re.compile(r"\b(error|xalloc_die|abort|errno|exit|perror|quote|die|fail\w*)\b")
+
+
+def load(prog):
+    j = lambda *p: json.load(open(os.path.join(ROOT, "results", *p)))
+    cov = j("coverage", prog + ".json")
+    units = j("units", prog + ".json")
+    labels = j("labels", prog + ".json")
+    src = open(os.path.join(ROOT, "programs", prog, "src", prog + ".c")).read().split("\n")
+    return cov, units, labels, src
+
+
+# ---- methods: each returns the set of unit ids it removes -------------------------
+
+def keep_all(ctx):
+    return set()
+
+
+def coverage_only(ctx):
+    return {u["id"] for u in ctx["units"]}
+
+
+def doc_inputs(ctx):
+    doc = set(ctx["cov"]["sets"]["doc"])
+    return {u["id"] for u in ctx["units"] if not set(u["lines"]) & doc}
+
+
+def heuristic(ctx):
+    """RAZOR-style structural rule: keep anything that looks like error handling."""
+    out = set()
+    for u in ctx["units"]:
+        text = "\n".join(ctx["src"][l - 1] for l in u["lines"])
+        if not ERROR_MARKERS.search(text):
+            out.add(u["id"])
+    return out
+
+
+def doc_heuristic(ctx):
+    return doc_inputs(ctx) & heuristic(ctx)
+
+
+def random_half(ctx):
+    rng = random.Random(691)
+    return {u["id"] for u in ctx["units"] if rng.random() < 0.5}
+
+
+def llm_method(model, use_doc, min_remove_votes):
+    """Remove a unit if at least min_remove_votes of the samples said remove.
+    Missing judgments and 'uncertain' never count as remove (safe default)."""
+    def method(ctx):
+        path = os.path.join(ROOT, "results", "judge", model, ctx["prog"] + ".json")
+        if not os.path.exists(path):
+            return None
+        judg = json.load(open(path))
+        keep_by_doc = set() if not use_doc else {u["id"] for u in ctx["units"]} - doc_inputs(ctx)
+        out = set()
+        for u in ctx["units"]:
+            if u["id"] in keep_by_doc:
+                continue
+            votes = [s.get("decision") for s in judg.get(u["id"], {}).get("samples", [])]
+            if votes.count("remove") >= min_remove_votes:
+                out.add(u["id"])
+        return out
+    return method
+
+
+def methods():
+    m = {
+        "keep-all (no debloating)": keep_all,
+        "coverage-only (Chisel-style)": coverage_only,
+        "random 50% (seed 691)": random_half,
+        "error-handling heuristic (RAZOR-style)": heuristic,
+        "doc inputs (FIND)": doc_inputs,
+        "doc inputs + heuristic": doc_heuristic,
+    }
+    jdir = os.path.join(ROOT, "results", "judge")
+    for model in sorted(os.listdir(jdir)) if os.path.isdir(jdir) else []:
+        if model == "mock":  # pipeline test only, never a result
+            continue
+        m[f"LLM only [{model}] (>=3/5 remove)"] = llm_method(model, False, 3)
+        for k in (3, 4, 5):
+            m[f"doc + LLM [{model}] (>={k}/5 remove)"] = llm_method(model, True, k)
+    return m
+
+
+# ---- metrics ----------------------------------------------------------------------
+
+def score(ctx, removed):
+    lab = ctx["labels"]
+    needed = {i for i, v in lab.items() if v["label"] == "needed"}
+    removable = {i for i, v in lab.items() if v["label"] == "removable"}
+    rl = removed & (needed | removable)
+    removed_lines = set()
+    for u in ctx["units"]:
+        if u["id"] in removed:
+            removed_lines.update(u["lines"])
+    broken = sum(1 for t in ctx["cov"]["eval_tests"] if removed_lines & set(t["covered"]))
+    return {
+        "needed": len(needed), "removable": len(removable),
+        "needed_deleted": len(removed & needed),
+        "removable_found": len(removed & removable),
+        "removed_labeled": len(rl),
+        "tests_broken": broken, "tests": len(ctx["cov"]["eval_tests"]),
+        "lines_removed": len(removed_lines), "lines_exec": len(ctx["cov"]["executable"]),
+    }
+
+
+def pct(a, b):
+    return f"{100 * a / b:.1f}%" if b else "n/a"
+
+
+def main():
+    results = {}
+    for prog in PROGS:
+        cov, units, labels, src = load(prog)
+        ctx = {"prog": prog, "cov": cov, "units": units, "labels": labels, "src": src}
+        for name, fn in methods().items():
+            removed = fn(ctx)
+            if removed is None:
+                continue
+            results.setdefault(name, {})[prog] = score(ctx, removed)
+
+    rows = ["| Method | Needed code deleted | Removable code found | Precision | Eval tests broken | Lines removed |",
+            "|---|---|---|---|---|---|"]
+    for name, per in results.items():
+        if len(per) < len(PROGS):
+            continue
+        t = {k: sum(p[k] for p in per.values()) for k in next(iter(per.values()))}
+        rows.append(f"| {name} | {t['needed_deleted']}/{t['needed']} ({pct(t['needed_deleted'], t['needed'])}) "
+                    f"| {t['removable_found']}/{t['removable']} ({pct(t['removable_found'], t['removable'])}) "
+                    f"| {pct(t['removable_found'], t['removed_labeled'])} "
+                    f"| {t['tests_broken']}/{t['tests']} "
+                    f"| {t['lines_removed']}/{t['lines_exec']} ({pct(t['lines_removed'], t['lines_exec'])}) |")
+    per_prog = []
+    for prog in PROGS:
+        per_prog += [f"\n### {prog}\n", rows[0], rows[1]]
+        for name, per in results.items():
+            if prog not in per:
+                continue
+            t = per[prog]
+            per_prog.append(f"| {name} | {t['needed_deleted']}/{t['needed']} ({pct(t['needed_deleted'], t['needed'])}) "
+                            f"| {t['removable_found']}/{t['removable']} ({pct(t['removable_found'], t['removable'])}) "
+                            f"| {pct(t['removable_found'], t['removed_labeled'])} "
+                            f"| {t['tests_broken']}/{t['tests']} "
+                            f"| {t['lines_removed']}/{t['lines_exec']} ({pct(t['lines_removed'], t['lines_exec'])}) |")
+    md = "## All three programs\n\n" + "\n".join(rows) + "\n\n## Per program\n" + "\n".join(per_prog) + "\n"
+    json.dump(results, open(os.path.join(ROOT, "results", "scores.json"), "w"), indent=1)
+    open(os.path.join(ROOT, "results", "scores.md"), "w").write(md)
+    print(md)
+
+
+if __name__ == "__main__":
+    main()

@@ -4,20 +4,20 @@
 "reason": "no evidence either way"
 },
 "sort-0001": {
-"label": "unknown",
-"reason": "no evidence either way"
+"label": "needed",
+"reason": "eval suite runs it"
 },
 "sort-0002": {
 "label": "unknown",
 "reason": "no evidence either way"
 },
 "sort-0003": {
-"label": "unknown",
-"reason": "no evidence either way"
+"label": "needed",
+"reason": "eval suite runs it"
 },
 "sort-0004": {
-"label": "unknown",
-"reason": "no evidence either way"
+"label": "needed",
+"reason": "eval suite runs it"
 },
 "sort-0005": {
 "label": "removable",
@@ -560,8 +560,8 @@
 "reason": "no evidence either way"
 },
 "sort-0140": {
-"label": "unknown",
-"reason": "no evidence either way"
+"label": "needed",
+"reason": "eval suite runs it"
 },
 "sort-0141": {
 "label": "unknown",
@@ -672,8 +672,8 @@
 "reason": "eval suite runs it"
 },
 "sort-0168": {
-"label": "unknown",
-"reason": "no evidence either way"
+"label": "needed",
+"reason": "eval suite runs it"
 },
 "sort-0169": {
 "label": "unknown",

@@ -1,0 +1,21 @@
+You are helping debloat a C program: removing code that the user's chosen features do not need.
+
+Program: {program} ({version})
+
+Feature specification (what must keep working):
+{description}
+
+Below is the source of the function `{function}`. Lines marked "ran" were executed by the
+program's test suite. Lines marked ">>" ({nlines} executable lines, source lines {start}-{end},
+{kind}) were NEVER executed by the tests. A test-coverage tool would delete them.
+Functions in this program that call or reference `{function}`: {callers}
+
+Decide whether the ">>" code is needed for the kept features. Code is NEEDED if any kept
+feature could execute it in some situation, including error handling, rare inputs,
+out-of-memory, I/O failures, or unusual file names. Code is REMOVABLE only if it can run
+solely for removed features, or can never run at all. If you cannot tell, say uncertain.
+
+{code}
+
+Answer with only a JSON object, no other text:
+{{"decision": "keep" | "remove" | "uncertain", "confidence": <number 0 to 1>, "reason": "<one sentence>"}}

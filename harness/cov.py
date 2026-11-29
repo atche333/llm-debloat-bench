@@ -45,7 +45,7 @@ def build(prog, extra_cflags=(), src=None, out_root=None):
             subprocess.run(["gcc", "-c", "-O0", flag, faults, "-o", "faults.o"], cwd=d, check=True)
             objs.append("faults.o")
         cmd = ["gcc", "-w", "-O0", "--coverage", *extra_cflags, prog + ".c", *objs,
-               "-o", prog, "-ldl", "-lpthread"]
+               "-o", prog, "-Wl,--wrap=_exit", "-ldl", "-lpthread"]
         subprocess.run(cmd, cwd=d, check=True)
         bins[variant] = os.path.join(d, prog)
     return bins

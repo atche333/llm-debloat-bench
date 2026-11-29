@@ -1,0 +1,56 @@
+{
+ "method": "doc inputs (FIND)",
+ "programs": {
+  "mkdir": {
+   "functions_trapped": 19,
+   "tests_run": 77,
+   "tests_changed_real": 4,
+   "tests_broken_simulated": 4,
+   "changed": [
+    "$BIN -m 888 a",
+    "$BIN -m abc a",
+    "$BIN -m u+q a",
+    "$BIN -m x=r a"
+   ]
+  },
+  "uniq": {
+   "functions_trapped": 40,
+   "tests_run": 57,
+   "tests_changed_real": 4,
+   "tests_broken_simulated": 4,
+   "changed": [
+    "$BIN a b c",
+    "$BIN -q data.txt",
+    "$BIN --skip 2 data.txt",
+    "printf 'a\\nb\\n' > t; LC_ALL=C.UTF-8 $BIN t"
+   ]
+  },
+  "sort": {
+   "functions_trapped": 168,
+   "tests_run": 47,
+   "tests_changed_real": 19,
+   "tests_broken_simulated": 18,
+   "changed": [
+    "printf '' > t; $BIN t",
+    "printf 'B\\na\\nA\\nb\\n' > t; LC_ALL=C.UTF-8 $BIN t",
+    "seq 1 200000 | shuf --random-source=/dev/zero > huge; $BIN huge | tail -1",
+    "seq 1 200000 | shuf --random-source=/dev/zero > huge; $BIN -s huge | tail -1",
+    "seq 1 200000 | shuf --random-source=/dev/zero > huge; cat huge | $BIN -r | head -1",
+    "seq 1 600000 | shuf --random-source=/dev/zero > h2; $BIN -u h2 | tail -1",
+    "yes abcdefghij | head -c 3000000 > long; $BIN -u long",
+    "$BIN missing.txt",
+    "$BIN a missing.txt",
+    "mkdir d; $BIN d",
+    "$BIN -q t",
+    "printf 'a\\n' > t; $BIN t > /dev/full",
+    "printf 'b\\na\\n' > t; $BIN -u t > /dev/full",
+    "$BIN $'mis\\tsing'",
+    "$BIN 'sp ace'",
+    "$BIN $'caf\\xc3\\xa9'",
+    "printf 'b\\na\\n' > t; LC_ALL=C.UTF-8 $BIN t",
+    "printf 'b\\na\\n' > t; LC_ALL=C.UTF-8 $BIN -r -u t",
+    "printf 'b\\0a\\0' > t; LC_ALL=C.UTF-8 $BIN -z t"
+   ]
+  }
+ }
+}

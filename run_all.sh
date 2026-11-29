@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Reproduce every result. The LLM judge step runs only if a key is set:
+#   GEMINI_API_KEY=... ./run_all.sh
+set -euo pipefail
+cd "$(dirname "$0")"
+./setup.sh
+python3 harness/collect.py           # 1. coverage per input set
+python3 harness/units.py             # 2. never-run code -> units
+python3 harness/labels.py            # 3. ground-truth labels
+if [ -n "${GEMINI_API_KEY:-}" ]; then
+  python3 judge/judge.py --backend gemini ${JUDGE_MODEL:+--model "$JUDGE_MODEL"}   # 4. LLM judge
+  python3 judge/analyze.py
+else
+  echo "no GEMINI_API_KEY: skipping the LLM judge (step 4); reusing any results/judge/ already present"
+fi
+python3 harness/score.py             # 5. scores for every method
+python3 harness/rebuild.py "coverage-only (Chisel-style)"   # 6. real rebuild check
+python3 harness/rebuild.py "doc inputs (FIND)"

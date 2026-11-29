@@ -14,5 +14,9 @@ else
   echo "no GEMINI_API_KEY: skipping the LLM judge (step 4); reusing any results/judge/ already present"
 fi
 python3 harness/score.py             # 5. scores for every method
+python3 judge/name_traps.py          # 7b. name-trap analysis (needs results/judge/)
 python3 harness/rebuild.py "coverage-only (Chisel-style)"   # 6. real rebuild check
 python3 harness/rebuild.py "doc inputs (FIND)"
+for m in $(ls results/judge 2>/dev/null | grep -v -e mock -e PROVENANCE); do
+  python3 harness/rebuild.py "doc + LLM [$m] (>=3/5 remove)"
+done

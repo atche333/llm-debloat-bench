@@ -1,0 +1,42 @@
+{
+ "method": "LLM only [gemini-3.5-flash-lite] (>=3/5 remove)",
+ "programs": {
+  "mkdir": {
+   "functions_trapped": 4,
+   "tests_run": 77,
+   "tests_changed_real": 0,
+   "tests_broken_simulated": 0,
+   "changed": []
+  },
+  "uniq": {
+   "functions_trapped": 11,
+   "tests_run": 57,
+   "tests_changed_real": 3,
+   "tests_broken_simulated": 3,
+   "changed": [
+    "$BIN a b c",
+    "$BIN -q data.txt",
+    "$BIN --skip 2 data.txt"
+   ]
+  },
+  "sort": {
+   "functions_trapped": 94,
+   "tests_run": 47,
+   "tests_changed_real": 11,
+   "tests_broken_simulated": 10,
+   "changed": [
+    "printf '' > t; $BIN t",
+    "printf 'B\\na\\nA\\nb\\n' > t; LC_ALL=C.UTF-8 $BIN t",
+    "seq 1 200000 | shuf --random-source=/dev/zero > huge; $BIN huge | tail -1",
+    "seq 1 200000 | shuf --random-source=/dev/zero > huge; $BIN -s huge | tail -1",
+    "seq 1 200000 | shuf --random-source=/dev/zero > huge; cat huge | $BIN -r | head -1",
+    "seq 1 600000 | shuf --random-source=/dev/zero > h2; $BIN -u h2 | tail -1",
+    "yes abcdefghij | head -c 3000000 > long; $BIN -u long",
+    "$BIN -q t",
+    "printf 'b\\na\\n' > t; LC_ALL=C.UTF-8 $BIN t",
+    "printf 'b\\na\\n' > t; LC_ALL=C.UTF-8 $BIN -r -u t",
+    "printf 'b\\0a\\0' > t; LC_ALL=C.UTF-8 $BIN -z t"
+   ]
+  }
+ }
+}

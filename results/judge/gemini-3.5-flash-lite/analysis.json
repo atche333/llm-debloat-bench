@@ -1,0 +1,49 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "programs": {},
+ "consistency": {
+  "units": 533,
+  "unanimous": 490,
+  "mean_majority_share": 0.976,
+  "invalid_replies": 6,
+  "replies": 2664
+ },
+ "confusion": {
+  "needed->keep": 128,
+  "removable->remove": 155,
+  "removable->keep": 38,
+  "needed->remove": 24
+ },
+ "accuracy_decided": 0.82,
+ "uncertain_labeled": 0,
+ "calibration": [
+  {
+   "confidence": "0.0-0.7",
+   "units": 0,
+   "accuracy": null
+  },
+  {
+   "confidence": "0.7-0.8",
+   "units": 0,
+   "accuracy": null
+  },
+  {
+   "confidence": "0.8-0.9",
+   "units": 8,
+   "accuracy": 0.25
+  },
+  {
+   "confidence": "0.9-1.0",
+   "units": 337,
+   "accuracy": 0.834
+  }
+ ],
+ "wrong_removals_by_category": {
+  "other logic": "17/97",
+  "out-of-memory handling": "2/13",
+  "locale / collation": "0/4",
+  "error message / file-name quoting": "0/8",
+  "other error reporting": "4/20",
+  "I/O and write-error handling": "1/10"
+ }
+}

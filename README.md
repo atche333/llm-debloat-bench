@@ -78,7 +78,7 @@ Tested on Ubuntu 24.04.5 LTS, x86_64, 2 vCPUs, 7 GB RAM.
 | Python | 3.13 (standard library only, no pip packages) |
 | bash, coreutils (`seq`, `shuf`, `head`) | bash 5.2 |
 | git | any |
-| LLM API (step 4 only) | Gemini API (`GEMINI_API_KEY`) |
+| LLM API (step 4 only) | Gemini API (used for all reported results; free tier) |
 
 Steps 1-3 and 5-6 need no network after `setup.sh`. Sort's thread use makes its eval
 coverage vary by about one line between runs; no table changes because of it.
@@ -90,14 +90,22 @@ git clone <this repo> && cd llm-debloat-bench
 ./run_all.sh                         # steps 1-3, 5, 6 (no key needed); about 1 minute
 ```
 
-LLM step (writes `results/judge/<model>/`, resumes if interrupted):
+LLM step (writes `results/judge/<model>/`, resumes if interrupted). The reported
+results used two Gemini models, 5 samples per unit, temperature 1.0, model-default thinking:
 
 ```bash
-export GEMINI_API_KEY=...
-python3 judge/judge.py --backend gemini --progs mkdir --dry-run   # show a prompt, estimate size
-python3 judge/judge.py --backend gemini                           # all units, 5 samples each
-python3 judge/analyze.py && python3 harness/score.py
+# keys go OUTSIDE the repo, one per line, optionally "name key":  ../gemini_keys.txt
+./run_gemini.sh test                                   # 2 real calls, shows parsed answers
+./run_gemini.sh                                        # gemini-3.5-flash-lite (main model)
+MODEL=gemini-3.1-flash-lite ./run_gemini.sh            # comparison model
+./run_gemini.sh quota                                  # print each model's free-tier limits
 ```
+
+Free-tier keys allow about 430-450 calls per model per day; several keys are rotated, a
+key out of daily quota is retired, and when all are out the run saves and stops (rerun to
+resume). Every API attempt, answer, prompt and run is logged; keys are recorded only as
+`sha256(key)[:10]` fingerprints. `results/judge/PROVENANCE.md` records exactly which code
+and settings produced the committed judgments.
 
 Which command produces which table or figure in the report:
 
@@ -108,6 +116,7 @@ Which command produces which table or figure in the report:
 | Main results (Table 4) | `python3 harness/score.py` | `results/scores.md` |
 | Rebuild check (Table 5) | `python3 harness/rebuild.py "<method>"` | `results/rebuild/<method>.json` |
 | LLM consistency, calibration, failures | `python3 judge/analyze.py` | `results/judge/<model>/analysis.md` |
+| Rebuild check of LLM removals | `python3 harness/rebuild.py "doc + LLM [<model>] (>=3/5 remove)"` | `results/rebuild/` |
 
 Randomness: the random baseline uses seed 691. LLM sampling uses temperature 1.0 on
 purpose (to measure consistency), so a rerun gives different raw replies; the committed
@@ -117,9 +126,10 @@ purpose (to measure consistency), so a rerun gives different raw replies; the co
 
 How to check the results without trusting us:
 
-- Rebuild check: for coverage-only and doc-inputs removals, the real rebuild changes the
-  same eval tests that the coverage-based estimate predicts, on 180 of 181 tests (the
-  one difference is a sort pipeline where sort's own SIGPIPE handler runs; see report §8).
+- Rebuild check: for coverage-only, doc-inputs and three LLM removal sets, the real
+  rebuild changes the same eval tests that the coverage-based estimate predicts, on 180
+  of 181 tests in every check (the one difference is a sort pipeline where sort's own
+  SIGPIPE handler runs).
 - Every LLM reply is in `results/judge/<model>/raw/*.jsonl` next to the prompt that produced it.
 - `judge.py --backend mock` runs the whole pipeline with a keyword rule and no key; mock
   output is ignored by `score.py` and never reported as an LLM result.

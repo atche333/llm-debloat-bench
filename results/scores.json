@@ -208,5 +208,320 @@
    "lines_removed": 4517,
    "lines_exec": 7418
   }
+ },
+ "LLM only [gemini-3.1-flash-lite] (>=3/5 remove)": {
+  "mkdir": {
+   "needed": 56,
+   "removable": 9,
+   "needed_deleted": 2,
+   "removable_found": 8,
+   "removed_labeled": 10,
+   "tests_broken": 15,
+   "tests": 81,
+   "lines_removed": 497,
+   "lines_exec": 1738
+  },
+  "uniq": {
+   "needed": 41,
+   "removable": 25,
+   "needed_deleted": 7,
+   "removable_found": 17,
+   "removed_labeled": 24,
+   "tests_broken": 4,
+   "tests": 62,
+   "lines_removed": 1221,
+   "lines_exec": 2167
+  },
+  "sort": {
+   "needed": 55,
+   "removable": 159,
+   "needed_deleted": 20,
+   "removable_found": 134,
+   "removed_labeled": 154,
+   "tests_broken": 17,
+   "tests": 51,
+   "lines_removed": 4058,
+   "lines_exec": 7418
+  }
+ },
+ "doc + LLM [gemini-3.1-flash-lite] (>=3/5 remove)": {
+  "mkdir": {
+   "needed": 56,
+   "removable": 9,
+   "needed_deleted": 2,
+   "removable_found": 8,
+   "removed_labeled": 10,
+   "tests_broken": 15,
+   "tests": 81,
+   "lines_removed": 497,
+   "lines_exec": 1738
+  },
+  "uniq": {
+   "needed": 41,
+   "removable": 25,
+   "needed_deleted": 7,
+   "removable_found": 17,
+   "removed_labeled": 24,
+   "tests_broken": 4,
+   "tests": 62,
+   "lines_removed": 1221,
+   "lines_exec": 2167
+  },
+  "sort": {
+   "needed": 55,
+   "removable": 159,
+   "needed_deleted": 19,
+   "removable_found": 134,
+   "removed_labeled": 153,
+   "tests_broken": 12,
+   "tests": 51,
+   "lines_removed": 4054,
+   "lines_exec": 7418
+  }
+ },
+ "doc + LLM [gemini-3.1-flash-lite] (>=4/5 remove)": {
+  "mkdir": {
+   "needed": 56,
+   "removable": 9,
+   "needed_deleted": 2,
+   "removable_found": 8,
+   "removed_labeled": 10,
+   "tests_broken": 15,
+   "tests": 81,
+   "lines_removed": 497,
+   "lines_exec": 1738
+  },
+  "uniq": {
+   "needed": 41,
+   "removable": 25,
+   "needed_deleted": 6,
+   "removable_found": 17,
+   "removed_labeled": 23,
+   "tests_broken": 4,
+   "tests": 62,
+   "lines_removed": 1136,
+   "lines_exec": 2167
+  },
+  "sort": {
+   "needed": 55,
+   "removable": 159,
+   "needed_deleted": 17,
+   "removable_found": 133,
+   "removed_labeled": 150,
+   "tests_broken": 12,
+   "tests": 51,
+   "lines_removed": 4029,
+   "lines_exec": 7418
+  }
+ },
+ "doc + LLM [gemini-3.1-flash-lite] (>=5/5 remove)": {
+  "mkdir": {
+   "needed": 56,
+   "removable": 9,
+   "needed_deleted": 1,
+   "removable_found": 8,
+   "removed_labeled": 9,
+   "tests_broken": 2,
+   "tests": 81,
+   "lines_removed": 306,
+   "lines_exec": 1738
+  },
+  "uniq": {
+   "needed": 41,
+   "removable": 25,
+   "needed_deleted": 5,
+   "removable_found": 17,
+   "removed_labeled": 22,
+   "tests_broken": 4,
+   "tests": 62,
+   "lines_removed": 384,
+   "lines_exec": 2167
+  },
+  "sort": {
+   "needed": 55,
+   "removable": 159,
+   "needed_deleted": 17,
+   "removable_found": 132,
+   "removed_labeled": 149,
+   "tests_broken": 12,
+   "tests": 51,
+   "lines_removed": 4025,
+   "lines_exec": 7418
+  }
+ },
+ "LLM only [gemini-3.5-flash-lite] (>=3/5 remove)": {
+  "mkdir": {
+   "needed": 56,
+   "removable": 9,
+   "needed_deleted": 0,
+   "removable_found": 8,
+   "removed_labeled": 8,
+   "tests_broken": 0,
+   "tests": 81,
+   "lines_removed": 320,
+   "lines_exec": 1738
+  },
+  "uniq": {
+   "needed": 41,
+   "removable": 25,
+   "needed_deleted": 4,
+   "removable_found": 15,
+   "removed_labeled": 19,
+   "tests_broken": 4,
+   "tests": 62,
+   "lines_removed": 377,
+   "lines_exec": 2167
+  },
+  "sort": {
+   "needed": 55,
+   "removable": 159,
+   "needed_deleted": 20,
+   "removable_found": 132,
+   "removed_labeled": 152,
+   "tests_broken": 16,
+   "tests": 51,
+   "lines_removed": 3434,
+   "lines_exec": 7418
+  }
+ },
+ "doc + LLM [gemini-3.5-flash-lite] (>=3/5 remove)": {
+  "mkdir": {
+   "needed": 56,
+   "removable": 9,
+   "needed_deleted": 0,
+   "removable_found": 8,
+   "removed_labeled": 8,
+   "tests_broken": 0,
+   "tests": 81,
+   "lines_removed": 320,
+   "lines_exec": 1738
+  },
+  "uniq": {
+   "needed": 41,
+   "removable": 25,
+   "needed_deleted": 4,
+   "removable_found": 15,
+   "removed_labeled": 19,
+   "tests_broken": 4,
+   "tests": 62,
+   "lines_removed": 377,
+   "lines_exec": 2167
+  },
+  "sort": {
+   "needed": 55,
+   "removable": 159,
+   "needed_deleted": 18,
+   "removable_found": 132,
+   "removed_labeled": 150,
+   "tests_broken": 11,
+   "tests": 51,
+   "lines_removed": 3426,
+   "lines_exec": 7418
+  }
+ },
+ "doc + LLM [gemini-3.5-flash-lite] (>=4/5 remove)": {
+  "mkdir": {
+   "needed": 56,
+   "removable": 9,
+   "needed_deleted": 0,
+   "removable_found": 8,
+   "removed_labeled": 8,
+   "tests_broken": 0,
+   "tests": 81,
+   "lines_removed": 305,
+   "lines_exec": 1738
+  },
+  "uniq": {
+   "needed": 41,
+   "removable": 25,
+   "needed_deleted": 4,
+   "removable_found": 15,
+   "removed_labeled": 19,
+   "tests_broken": 4,
+   "tests": 62,
+   "lines_removed": 367,
+   "lines_exec": 2167
+  },
+  "sort": {
+   "needed": 55,
+   "removable": 159,
+   "needed_deleted": 14,
+   "removable_found": 128,
+   "removed_labeled": 142,
+   "tests_broken": 11,
+   "tests": 51,
+   "lines_removed": 3267,
+   "lines_exec": 7418
+  }
+ },
+ "doc + LLM [gemini-3.5-flash-lite] (>=5/5 remove)": {
+  "mkdir": {
+   "needed": 56,
+   "removable": 9,
+   "needed_deleted": 0,
+   "removable_found": 8,
+   "removed_labeled": 8,
+   "tests_broken": 0,
+   "tests": 81,
+   "lines_removed": 305,
+   "lines_exec": 1738
+  },
+  "uniq": {
+   "needed": 41,
+   "removable": 25,
+   "needed_deleted": 4,
+   "removable_found": 15,
+   "removed_labeled": 19,
+   "tests_broken": 4,
+   "tests": 62,
+   "lines_removed": 361,
+   "lines_exec": 2167
+  },
+  "sort": {
+   "needed": 55,
+   "removable": 159,
+   "needed_deleted": 13,
+   "removable_found": 122,
+   "removed_labeled": 135,
+   "tests_broken": 11,
+   "tests": 51,
+   "lines_removed": 3053,
+   "lines_exec": 7418
+  }
+ },
+ "doc + both models agree [gemini-3.1-flash-lite & gemini-3.5-flash-lite] (>=3/5 each)": {
+  "mkdir": {
+   "needed": 56,
+   "removable": 9,
+   "needed_deleted": 0,
+   "removable_found": 8,
+   "removed_labeled": 8,
+   "tests_broken": 0,
+   "tests": 81,
+   "lines_removed": 304,
+   "lines_exec": 1738
+  },
+  "uniq": {
+   "needed": 41,
+   "removable": 25,
+   "needed_deleted": 4,
+   "removable_found": 15,
+   "removed_labeled": 19,
+   "tests_broken": 4,
+   "tests": 62,
+   "lines_removed": 356,
+   "lines_exec": 2167
+  },
+  "sort": {
+   "needed": 55,
+   "removable": 159,
+   "needed_deleted": 13,
+   "removable_found": 127,
+   "removed_labeled": 140,
+   "tests_broken": 11,
+   "tests": 51,
+   "lines_removed": 3013,
+   "lines_exec": 7418
+  }
  }
 }

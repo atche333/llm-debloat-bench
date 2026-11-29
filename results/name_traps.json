@@ -1,0 +1,124 @@
+{
+ "programs": {
+  "mkdir": {
+   "removed_options": [
+    "help",
+    "verbose",
+    "version"
+   ],
+   "words": [
+    "help",
+    "verbose",
+    "version"
+   ]
+  },
+  "uniq": {
+   "removed_options": [
+    "all-repeated",
+    "help",
+    "version",
+    "zero-terminated"
+   ],
+   "words": [
+    "help",
+    "repeated",
+    "terminated",
+    "version",
+    "zero"
+   ]
+  },
+  "sort": {
+   "removed_options": [
+    "batch-size",
+    "buffer-size",
+    "check",
+    "compress-program",
+    "debug",
+    "dictionary-order",
+    "field-separator",
+    "files0-from",
+    "general-numeric-sort",
+    "help",
+    "human-numeric-sort",
+    "ignore-case",
+    "ignore-leading-blanks",
+    "ignore-nonprinting",
+    "key",
+    "merge",
+    "month-sort",
+    "numeric-sort",
+    "output",
+    "parallel",
+    "random-sort",
+    "random-source",
+    "sort",
+    "temporary-directory",
+    "version",
+    "version-sort"
+   ],
+   "words": [
+    "batch",
+    "buffer",
+    "check",
+    "compress",
+    "debug",
+    "files0",
+    "help",
+    "merge",
+    "month",
+    "nonprinting",
+    "numeric",
+    "parallel",
+    "random",
+    "temporary",
+    "version"
+   ]
+  }
+ },
+ "models": {
+  "gemini-3.1-flash-lite": {
+   "needed_deleted": {
+    "mentions": [
+     16,
+     21
+    ],
+    "no_mention": [
+     13,
+     131
+    ]
+   },
+   "removable_removed": {
+    "mentions": [
+     51,
+     54
+    ],
+    "no_mention": [
+     108,
+     139
+    ]
+   }
+  },
+  "gemini-3.5-flash-lite": {
+   "needed_deleted": {
+    "mentions": [
+     15,
+     21
+    ],
+    "no_mention": [
+     9,
+     131
+    ]
+   },
+   "removable_removed": {
+    "mentions": [
+     49,
+     54
+    ],
+    "no_mention": [
+     106,
+     139
+    ]
+   }
+  }
+ }
+}

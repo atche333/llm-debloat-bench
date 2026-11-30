@@ -1,0 +1,947 @@
+{
+"mkdir/mkdir-0017": {
+"commands": [],
+"reason": "The version_etc function is only called when displaying --version, which is a removed feature.",
+"valid_json": true
+},
+"mkdir/mkdir-0016": {
+"commands": [],
+"reason": "The function version_etc_va is only used for --version output, which is not part of the kept features.",
+"valid_json": true
+},
+"mkdir/mkdir-0151": {
+"commands": [],
+"reason": "The lines to be deleted are inside a check for verbose_fmt_string, which is only set by the removed -v/--verbose option.",
+"valid_json": true
+},
+"mkdir/mkdir-0159": {
+"commands": [],
+"reason": "The lines to be deleted are guarded by `verbose_fmt_string`, which is only set when the removed `-v`/`--verbose` option is used, so no command using only kept features can execute them.",
+"valid_json": true
+},
+"mkdir/mkdir-0175": {
+"commands": [
+"$BIN --help"
+],
+"reason": "The --help option calls usage(0), which executes the block printing the help text.",
+"valid_json": true
+},
+"mkdir/mkdir-0177": {
+"commands": [],
+"reason": "The selected lines handle the -v (verbose) option, long option parsing for help/version, and default cases, which are all part of the removed features (verbose messages, help, and version texts).",
+"valid_json": true
+},
+"mkdir/mkdir-0178": {
+"commands": [
+"$BIN --help",
+"$BIN --version",
+"$BIN -v testdir"
+],
+"reason": "The specified lines handle the removed --help, --version, and -v (verbose) options, which are not part of the kept features.",
+"valid_json": true
+},
+"mkdir/mkdir-0182": {
+"commands": [],
+"reason": "Lines 5100-5101 are inside an if (verbose_fmt_string) block, but verbose_fmt_string is only set when the removed -v/--verbose option is used.",
+"valid_json": true
+},
+"uniq/uniq-0006": {
+"commands": [],
+"reason": "last_component is only called by emit_ancillary_info for --help and --version, which are removed features.",
+"valid_json": true
+},
+"uniq/uniq-0021": {
+"commands": [],
+"reason": "uniq arguments like -s, -f, and -w do not accept size suffixes such as 'K' or 'M', so these lines handling suffixes are dead code in uniq.",
+"valid_json": true
+},
+"uniq/uniq-0010": {
+"commands": [],
+"reason": "argmatch_valid is only used to list valid arguments upon an invalid argument error for features that have been removed.",
+"valid_json": true
+},
+"uniq/uniq-0029": {
+"commands": [],
+"reason": "The function version_etc_arn is exclusively used for printing version information (triggered by --version), which has been removed from the kept feature specification.",
+"valid_json": true
+},
+"uniq/uniq-0030": {
+"commands": [],
+"reason": "The function version_etc_va is only called by version_etc, which prints version information and is unreachable since the --version option was removed from the feature specification.",
+"valid_json": true
+},
+"uniq/uniq-0031": {
+"commands": [],
+"reason": "The version_etc function is only called when displaying version information (--version), which has been removed per the feature specification.",
+"valid_json": true
+},
+"uniq/uniq-0048": {
+"commands": [],
+"reason": "The posix2_version function is only used for obsolete option parsing and POSIX compliance checks for removed options, and is not executed by any kept features.",
+"valid_json": true
+},
+"uniq/uniq-0074": {
+"commands": [
+"$BIN --invalid-option-that-triggers-usage"
+],
+"reason": "Invoking the program with an invalid option calls usage(), which invokes emit_try_help() to suggest --help.",
+"valid_json": true
+},
+"uniq/uniq-0073": {
+"commands": [],
+"reason": "emit_ancillary_info is only called from usage(), which is triggered by --help or --version, but both --help and --version have been removed from the feature specification.",
+"valid_json": true
+},
+"uniq/uniq-0088": {
+"commands": [],
+"reason": "The lines in question belong to group delimitation logic (-D/--all-repeated), which is specified as removed from the kept feature set.",
+"valid_json": true
+},
+"uniq/uniq-0089": {
+"commands": [],
+"reason": "No command can execute line 7020 because output_later_repeated is only set by the removed -D/--all-repeated feature.",
+"valid_json": true
+},
+"uniq/uniq-0105": {
+"commands": [],
+"reason": "The line corresponds to the -D (--all-repeated) option which is explicitly excluded by the feature specification.",
+"valid_json": true
+},
+"uniq/uniq-0096": {
+"commands": [
+"$BIN -1 < /dev/null"
+],
+"reason": "Option -1 triggers the character '1' (ascii 49) case in getopt_long which executes line 7178.",
+"valid_json": true
+},
+"uniq/uniq-0106": {
+"commands": [],
+"reason": "The lines to be deleted handle the removed -z/--zero-terminated option and help/version flags, which are excluded by the feature specification.",
+"valid_json": true
+},
+"uniq/uniq-0110": {
+"commands": [],
+"reason": "The targeted lines handle the removed -D / --all-repeated option, which is not part of the kept feature specification.",
+"valid_json": true
+},
+"uniq/uniq-0107": {
+"commands": [],
+"reason": "The lines to be deleted handle the obsolete +N option syntax, which has been removed from the feature specification.",
+"valid_json": true
+},
+"uniq/uniq-0109": {
+"commands": [
+"$BIN -1"
+],
+"reason": "The obsolete option syntax -N (such as -1) triggers case_48 through case_57 to handle skip fields.",
+"valid_json": true
+},
+"sort/sort-0005": {
+"commands": [],
+"reason": "c_strcasecmp is only used by gettext_quote for localized quotes, which are not needed for plain byte/locale order sorting.",
+"valid_json": true
+},
+"uniq/uniq-0111": {
+"commands": [],
+"reason": "-z (--zero-terminated), --help, --version, and invalid options are removed or not part of the kept feature specification, so no kept feature can trigger these switch cases.",
+"valid_json": true
+},
+"sort/sort-0006": {
+"commands": [],
+"reason": "The c_isalnum function is only called by match_suffix, which is exclusively used for parsing human-numeric and other removed ordering options.",
+"valid_json": true
+},
+"uniq/uniq-0112": {
+"commands": [],
+"reason": "The code lines handle the error when combining -c and -D (--all-repeated), but -D is a removed feature.",
+"valid_json": true
+},
+"sort/sort-0010": {
+"commands": [],
+"reason": "c_tolower is only used for case-insensitive comparisons (-f), which is a removed feature.",
+"valid_json": true
+},
+"sort/sort-0008": {
+"commands": [],
+"reason": "The c_isdigit function is only used by num_processors, order, and verrevcmp, none of which are accessible through the kept features (-r, -s, -u, -z, and basic sorting).",
+"valid_json": true
+},
+"sort/sort-0012": {
+"commands": [],
+"reason": "__argmatch_die is only used by argmatch error reporting for removed command-line options and cannot be reached using only the kept features.",
+"valid_json": true
+},
+"sort/sort-0011": {
+"commands": [],
+"reason": "last_component is only called from emit_ancillary_info which prints help and version information, both of which are explicitly removed features.",
+"valid_json": true
+},
+"sort/sort-0007": {
+"commands": [],
+"reason": "The c_isalpha function is only used by key parsing (-k) and advanced ordering modes (-f, -d, etc.), which are not part of the kept feature set.",
+"valid_json": true
+},
+"sort/sort-0013": {
+"commands": [],
+"reason": "The argmatch function and its callers are exclusively used for parsing removed options and modes.",
+"valid_json": true
+},
+"sort/sort-0016": {
+"commands": [],
+"reason": "__xargmatch_internal is only used for parsing complex argument options that have been removed.",
+"valid_json": true
+},
+"sort/sort-0015": {
+"commands": [],
+"reason": "argmatch_valid is only used for argument parsing error messages related to removed options and features.",
+"valid_json": true
+},
+"sort/sort-0014": {
+"commands": [],
+"reason": "argmatch_invalid is part of the generic argument matching/parsing infrastructure for removed options, and no kept feature uses argument matching that triggers invalid/ambiguous argument errors.",
+"valid_json": true
+},
+"sort/sort-0019": {
+"commands": [],
+"reason": "bkm_scale_by_power is only called by xstrtoumax when parsing memory sizes (like -S), which are not among the kept features (-r, -s, -u, -z).",
+"valid_json": true
+},
+"sort/sort-0018": {
+"commands": [],
+"reason": "bkm_scale is only used to scale memory and buffer sizes (-S, -T, --batch-size), which are removed features, so no kept feature can trigger it.",
+"valid_json": true
+},
+"sort/sort-0023": {
+"commands": [],
+"reason": "The function xstrtoul is only called by specify_nthreads, which parses tuning/parallelization options that are not part of the kept feature specification.",
+"valid_json": true
+},
+"sort/sort-0020": {
+"commands": [],
+"reason": "The function xstrtoumax is only used by parse_field_count, specify_nmerge, and specify_sort_size, which handle removed features (-k, --batch-size, and -S respectively).",
+"valid_json": true
+},
+"sort/sort-0025": {
+"commands": [],
+"reason": "The function xstrtol_fatal is only called by specify_nmerge, specify_nthreads, and specify_sort_size, which handle removed command-line options (-S, -T, --batch-size, --parallel), and therefore cannot be reached using only kept features.",
+"valid_json": true
+},
+"sort/sort-0024": {
+"commands": [],
+"reason": "xstrtol_error is only called by xstrtol_fatal, which is only used for parsing numeric tuning options (--batch-size, --parallel, etc.) that have been removed.",
+"valid_json": true
+},
+"sort/sort-0034": {
+"commands": [],
+"reason": "The function xmemdup is called by insertkey, which is part of the removed key sorting feature (-k), so no command using only kept features can execute it.",
+"valid_json": true
+},
+"sort/sort-0036": {
+"commands": [],
+"reason": "The version_etc_arn function is part of the version output (e.g. --version), which has been removed according to the feature specification.",
+"valid_json": true
+},
+"sort/sort-0043": {
+"commands": [],
+"reason": "numcompare is part of the numeric sorting (-n) feature, which is excluded from the kept feature set.",
+"valid_json": true
+},
+"sort/sort-0037": {
+"commands": [],
+"reason": "The function version_etc_va is only called by version_etc, which is exclusively used by the --version option. Since --version has been explicitly removed from the kept feature specification, this code is dead and cannot be reached.",
+"valid_json": true
+},
+"sort/sort-0039": {
+"commands": [],
+"reason": "umaxtostr is only called by check and key_warnings, which are parts of removed features (-c and -k respectively), so no command using only kept features can execute it.",
+"valid_json": true
+},
+"sort/sort-0038": {
+"commands": [],
+"reason": "The --version option is explicitly excluded in the feature specification, so version_etc is dead code.",
+"valid_json": true
+},
+"sort/sort-0044": {
+"commands": [],
+"reason": "strnumcmp is only used for human-numeric (-h) and general-numeric (-g) sorting, which are removed features.",
+"valid_json": true
+},
+"sort/sort-0047": {
+"commands": [
+"$BIN -z /dev/null"
+],
+"reason": "The -z option uses token/line reading functions initialized by readtokens0_init.",
+"valid_json": true
+},
+"sort/sort-0051": {
+"commands": [],
+"reason": "The randread module is only used for the -R (random sort) feature, which has been removed.",
+"valid_json": true
+},
+"sort/sort-0050": {
+"commands": [],
+"reason": "randread_error is part of the random sort (-R) feature, which has been removed from the feature specification.",
+"valid_json": true
+},
+"sort/sort-0048": {
+"commands": [],
+"reason": "save_token is only used by readtokens0 which is exclusively called when --files0-from is used, a feature that has been removed.",
+"valid_json": true
+},
+"sort/sort-0053": {
+"commands": [],
+"reason": "The function randread_new is only used for randomized sorting (-R), which has been removed from the feature specification.",
+"valid_json": true
+},
+"sort/sort-0073": {
+"commands": [
+"$BIN --invalid-option 2>/dev/null",
+"$BIN non_existent_file 2>/dev/null"
+],
+"reason": "quote_n is used for formatting file names or arguments in error messages when an error or invalid option occurs.",
+"valid_json": true
+},
+"sort/sort-0088": {
+"commands": [],
+"reason": "mkstemp_safer is only used for temporary files when sorting datasets larger than available memory (-S/--buffer-size), which is a removed feature.",
+"valid_json": true
+},
+"sort/sort-0056": {
+"commands": [],
+"reason": "The randread function is only used for random sorting (-R), which is not among the kept features.",
+"valid_json": true
+},
+"sort/sort-0054": {
+"commands": [],
+"reason": "The randread function and its helper readsource are only used for the -R (random sort) feature, which is removed.",
+"valid_json": true
+},
+"sort/sort-0089": {
+"commands": [],
+"reason": "",
+"valid_json": false
+},
+"sort/sort-0096": {
+"commands": [],
+"reason": "The function mbsnwidth is only referenced by debug_width, which is part of the removed --debug feature.",
+"valid_json": true
+},
+"sort/sort-0126": {
+"commands": [],
+"reason": "triple_hash is used for internal file/temp tracking or checking which are not part of the kept features.",
+"valid_json": true
+},
+"sort/sort-0127": {
+"commands": [],
+"reason": "The function triple_compare_ino_str is used exclusively for checking duplicate input files (related to --files0-from or internal file tracking optimizations), which are removed features.",
+"valid_json": true
+},
+"sort/sort-0110": {
+"commands": [],
+"reason": "hash_string is dead code unused by any of the kept sorting or error-reporting features.",
+"valid_json": true
+},
+"sort/sort-0128": {
+"commands": [],
+"reason": "hash_pjw and triple_hash are exclusively used by sort's internal deduplication or hash table data structures for features like merging, keys, or options that have been removed.",
+"valid_json": true
+},
+"sort/sort-0132": {
+"commands": [],
+"reason": "match_suffix is only referenced by filevercmp, which implements version sort (-V); since version sorting is a removed feature, match_suffix is dead code.",
+"valid_json": true
+},
+"sort/sort-0133": {
+"commands": [],
+"reason": "The function order is only used by verrevcmp, which is part of version sort (-V), an explicitly removed ordering mode.",
+"valid_json": true
+},
+"sort/sort-0134": {
+"commands": [],
+"reason": "verrevcmp is part of version sort (-V), which is not among the kept features (only plain byte/locale order, -r, -s, -u, -z are kept).",
+"valid_json": true
+},
+"sort/sort-0135": {
+"commands": [],
+"reason": "filevercmp is only called by keycompare, which is exclusively used for the version sort (-V) feature that has been removed from the kept features list.",
+"valid_json": true
+},
+"sort/sort-0145": {
+"commands": [],
+"reason": "The function emit_ancillary_info is only called when displaying help or version information, which are explicitly excluded from the kept feature specification.",
+"valid_json": true
+},
+"sort/sort-0146": {
+"commands": [
+"$BIN --invalid-option-that-triggers-usage"
+],
+"reason": "Passing an invalid option triggers an error message that calls usage(), which invokes emit_try_help to suggest --help.",
+"valid_json": true
+},
+"sort/sort-0148": {
+"commands": [
+"$BIN --help"
+],
+"reason": "Invoking --help prints the usage information and exits with status 0, executing the usage function.",
+"valid_json": true
+},
+"sort/sort-0150": {
+"commands": [],
+"reason": "cs_leave is part of coreutils' critical section signal handling infrastructure, which is only invoked when temporary files or pipes are used for large sorts or parallel processing (features that are excluded by the feature specification).",
+"valid_json": true
+},
+"sort/sort-0162": {
+"commands": [],
+"reason": "create_temp_file is only called when external sorting/temporary files are needed for large inputs, which are not triggered under the kept plain byte/locale sorting features with small test inputs.",
+"valid_json": true
+},
+"sort/sort-0172": {
+"commands": [],
+"reason": "maybe_create_temp is only called by create_temp and merge, both of which are part of external sorting/merging which is removed since all tuning, merging, and file options are excluded.",
+"valid_json": true
+},
+"sort/sort-0175": {
+"commands": [],
+"reason": "zaptemp is only called by mergefps, which is used during external sorting when merging temporary files, a mechanism triggered by large inputs or tuning options like -S/--batch-size that have been removed from the kept feature set.",
+"valid_json": true
+},
+"sort/sort-0176": {
+"commands": [],
+"reason": "struct_month_cmp is exclusively used for month sorting (-M), which is a removed feature.",
+"valid_json": true
+},
+"sort/sort-0177": {
+"commands": [],
+"reason": "Month sorting (-M) is a removed option, so hard_LC_TIME is never set and monthtab is never initialized.",
+"valid_json": true
+},
+"sort/sort-0178": {
+"commands": [],
+"reason": "specify_nmerge handles the tuning option --batch-size, which is not in the kept feature set.",
+"valid_json": true
+},
+"sort/sort-0179": {
+"commands": [],
+"reason": "specify_sort_size parses the -S/--sort-size tuning option, which is explicitly removed per the feature specification.",
+"valid_json": true
+},
+"sort/sort-0193": {
+"commands": [],
+"reason": "limfield is part of key field parsing (-k/-t), which is excluded from the kept features.",
+"valid_json": true
+},
+"sort/sort-0180": {
+"commands": [],
+"reason": "The specify_nthreads function parses the argument for the --parallel option, which is not among the kept features.",
+"valid_json": true
+},
+"sort/sort-0192": {
+"commands": [],
+"reason": "begfield is part of key parsing (-k, -t, -b) which is explicitly listed among the removed features, so no command using only kept features can execute it.",
+"valid_json": true
+},
+"sort/sort-0203": {
+"commands": [],
+"reason": "The function find_unit_order is called only by human_numcompare, which implements human-numeric sorting (-h), a removed feature.",
+"valid_json": true
+},
+"sort/sort-0201": {
+"commands": [],
+"reason": "No command can execute these lines because key-based sorting options (-k, -t, -b) have been removed from the feature specification, leaving `keylist` always null.",
+"valid_json": true
+},
+"sort/sort-0204": {
+"commands": [],
+"reason": "The function human_numcompare is exclusively used for human-numeric sorting (-h), which is not part of the kept feature specification.",
+"valid_json": true
+},
+"sort/sort-0205": {
+"commands": [],
+"reason": "The function numcompare___3 is exclusively called by keycompare, which is only used for key fields (-k) and numeric/general/human-numeric sort options, all of which are removed.",
+"valid_json": true
+},
+"sort/sort-0209": {
+"commands": [],
+"reason": "The random_md5_state_init function is only used for the -R (random sort) option, which is explicitly removed by the feature specification.",
+"valid_json": true
+},
+"sort/sort-0207": {
+"commands": [],
+"reason": "general_numcompare is used exclusively for numeric sorting (-g), which is a removed feature.",
+"valid_json": true
+},
+"sort/sort-0212": {
+"commands": [],
+"reason": "debug_width is only called by debug_key, which is part of the removed --debug feature, so it cannot be reached using only kept features.",
+"valid_json": true
+},
+"sort/sort-0208": {
+"commands": [],
+"reason": "The function getmonth is only used for month-based sorting (-M), which is one of the removed ordering modes, so no kept feature can execute it.",
+"valid_json": true
+},
+"sort/sort-0213": {
+"commands": [],
+"reason": "The function mark_key is only called by debug_key, which is exclusively used for the --debug option that has been explicitly removed from the kept feature set.",
+"valid_json": true
+},
+"sort/sort-0214": {
+"commands": [],
+"reason": "The function key_numeric is only used for key fields (-k), which are excluded by the feature specification.",
+"valid_json": true
+},
+"sort/sort-0216": {
+"commands": [],
+"reason": "The function key_numeric is only used for key fields (-k) and specific ordering modes like human-numeric (-h), which are explicitly excluded from the kept feature set.",
+"valid_json": true
+},
+"sort/sort-0215": {
+"commands": [],
+"reason": "The function key_numeric evaluates options like numeric (-n) and general_numeric (-g), which are explicitly excluded by the feature specification since only plain byte/locale order sorting is kept.",
+"valid_json": true
+},
+"sort/sort-0218": {
+"commands": [],
+"reason": "debug_line is only used when the --debug option is enabled, which is not part of the kept features.",
+"valid_json": true
+},
+"sort/sort-0217": {
+"commands": [],
+"reason": "The function debug_key is only called by debug_line, which is part of the removed --debug feature.",
+"valid_json": true
+},
+"sort/sort-0220": {
+"commands": [],
+"reason": "Line 11158 is reached when key->translate is true, which corresponds to the -f (fold case) option; since key options are removed, this line is dead code.",
+"valid_json": true
+},
+"sort/sort-0219": {
+"commands": [],
+"reason": "The function default_key_compare is only used for key fields (-k), which are removed features.",
+"valid_json": true
+},
+"sort/sort-0223": {
+"commands": [],
+"reason": "The function default_key_compare deals with key fields (-k) and specific ordering modes (-n etc.) which are removed features, making this code unreachable under the kept features.",
+"valid_json": true
+},
+"sort/sort-0221": {
+"commands": [],
+"reason": "The line checking key->skipsblanks can only be reached via key field options (-k), which are not part of the kept features.",
+"valid_json": true
+},
+"sort/sort-0224": {
+"commands": [],
+"reason": "The line is inside a function dealing with key fields (-k), which are explicitly removed by the feature specification.",
+"valid_json": true
+},
+"sort/sort-0225": {
+"commands": [],
+"reason": "The version sorting feature (-V) is explicitly excluded from the kept features, so default_key_compare will never encounter a key with version sorting enabled.",
+"valid_json": true
+},
+"sort/sort-0226": {
+"commands": [],
+"reason": "The specified line handles random-source/random ordering (-R), which is explicitly excluded from the kept features.",
+"valid_json": true
+},
+"sort/sort-0230": {
+"commands": [],
+"reason": "The keylist variable is only populated when key fields (-k) or check modes (-c) are used, which are explicitly removed features.",
+"valid_json": true
+},
+"sort/sort-0229": {
+"commands": [
+"printf 'a\\nb\\n' | $BIN"
+],
+"reason": "Sorting input lines invokes the line comparison function keycompare which executes the default line comparison paths.",
+"valid_json": true
+},
+"sort/sort-0227": {
+"commands": [],
+"reason": "The function key_to_opts translates key fields and field-specific ordering options into option characters, which are entirely part of the removed key feature (-k) and removed ordering modes (-b, -d, -f, -g, -h, -i, -M, -n, -R, -V).",
+"valid_json": true
+},
+"sort/sort-0228": {
+"commands": [],
+"reason": "The function key_warnings processes key fields specified by the removed -k option, which is not part of the kept feature set.",
+"valid_json": true
+},
+"sort/sort-0238": {
+"commands": [],
+"reason": "mergefiles is only used for external sorting and merging multiple sorted temporary files or input streams, which are not triggered when sorting a single file or standard input within memory limits.",
+"valid_json": true
+},
+"sort/sort-0232": {
+"commands": [],
+"reason": "The lines are inside an if (debug) block, but the --debug option is removed and cannot be enabled.",
+"valid_json": true
+},
+"sort/sort-0236": {
+"commands": [],
+"reason": "The function `open_input_files` is used exclusively by merging (`merge` and `mergefiles`), which are removed features since merging is not part of the kept feature specification.",
+"valid_json": true
+},
+"sort/sort-0235": {
+"commands": [],
+"reason": "The function check() is only used for the -c and -C (checking) options, which are not in the kept feature set.",
+"valid_json": true
+},
+"sort/sort-0240": {
+"commands": [],
+"reason": "The function queue_pop is part of parallel merging and multi-file merging (-m), which are both removed features since merging (-m) and tuning options like --parallel are not kept.",
+"valid_json": true
+},
+"sort/sort-0239": {
+"commands": [],
+"reason": "compare_nodes is used for merge sorting queues, which is only used by the merging (-m) feature that has been removed.",
+"valid_json": true
+},
+"sort/sort-0242": {
+"commands": [],
+"reason": "Merging is a removed feature, so the merge queue and its internal check functions are not reachable via kept features.",
+"valid_json": true
+},
+"sort/sort-0243": {
+"commands": [],
+"reason": "Merging is a removed feature, so the merge queue and its internal queue_check_insert logic are not reachable via kept features.",
+"valid_json": true
+},
+"sort/sort-0248": {
+"commands": [],
+"reason": "The avoid_trashing_input function is called only when an output file (`-o`) is specified, but output file support has been removed from the feature specification.",
+"valid_json": true
+},
+"sort/sort-0245": {
+"commands": [],
+"reason": "The function sortlines_thread is only used for multithreaded sorting, but parallel sorting (--parallel) is a removed feature.",
+"valid_json": true
+},
+"sort/sort-0244": {
+"commands": [],
+"reason": "The function queue_check_insert_parent deals with merge nodes and levels greater than 1, which are only used in multi-file merging (-m), a removed feature.",
+"valid_json": true
+},
+"sort/sort-0249": {
+"commands": [],
+"reason": "The merge function is only invoked when sorting multiple files exceeds internal file descriptor limits or buffer sizes, which cannot be triggered with simple inputs under kept features.",
+"valid_json": true
+},
+"sort/sort-0258": {
+"commands": [],
+"reason": "Since all key field and ordering options (-k) are removed, field specifications are no longer parsed or validated, making badfieldspec unreachable.",
+"valid_json": true
+},
+"sort/sort-0257": {
+"commands": [],
+"reason": "insertkey is used to insert key fields (-k), which are explicitly removed by the feature specification.",
+"valid_json": true
+},
+"sort/sort-0250": {
+"commands": [
+"echo a | $BIN"
+],
+"reason": "Sorting a single file causes the outer loop over nfiles to finish and execute the `goto while_break` line when nfiles becomes 0.",
+"valid_json": true
+},
+"sort/sort-0259": {
+"commands": [
+"$BIN -r -n"
+],
+"reason": "Passing incompatible kept options like -r and -n triggers the incompatible_options function.",
+"valid_json": true
+},
+"sort/sort-0260": {
+"commands": [],
+"reason": "The function check_ordering_compatibility deals exclusively with key fields (-k), which are explicitly removed by the feature specification.",
+"valid_json": true
+},
+"sort/sort-0261": {
+"commands": [],
+"reason": "parse_field_count is used exclusively for parsing options like --batch-size or key fields, which are not part of the kept feature set.",
+"valid_json": true
+},
+"sort/sort-0262": {
+"commands": [],
+"reason": "The line 13726 handles character 98 ('b'), which corresponds to the removed option -b (ignore leading blanks), so no kept feature can execute it.",
+"valid_json": true
+},
+"sort/sort-0263": {
+"commands": [],
+"reason": "The line corresponds to the removed option '-d' (dictionary order), which is not part of the kept feature specification.",
+"valid_json": true
+},
+"sort/sort-0265": {
+"commands": [],
+"reason": "The line corresponds to the 'g' option (general numeric sort), which is not part of the kept features.",
+"valid_json": true
+},
+"sort/sort-0266": {
+"commands": [],
+"reason": "The line handles the human-numeric ordering option (-h), which is removed according to the feature specification.",
+"valid_json": true
+},
+"sort/sort-0264": {
+"commands": [],
+"reason": "The option '-f' (folding uppercase/lowercase) is not among the kept features (which only include plain byte/locale order, -r, -s, -u, -z), so set_ordering will never receive 'f'.",
+"valid_json": true
+},
+"sort/sort-0267": {
+"commands": [],
+"reason": "Character 105 corresponds to option -i (ignore nonprinting), which is part of the removed ordering modes (-b -d -f -g -h -i -M -n -R -V), so no command using only kept features can trigger it.",
+"valid_json": true
+},
+"sort/sort-0269": {
+"commands": [],
+"reason": "The line 13747 corresponds to case_110 for option -n (numeric sort), which is not part of the kept features.",
+"valid_json": true
+},
+"sort/sort-0268": {
+"commands": [],
+"reason": "The line handles the removed -M (month sort) option, which is not part of the kept feature specification.",
+"valid_json": true
+},
+"sort/sort-0270": {
+"commands": [],
+"reason": "Option -R (random sort) is explicitly removed per the feature specification.",
+"valid_json": true
+},
+"sort/sort-0271": {
+"commands": [],
+"reason": "The function set_ordering is only used for parsing global or key-specific ordering options (like -b, -d, -f, -g, -h, -i, -M, -n, -R, -V), all of which have been removed as per the feature specification except for -r, which is handled directly.",
+"valid_json": true
+},
+"sort/sort-0272": {
+"commands": [],
+"reason": "The -V (version sort) option is excluded by the feature specification, so case_86 and switch_default are unreachable using kept features.",
+"valid_json": true
+},
+"sort/sort-0277": {
+"commands": [
+"echo a | $BIN"
+],
+"reason": "When no options are given and no POSIXLY_CORRECT is set, getopt_long is bypassed or finishes immediately on the first iteration, jumping directly to _L from line 14023 via c == -1.",
+"valid_json": true
+},
+"sort/sort-0281": {
+"commands": [],
+"reason": "Option -b (ASCII 98) was removed from the feature specification, so no kept feature can trigger it.",
+"valid_json": true
+},
+"sort/sort-0282": {
+"commands": [
+"$BIN -d < /dev/null"
+],
+"reason": "The -d option triggers the case where character 'd' (ASCII 100) is handled, executing line 14085.",
+"valid_json": true
+},
+"sort/sort-0280": {
+"commands": [],
+"reason": "Option value 134 corresponds to a removed option (--debug, --help, --version, etc.), so no valid kept feature can trigger it.",
+"valid_json": true
+},
+"sort/sort-0283": {
+"commands": [
+"$BIN -f"
+],
+"reason": "The option -f corresponds to character code 102, which triggers the goto for line 14088.",
+"valid_json": true
+},
+"sort/sort-0284": {
+"commands": [
+"$BIN -g"
+],
+"reason": "The option -g corresponds to character code 103, which executes the line `goto case_98;` for general numeric sorting.",
+"valid_json": true
+},
+"sort/sort-0286": {
+"commands": [],
+"reason": "Option -i is not part of the kept feature specification (ordering modes like -i are explicitly excluded).",
+"valid_json": true
+},
+"sort/sort-0285": {
+"commands": [],
+"reason": "Option -h (human-numeric sort) is not part of the kept features.",
+"valid_json": true
+},
+"sort/sort-0287": {
+"commands": [],
+"reason": "Option -M is explicitly listed among the features to remove, so no kept feature can execute this line.",
+"valid_json": true
+},
+"sort/sort-0288": {
+"commands": [
+"$BIN -n < /dev/null"
+],
+"reason": "-n is a numeric sort option which is being removed and should not be tested.",
+"valid_json": true
+},
+"sort/sort-0289": {
+"commands": [
+"$BIN -R </dev/null"
+],
+"reason": "Option -R (random sort) is explicitly excluded from the kept feature list, so this option is not required to be supported.",
+"valid_json": true
+},
+"sort/sort-0290": {
+"commands": [],
+"reason": "Option -V (version sort) is not among the kept features (only plain byte/locale order, -r, -s, -u, -z are kept), so no valid command using kept features can trigger case 86 ('V').",
+"valid_json": true
+},
+"sort/sort-0292": {
+"commands": [],
+"reason": "Checking options (-c) are not part of the kept feature specification.",
+"valid_json": true
+},
+"sort/sort-0291": {
+"commands": [],
+"reason": "Option value 128 corresponds to a removed feature (such as --debug or --files0-from), so no valid command using kept features can trigger it.",
+"valid_json": true
+},
+"sort/sort-0293": {
+"commands": [
+"$BIN -C"
+],
+"reason": "The line 14121 handles the command-line option 'C' (case 67), which corresponds to the check feature (-C).",
+"valid_json": true
+},
+"sort/sort-0294": {
+"commands": [],
+"reason": "Option 129 corresponds to a removed feature (such as --debug or --files0-from), so no valid kept feature can trigger it.",
+"valid_json": true
+},
+"sort/sort-0296": {
+"commands": [],
+"reason": "The option value triggering case 131 corresponds to a removed feature (such as --debug or --files0-from), so no valid command using kept features can execute this line.",
+"valid_json": true
+},
+"sort/sort-0297": {
+"commands": [
+"$BIN -k 1"
+],
+"reason": "Option -k corresponds to character code 107 in getopt and goes to case_107 which executes line 14133.",
+"valid_json": true
+},
+"sort/sort-0298": {
+"commands": [],
+"reason": "Option -m (merge) is part of the removed features, so invoking $BIN -m is not allowed under the kept feature specification.",
+"valid_json": true
+},
+"sort/sort-0295": {
+"commands": [],
+"reason": "No command can execute case_130 because option 130 corresponds to a removed feature (such as --debug or --files0-from).",
+"valid_json": true
+},
+"sort/sort-0300": {
+"commands": [],
+"reason": "Option -o (output file) is removed per the feature specification, making case_111 unreachable with kept features.",
+"valid_json": true
+},
+"sort/sort-0299": {
+"commands": [],
+"reason": "Option value 132 corresponds to a removed option such as --debug or --files0-from, which are outside the kept feature set.",
+"valid_json": true
+},
+"sort/sort-0301": {
+"commands": [],
+"reason": "Option 133 corresponds to a removed feature (--files0-from or similar long options), so it cannot be triggered using any kept features.",
+"valid_json": true
+},
+"sort/sort-0304": {
+"commands": [],
+"reason": "Option -T (corresponding to case 84) has been removed from the feature specification, so no command using it can be executed using kept features.",
+"valid_json": true
+},
+"sort/sort-0303": {
+"commands": [
+"$BIN -t , file"
+],
+"reason": "Option -t specifies the field separator, which is not part of the kept features.",
+"valid_json": true
+},
+"sort/sort-0305": {
+"commands": [],
+"reason": "The line corresponds to an option (likely --files0-from) that has been removed from the feature specification.",
+"valid_json": true
+},
+"sort/sort-0302": {
+"commands": [
+"$BIN -S 1m </dev/null"
+],
+"reason": "Option -S (long option for character 83) is not a kept feature, so no command using kept features can execute it.",
+"valid_json": true
+},
+"sort/sort-0307": {
+"commands": [],
+"reason": "These switch cases correspond to long-only or removed command-line options not included in the kept feature set, so no valid command using only kept features can trigger them.",
+"valid_json": true
+},
+"sort/sort-0310": {
+"commands": [
+"$BIN -k 1 input.txt"
+],
+"reason": "The specified lines handle options like -k, which are outside the kept feature set.",
+"valid_json": true
+},
+"sort/sort-0309": {
+"commands": [],
+"reason": "The lines belong to the handling of the --sort option, which is not part of the kept feature set.",
+"valid_json": true
+},
+"sort/sort-0311": {
+"commands": [
+"$BIN -t, /dev/null"
+],
+"reason": "The -t option triggers parsing of the tab delimiter and executes the lines in case_116.",
+"valid_json": true
+},
+"sort/sort-0313": {
+"commands": [
+"$BIN --help",
+"$BIN --version",
+"$BIN --invalid-option-xyz"
+],
+"reason": "These kept-feature error cases or usage/version triggers execute the help, version, and default switch cases.",
+"valid_json": true
+},
+"sort/sort-0314": {
+"commands": [],
+"reason": "The option --files0-from is explicitly removed in the feature specification, so the code handling it cannot be reached using kept features.",
+"valid_json": true
+},
+"sort/sort-0315": {
+"commands": [
+"echo a | $BIN -k 1"
+],
+"reason": "The selected lines are inside the key iteration loop which processes key fields specified by -k options.",
+"valid_json": true
+},
+"sort/sort-0317": {
+"commands": [],
+"reason": "--debug is not part of the kept features, so no command using kept features can execute the debug-only lines.",
+"valid_json": true
+},
+"sort/sort-0322": {
+"commands": [],
+"reason": "Checking (-c/-C) is not in the kept feature set, so checkonly functionality and its associated lines cannot be triggered using allowed features.",
+"valid_json": true
+},
+"sort/sort-0318": {
+"commands": [],
+"reason": "The -R (--random-sort) option is removed, so need_random can never be true and random_md5_state_init cannot be reached using kept features.",
+"valid_json": true
+},
+"sort/sort-0321": {
+"commands": [
+"$BIN -S 1k < /dev/null",
+"$BIN -S 100G < /dev/null"
+],
+"reason": "The -S option sets sort_size, which controls the conditional block comparing sort_size with the merge threshold at lines 14600-14603.",
+"valid_json": true
+},
+"sort/sort-0323": {
+"commands": [],
+"reason": "The code block implements merging (-m), which has been removed according to the feature specification.",
+"valid_json": true
+}
+}

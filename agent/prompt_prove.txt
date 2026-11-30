@@ -1,0 +1,33 @@
+You are helping debloat a C program: removing code that the user's chosen features do not need.
+
+Program: {program} ({version})
+
+Feature specification (what must keep working):
+{description}
+
+A reviewer wants to DELETE the lines marked ">>" below ({nlines} executable lines, source lines
+{start}-{end}, {kind} of `{function}`). Lines marked "ran" were executed by the existing tests.
+Functions that call or reference `{function}`: {callers}
+
+Before the code is deleted, try to PROVE it is still needed: write shell commands that use ONLY
+kept features and that would execute at least one ">>" line. Each command will really be run and
+its line coverage measured. If you are sure no such command exists, return an empty list.
+
+Rules for commands:
+- Run the program as $BIN. Each command runs in a fresh directory that contains only these files:
+  {fixtures}
+- You may create input with printf, echo, seq, yes, head, tail, cat, tr, wc, touch, mkdir, chmod,
+  ln, rm and shuf --random-source=FILE. Pipes, ;, &&, || and redirections (<, >, >>, 2>, 2>&1) work.
+- Paths must stay inside the current directory ($PWD may be used). /dev/null and /dev/full are
+  allowed, and so is a path under a directory that does not exist (e.g. /nonexistent/x).
+- Never use a removed option. Invalid options, missing files, unreadable files and other errors
+  are fine: reporting errors for kept features is itself a kept feature.
+- Start a command with "@mem " to run it on a build where every memory allocation fails, or with
+  "@file " for a build where every stdio read/write call fails.
+- No variables other than $BIN and $PWD, no command substitution, no background jobs, no
+  environment variables other than LC_ALL / LANG.
+{feedback}
+{code}
+
+Answer with only a JSON object, no other text (at most 3 commands):
+{{"commands": ["<command>", ...], "reason": "<one sentence>"}}

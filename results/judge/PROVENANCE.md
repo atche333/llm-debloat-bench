@@ -42,7 +42,7 @@ The code that ran was identified by the SHA-1 of each file (`sha1sum`) after the
 - `calls.jsonl` lists every failed attempt (HTTP 429 quota refusals and 503 "server
   busy"); all were retried and none was used as an answer.
 - Key labels: the logs originally named each key after the person who provided it. For
-  privacy, every label in `calls.jsonl`, `runs.jsonl` and `raw/*.jsonl` was later
+  privacy, every label in `calls.jsonl`, `runs.jsonl` and `raw/*.jsonl` (judge and agent runs) was later
   replaced by a neutral name (`key1` to `key4`); the fingerprints (`sha256(key)[:10]`), which
   identify the keys, and every other field are unchanged.
 - Earlier setup tests with gemini-2.5-flash, gemini-3.5-flash and gemini-3.8-flash

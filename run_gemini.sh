@@ -4,6 +4,7 @@
 #
 #   ./run_gemini.sh quota  [N]  find each model's free limits (stops at first 429)
 #   ./run_gemini.sh blind       name-blind ablation (identifier names hidden), labeled units, 3 samples
+#   ./run_gemini.sh prove [N]   evidence-seeking agent, round N (default 1): LLM writes commands
 #   ./run_gemini.sh test        2 real calls with the chosen model, show parsed answers
 #   ./run_gemini.sh             full run: labeled units, then all units; then analyze + score
 #
@@ -32,7 +33,17 @@ case "${1:-}" in
     [ $code -eq 0 ] || exit $code
     python3 judge/blind_compare.py "$MODEL" 3
     echo "== done. Results: results/judge/$MODEL-blind and results/blind.md"; exit 0 ;;
+  prove)  # prove-it agent (agent/prove.py): the LLM step only; verify needs no key
+    R="${2:-1}"; set +e
+    python3 agent/prove.py propose --round "$R" --backend gemini --model "$MODEL" --workers "$WORKERS"
+    code=$?; set -e
+    [ $code -eq 3 ] && { echo "== paused: all keys used up for today. Rerun './run_gemini.sh prove $R' later; it resumes."; exit 0; }
+    [ $code -eq 0 ] || exit $code
+    echo "== round $R done: results/agent/$MODEL/round$R.json"; exit 0 ;;
   test)
+    if [ -e "results/judge/$MODEL" ]; then
+      echo "results/judge/$MODEL already exists; 'test' would delete it. Use another MODEL or move it first."; exit 1
+    fi
     python3 judge/judge.py --backend gemini --model "$MODEL" --progs mkdir --limit 2 --samples 1 --workers 1
     echo "== parsed answers (should say keep/remove/uncertain, not invalid):"
     cat "results/judge/$MODEL/mkdir.json"; echo

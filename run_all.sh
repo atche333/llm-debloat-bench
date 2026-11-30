@@ -13,6 +13,11 @@ if [ -n "${GEMINI_API_KEY:-}" ]; then
 else
   echo "no GEMINI_API_KEY: skipping the LLM judge (step 4); reusing any results/judge/ already present"
 fi
+python3 agent/selftest.py            # 4b. witness checker vs ground truth (no LLM)
+python3 agent/fuzz.py 1000           # 4c. no-LLM baseline: random kept-feature commands
+for d in results/agent/*/; do        # 4d. re-run the agent's saved commands (no API key needed)
+  r=1; while [ -f "$d/round$r.json" ]; do python3 agent/prove.py verify --round $r --model "$(basename "$d")"; r=$((r+1)); done
+done
 python3 harness/score.py             # 5. scores for every method
 python3 judge/name_traps.py          # 7b. name-trap analysis (needs results/judge/)
 python3 judge/stats.py               # 7c. intervals, paired tests, line-weighted metrics

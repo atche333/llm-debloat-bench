@@ -96,6 +96,35 @@ def agree_method(models, use_doc, min_remove_votes):
     return method
 
 
+def agent_witnesses(model):
+    """Units the evidence agent (agent/prove.py) found a kept-feature witness for, as
+    'prog/unit' keys, over every verified round; None if the agent has not run."""
+    d = os.path.join(ROOT, "results", "agent", model)
+    found, r = set(), 1
+    while os.path.exists(os.path.join(d, f"verify{r}.json")):
+        found |= {k for k, v in json.load(open(os.path.join(d, f"verify{r}.json"))).items() if v["witness"]}
+        r += 1
+    return found if r > 1 else None
+
+
+def fuzz_witnesses():
+    path = os.path.join(ROOT, "results", "agent", "fuzz.json")
+    if not os.path.exists(path):
+        return None
+    return {f"{p}/{u}" for p, v in json.load(open(path))["programs"].items() for u in v["witness"]}
+
+
+def evidence_method(base, witnesses):
+    """Remove what `base` removes, except units with an executed kept-feature witness."""
+    def method(ctx):
+        removed = base(ctx)
+        w = witnesses()
+        if removed is None or w is None:
+            return None
+        return {u for u in removed if f"{ctx['prog']}/{u}" not in w}
+    return method
+
+
 def methods():
     m = {
         "keep-all (no debloating)": keep_all,
@@ -105,6 +134,8 @@ def methods():
         "doc inputs (FIND)": doc_inputs,
         "doc inputs + heuristic": doc_heuristic,
     }
+    if fuzz_witnesses() is not None:
+        m["doc inputs + random kept-feature tests (no LLM)"] = evidence_method(doc_inputs, fuzz_witnesses)
     jdir = os.path.join(ROOT, "results", "judge")
     for model in sorted(os.listdir(jdir)) if os.path.isdir(jdir) else []:
         if model == "mock" or model.endswith("-blind") or not os.path.isdir(os.path.join(jdir, model)):
@@ -114,6 +145,14 @@ def methods():
         for k in (3, 4, 5):
             m[f"doc + LLM [{model}] (>={k}/5 remove)"] = llm_method(model, True, k)
     judged = [x for x in sorted(os.listdir(jdir)) if x != "mock" and not x.endswith("-blind") and os.path.isdir(os.path.join(jdir, x))] if os.path.isdir(jdir) else []
+    main_model = "gemini-3.5-flash-lite"
+    if main_model in judged:
+        base = llm_method(main_model, True, 3)
+        m[f"doc + LLM [{main_model}] + random kept-feature tests (no LLM)"] = evidence_method(base, fuzz_witnesses)
+        for agent in sorted(os.listdir(os.path.join(ROOT, "results", "agent"))) if os.path.isdir(os.path.join(ROOT, "results", "agent")) else []:
+            if agent == "mock" or not os.path.isdir(os.path.join(ROOT, "results", "agent", agent)):
+                continue
+            m[f"doc + LLM [{main_model}] + prove-it agent [{agent}]"] = evidence_method(base, lambda a=agent: agent_witnesses(a))
     if len(judged) >= 2:
         m[f"doc + both models agree [{' & '.join(judged)}] (>=3/5 each)"] = agree_method(judged, True, 3)
     return m

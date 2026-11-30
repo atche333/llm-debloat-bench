@@ -1,0 +1,43 @@
+{
+ "checker_cases": 41,
+ "checker_mismatches": [],
+ "programs": {
+  "mkdir": {
+   "eval_commands": 81,
+   "eval_rejected": [],
+   "needed": 56,
+   "needed_reached": 56,
+   "reached_but_not_needed": [],
+   "excl_commands": 10,
+   "excl_allowed": []
+  },
+  "uniq": {
+   "eval_commands": 62,
+   "eval_rejected": [],
+   "needed": 41,
+   "needed_reached": 41,
+   "reached_but_not_needed": [],
+   "excl_commands": 17,
+   "excl_allowed": []
+  },
+  "sort": {
+   "eval_commands": 51,
+   "eval_rejected": [
+    {
+     "command": "for i in 1 2 3 4 5 6 7 8 9 10 11 12; do seq $i 1000 > f$i; done; $BIN f* | tail -1",
+     "reason": "only the variables $BIN and $PWD may be used"
+    },
+    {
+     "command": "printf 'b\\na\\n' > t; chmod 0 t; su nobody -s /bin/bash -c \"$BIN t\" 2>/dev/null || $BIN t",
+     "reason": "'su' is not an allowed command ($BIN, [, cat, cd, chmod, echo, false, head, ln, mkdir, printf, rm, seq, shuf, tail, test, touch, tr, true, ulimit, wc, yes)"
+    }
+   ],
+   "needed": 55,
+   "needed_reached": 55,
+   "reached_but_not_needed": [],
+   "excl_commands": 39,
+   "excl_allowed": []
+  }
+ },
+ "sandbox_write_escaped": false
+}

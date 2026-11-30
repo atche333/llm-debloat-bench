@@ -1,0 +1,1237 @@
+{
+"mkdir-0005": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "This code handles parsing numeric arguments such as permission modes specified with -m, and checking for leading minus signs is part of robust error handling for numeric inputs."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "This code checks if the input string starts with a minus sign ('-'), which handles negative numbers passed as permission modes to the -m/--mode option (e.g., -m -1 or similar invalid modes), and is required for proper error handling."
+},
+{
+"decision": "remove",
+"confidence": 0.95,
+"reason": "The marked code checks for a negative sign ('-') when parsing numeric values, but file permission modes parsed by mkdir (e.g., via -m) are non-negative octal or symbolic strings, making negative numbers invalid or unreachable."
+}
+]
+},
+"mkdir-0006": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "This block handles the error condition where parsing a numeric string (such as for the -m/--mode option) fails because no digits were found, which is necessary to correctly report invalid permission modes."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "This block handles the error condition where parsing a numeric mode (such as for -m) completely fails because no digits were read, which is necessary to correctly report invalid mode errors."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "This block handles the error condition where no digits are parsed from the mode string passed to -m/--mode, which is essential for proper error reporting of invalid mode arguments."
+}
+]
+},
+"mkdir-0010": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "This function handles out-of-memory errors by calling the memory exhaustion handler, getting the localized error string, printing an error message, and aborting, which is required for proper error handling during directory creation."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "This function handles out-of-memory errors for memory allocation failures, which is required for the kept features as specified in the prompt."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "This function handles out-of-memory errors for memory allocation failures, which is required for error reporting during directory creation."
+}
+]
+},
+"mkdir-0016": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "Function f_13 formats and prints version and authorship information, which is only used by the removed --version feature."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "Function `f_13` formats and prints program version, copyright, and author information, which belongs to the removed --version feature."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "Function f_13 implements the version information output (including author credits and copyright notice), which is part of the removed --version feature."
+}
+]
+},
+"mkdir-0017": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function handles printing version information for the --version feature, which is explicitly specified to be removed."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The function f_14 is used for printing version or help information, which are explicitly removed features."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function handles printing version and help information, which are explicitly marked for removal in the feature specification."
+}
+]
+},
+"mkdir-0031": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The code handles escaping quote characters within file names during error reporting for kept features, which can be triggered when a file name contains the quote character."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The code handles escaping quote characters within file names during error reporting, which is necessary when reporting errors for kept features like creating directories."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "This code escapes quote characters found within file names when formatting diagnostic messages, which is necessary for proper error reporting of kept features."
+}
+]
+},
+"mkdir-0033": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "This function formats strings (like file names) for error messages and diagnostics, which are required when reporting errors such as existing files or missing parents for kept features."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The function formats strings (like file names in error messages), and handling character 63 ('?') is part of general string quoting/formatting used during error reporting for kept features such as missing directories or existing files."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The function formats file names for error messages and diagnostics, which are required when reporting errors such as existing files or missing parent directories for kept features."
+}
+]
+},
+"mkdir-0037": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The function formats file names for error messages when directory creation fails, and newline characters (ASCII 10) can legally appear in directory names."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "This code handles quoting of directory names containing newline characters when reporting errors, which is part of keeping error reporting for mkdir."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "This code handles string quoting for error messages when printing file names (such as when a directory creation fails), which is required for error reporting."
+}
+]
+},
+"mkdir-0039": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The code handles tab characters (ASCII 9) in file names during error reporting and quoting, which can occur with any kept directory creation feature."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "This function is part of general quote/error formatting used when printing directory names in error messages, which are required for kept error handling features."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "This code is part of a general argument-quoting/formatting utility function used for error messages when file operations fail, which must remain functional for all kept features."
+}
+]
+},
+"mkdir-0041": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The code handles escaping backslashes in file names during error reporting for directory creation, which is needed for kept error messages."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The code handles escaping backslash characters in file names during error reporting for directory creation."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The function formats directory names for error messages, which are required when reporting failures for kept features like creating directories."
+}
+]
+},
+"mkdir-0047": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The line handles quoting of square brackets in filenames during error reporting, which is part of the kept error-handling and directory-creation features."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "This function is part of general string quoting/formatting logic used for error messages when reporting issues with directory names (such as when a directory already exists or cannot be created), which are explicitly kept features."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "This code handles string quoting for error messages involving directory names containing brackets, which are part of standard error reporting for kept features."
+}
+]
+},
+"mkdir-0051": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "This code handles string quoting and character escaping for general directory names in error messages, which are needed when reporting creation failures for any directory."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "This code handles string quoting and character escaping for general file names in error messages, which are needed when reporting errors for kept features like creating directories."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The code handles character quoting for directory names in error or diagnostic messages, which are required when reporting errors such as existing files or missing parents."
+}
+]
+},
+"mkdir-0056": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The code handles character quoting/escaping for directory names in error messages, which is part of the required error reporting functionality."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The function is part of general shell-quote formatting used for directory name error reporting, and handling character 34 (double quote) in paths is necessary for correct error messages."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The code handles character quoting/escaping for directory names in error messages, which are required for keeping all error reporting functionality."
+}
+]
+},
+"mkdir-0058": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The code handles string quoting for arbitrary file names during error reporting, which is required when reporting errors for directories containing spaces."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "Directory names containing spaces can be processed by mkdir, making the handling of character 32 (space) necessary for correct error messages and quoting."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "This line handles space characters in filenames during quoting/formatting for error messages, which can occur for any kept feature when dealing with directory names containing spaces."
+}
+]
+},
+"mkdir-0059": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "Handling single quotes in argument formatting/quoting can be triggered by unusual directory names passed to mkdir, which is part of the kept functionality."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "Character 39 (single quote) handling is part of general string formatting and quote-escaping logic used during error reporting or argument formatting, which is required even for kept features."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "Character 39 (single quote) handling is part of general string formatting and quote escaping which can be triggered by unusual file names containing single quotes."
+}
+]
+},
+"mkdir-0064": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The code handles character escaping for general directory names (ASCII character 'x'), which can be printed in error messages for any kept feature."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The line handles character 'x' (ASCII 120) for shell quoting/escaping logic used during error reporting or verbose output, which is part of general directory name processing."
+},
+{
+"decision": "keep",
+"confidence": 0.95,
+"reason": "This code is part of character-escaping logic for formatting directory names in diagnostic or error messages, which are required when handling directory creation failures."
+}
+]
+},
+"mkdir-0067": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The code handles character escaping/quoting for directory names containing character 'u' (ASCII 117), which can be encountered during normal directory creation."
+},
+{
+"decision": "keep",
+"confidence": 0.99,
+"reason": "The function processes character arguments for quoting/formatting in error or diagnostic messages, which are part of kept features like reporting errors for invalid inputs."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The code handles character quoting/escaping for arbitrary directory names, which can be executed during error reporting or normal path handling."
+}
+]
+},
+"mkdir-0068": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 0.99,
+"reason": "This is part of a large switch-case statement handling character quoting for general shell arguments or error messages, where character 't' (ASCII 116) just happened to miss test coverage but is a valid character in directory names."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The code handles character routing for directory name quoting/escaping during error reporting or output formatting, which is part of general directory creation and error handling."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "This is part of a large switch-case statement handling character quoting for directory names or error messages, where character 116 ('t') is just one of many standard printable characters that can appear in paths."
+}
+]
+},
+"mkdir-0069": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "This code is part of a character-quoting switch statement that handles arbitrary characters in directory names during error reporting, which is required for keeping all error reporting features."
+},
+{
+"decision": "keep",
+"confidence": 0.99,
+"reason": "This code is part of a character-quoting or formatting switch-case block used when printing file names in error messages, which are required to be kept."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "This function is part of quote/escaping logic used for formatting error messages containing directory names, which are required for error reporting."
+}
+]
+},
+"mkdir-0070": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 0.99,
+"reason": "This switch statement handles character parsing for symbolic permission modes (like 'r'), which is a core required feature."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The code handles character routing for parsing symbolic mode strings used in setting permission bits (-m/--mode), which is a kept feature."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The line handles character 'r' (ASCII 114) identically to all surrounding alphanumeric characters by jumping to case_125, which is clearly part of general mode string or argument parsing needed for -m/--mode."
+}
+]
+},
+"mkdir-0071": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "This is part of a character-dispatch table (likely for quote or mode parsing) where individual character cases might not be hit by every test suite run, but general input parsing is required for modes."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "This code is part of a generic character-quoting/escaping state machine used when formatting file names in error messages, which are required for kept features."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "This code is part of a general character-quoting/escaping state machine used when printing file names in error messages, which are required by the kept features."
+}
+]
+},
+"mkdir-0072": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The code handles character routing for mode parsing or error quoting logic which can encounter any printable character depending on input arguments."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The code handles character classification in argument or mode parsing where character 'p' (ASCII 112) is part of general string or symbolic mode processing."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The code handles character routing for parsing mode strings or path names, which are essential for the kept directory creation and permission setting features."
+}
+]
+},
+"mkdir-0073": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The code handles character routing for parsing mode specifications, which is needed for the kept -m/--mode feature."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "This code handles parsing or processing characters for symbolic mode or directory name strings, which can be reached under unusual inputs during normal operation."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "This code is part of a large character dispatch table for parsing symbolic modes (like -m), which is a kept feature."
+}
+]
+},
+"mkdir-0074": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "This code handles standard character parsing (character 'n', ASCII 110) within mode or argument processing which is fully part of the kept feature set."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "This code handles parsing of characters (ASCII 110, 'n') for mode specifications like symbolic modes, which are required by the kept -m/--mode feature."
+},
+{
+"decision": "keep",
+"confidence": 0.99,
+"reason": "The code handles character 'n' (ASCII 110) in a large switch-like dispatcher for parsing permissions/modes (-m), which is a kept feature."
+}
+]
+},
+"mkdir-0076": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "This code is part of mode parsing or quote handling routines used by the mode parsing library, which handles valid character ranges for permissions and modes."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "This function is part of the mode parsing logic used by the -m/--mode feature to parse permission specifications, which is a required feature."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "This code is part of the mode parsing logic used by the -m/--mode feature to parse character flags, and characters like 'l' could potentially be reached during symbolic mode parsing."
+}
+]
+},
+"mkdir-0077": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The function parses characters (including 'k') for quoting file names in diagnostic and error messages, which are required for keeping error reporting functionality."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "This code is part of a general character-quoting/formatting utility routine used for rendering file names in error messages, and character 'k' (ASCII 107) can appear in directory names."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The character 'k' (ASCII 107) can appear in directory names when creating directories with characters outside the tested subset, so handling it is required for full directory creation support."
+}
+]
+},
+"mkdir-0080": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "This code is part of a character dispatch table (likely quote-escaping or shell-quoting for verbose output or error messages), and handling character 104 ('h') is necessary for correct parsing of arbitrary directory names containing 'h'."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The code handles character classification for parsing directory names or arguments in standard input, which is part of general command execution rather than a removed feature."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The code handles character classification for parsing directory names or arguments, which is part of general input handling for kept features."
+}
+]
+},
+"mkdir-0081": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "This code is part of a large character-dispatch switch statement used for general string or quote quoting/formatting, and character 'g' (ASCII 103) could be encountered when handling directory names or error messages."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The code handles character classification in argument or mode parsing that can process any alphanumeric character including 'g' (ASCII 103), which may appear in file names or symbolic modes."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "This function handles character classification for quoting or parsing path/mode arguments, and character 'g' (ASCII 103) is a valid character in directory names or mode strings."
+}
+]
+},
+"mkdir-0082": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "This code is part of a general character-dispatch routine (likely handling mode string parsing for -m), and the unexecuted character 'f' (ASCII 102) can be reached during valid symbolic mode parsing."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "This switch-case handles character parsing for symbolic permission modes (like -m), which is a kept feature, and the specific character 'f' (ASCII 102) was simply never hit during testing."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "This function is part of the mode-parsing logic for `-m`, and individual character checks for letters like 'f' (ASCII 102) are part of handling general symbolic or octal mode strings which are required features."
+}
+]
+},
+"mkdir-0083": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The code handles character classification in argument or mode parsing where character 'e' (ASCII 101) must be handled correctly alongside surrounding alphanumeric characters."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The function processes character input for command-line argument or mode parsing, and handling character 'e' (ASCII 101) is part of general string or mode parsing that could be reached under kept features."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The function processes character input for quoting or parsing directory names, and character 'e' (ASCII 101) is a valid character that might appear in directory names."
+}
+]
+},
+"mkdir-0084": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 0.99,
+"reason": "The code handles character 'c' (ASCII 99, 'c') identically to surrounding alphanumeric characters in a general parser or mode-string processor, which is needed for parsing symbolic mode strings like 'u+rwx'."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The line handles the character 'c' (ASCII 99) falling through to a common case handler in what appears to be a general-purpose quote/escaping or parsing function, which can be reached when processing directory names containing the letter 'c'."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The code handles character 'c' == 99 ('c') and directs it to the same common parsing logic as surrounding alphanumeric characters used in processing symbolic modes."
+}
+]
+},
+"mkdir-0085": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "This switch-case statement handles general character parsing for symbolic permission modes (e.g., -m), and character 'b' (ASCII 98) is a valid character that can appear in mode strings or path parsing."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "This code is part of a large switch-case block parsing general symbolic file modes used by the kept -m/--mode feature, and character 'b' (ASCII 98) is simply an untested branch in mode parsing."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "This code is part of a large switch-case statement handling character parsing for mode strings (used in -m/--mode), and the missing branch for character 'b' (ASCII 98) is simply an untested input path rather than dead feature code."
+}
+]
+},
+"mkdir-0086": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 0.99,
+"reason": "The code handles character parsing ('a', ASCII 97) within mode/argument parsing used by the kept -m/--mode feature, which can be reached under specific inputs."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "This code is part of a character dispatch table for parsing modes (-m/--mode), which is a kept feature."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "This code is part of character classification/parsing for mode strings (used by -m/--mode), which is a kept feature."
+}
+]
+},
+"mkdir-0088": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The function parses permission modes for the -m option, and character 93 (']') could theoretically be part of a symbolic mode or mode string being parsed."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The function parses permission modes for the -m option, which is a kept feature, and characters like ASCII 93 (']') can appear in valid symbolic mode strings."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The function parses permission modes for the kept -m/--mode feature, and character 93 (']') could theoretically be part of a symbolic mode string."
+}
+]
+},
+"mkdir-0115": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "This code is part of a standard character-quoting/escaping state machine used across coreutils for formatting file names in error messages and diagnostics, which must be kept."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "This function is part of general argument quoting/formatting used across coreutils utilities, and character 61 ('=') could be encountered in file names or options handled by the program."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "This code is part of a standard character-quoting/escaping switch statement used by coreutils for formatting file names in error messages, which must be kept."
+}
+]
+},
+"mkdir-0118": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "This code is part of string quoting and formatting routines used for general error messages and diagnostics, which are required for reporting errors on directory names."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The code handles character classification in a quoting/formatting routine that is part of general string processing used across error messages and diagnostics."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The code handles character classification in a quoting/formatting helper function that may process directory names, and lack of test coverage for one specific character does not mean the path handling logic is unused."
+}
+]
+},
+"mkdir-0123": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 0.95,
+"reason": "This code is part of the quoting and escaping logic used for formatting verbose diagnostics or error messages with unusual file names, which are not needed by the kept core directory creation features."
+},
+{
+"decision": "remove",
+"confidence": 0.95,
+"reason": "This code is part of the quoting and formatting subsystem used for printing verbose error/diagnostic messages or program output, which are not needed for the core directory creation features."
+},
+{
+"decision": "remove",
+"confidence": 0.95,
+"reason": "This code is part of the quoting and escaping formatting logic (used in verbose/error printing or option formatting) which is not needed for core directory creation and mode setting."
+}
+]
+},
+"mkdir-0124": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 0.95,
+"reason": "This function is part of quotearg/locale-dependent printing used exclusively for verbose messages (--verbose), which have been removed according to the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 0.95,
+"reason": "This code handles multibyte locale characters and quote-escaping logic for diagnostic/verbose messages, which are not needed since verbose output and help/version text are removed."
+},
+{
+"decision": "remove",
+"confidence": 0.95,
+"reason": "This code handles multi-byte characters and quote-escaping logic for file names in diagnostics, which is only used by the removed verbose feature and general quote formatting not triggered during normal error reporting for basic directory creation."
+}
+]
+},
+"mkdir-0125": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 0.95,
+"reason": "The code handles quoting styles and verbose/help formatting routines which are not needed since verbose, help, and version flags have been removed."
+},
+{
+"decision": "remove",
+"confidence": 0.99,
+"reason": "This code handles quoting formatting used for verbose or error diagnostics when printing file names, which is not needed for the kept core directory creation features."
+},
+{
+"decision": "remove",
+"confidence": 0.99,
+"reason": "The code handles quoting styles and verbose/help formatting options that are not needed since verbose messages and help/version texts are removed."
+}
+]
+},
+"mkdir-0133": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The unexecuted line handles out-of-memory errors during malloc, and error handling for out-of-memory is explicitly required to be kept."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "This code handles the out-of-memory error case when allocating a mode_change structure for the -m/--mode feature, which is explicitly required to keep working."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The code handles memory allocation failure (out of memory) for the mode parsing feature, which is explicitly required to be kept."
+}
+]
+},
+"mkdir-0134": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The unexecuted code handles appending subsequent mode changes to the linked list when multiple mode arguments are provided with -m, which is a core feature that must be kept."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The unexecuted code handles appending subsequent mode changes to the linked list when multiple mode arguments are provided with -m, which is a core feature that must be kept."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "This function appends mode changes to a linked list, and the unexecuted 'else' branch handles adding subsequent mode changes when multiple mode arguments or complex symbolic modes are parsed with -m/--mode."
+}
+]
+},
+"mkdir-0136": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "This function parses symbolic mode strings for the -m/--mode feature, which is explicitly required to be kept."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "This code parses and constructs mode changes for the -m/--mode feature, which is explicitly required to be kept."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "This function parses symbolic permission modes (like u+rwx,g-w) specified via the -m/--mode option, which is a required feature."
+}
+]
+},
+"mkdir-0135": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The code handles out-of-memory or allocation failure when processing mode changes, which is part of the required error-handling for the -m/--mode feature."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "This error-handling path returns out-of-memory or allocation failure indications when parsing numeric file modes, which is part of the kept mode-setting feature requirements."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The code handles memory allocation failure (returning a special error indicator when `f_36` returns NULL) for mode parsing, which is part of the required error handling for the mode feature."
+}
+]
+},
+"mkdir-0137": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The function handles symbolic mode changes like copy-permissions (flag bit 2), which are part of the kept feature set for -m/--mode."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "This function parses and applies mode changes (such as symbolic modes like `u+rwx`), which are explicitly requested to be kept, even if specific flag combinations in this block were not covered by the test suite."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The function `f_34` processes permission mode changes (-m/--mode), and the unchecked block specifically handles the flag value '2' associated with relative/copy mode changes (like `u=g`), which are valid symbolic modes that must be supported."
+}
+]
+},
+"mkdir-0138": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The code handles symbolic permission changes involving directory-specific bits (`X` flag), which is part of the required feature set for setting permission bits with symbolic modes."
+},
+{
+"decision": "keep",
+"confidence": 0.95,
+"reason": "The function `f_34` is part of parsing and applying symbolic/numeric file modes (like `-m`), and the unexecuted lines handle specific permission change flags (e.g., the 'X' operator or similar conditional bits) which can be triggered by standard symbolic mode specifications kept in the feature list."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The function f_34 parses and applies symbolic mode changes (like `-m`), and the unexecuted lines handle specific mode change flags (like the 'X' conditional copy-permission or similar special symbolic mode handling) which are part of standard mode parsing that must remain functional for kept features."
+}
+]
+},
+"mkdir-0139": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The function processes mode changes for the -m/--mode feature, and operators like '+' (43) and '-' (45) are part of standard symbolic mode parsing which can be exercised by user inputs."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The function processes mode changes for the kept -m/--mode feature, and operators such as '+' (ascii 43) and '-' (ascii 45) are standard symbolic mode operations that can be executed given different user mode arguments."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The function processes mode changes for the kept -m/--mode feature, and operators like '+' (ASCII 43) and '-' (ASCII 45) can be executed by symbolic mode strings such as u+rwx or g-w."
+}
+]
+},
+"mkdir-0140": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The functions handle symbolic mode operations like '+' (case_43) and '-' (case_45), which are essential for parsing and applying user-specified permission changes via the kept -m/--mode feature."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The function `f_34` handles mode changes such as '+', '-', and '=' specified by the `-m` option, meaning all case operators (`case_43`, `case_45`) are required to support symbolic modes like `u+rwx` or `g-w`."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The function f_34 evaluates mode changes such as '+', '-', and '=' specified by the -m/--mode option, meaning code handling case_43 ('+') and case_45 ('-') is necessary for symbolic mode parsing even if not exercised by the specific test suite run."
+}
+]
+},
+"mkdir-0141": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "This function frees mode-change structures allocated for the -m/--mode feature, which must be kept working."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The function f_35 frees mode change structures, which is required when using the -m/--mode feature to parse and apply permissions."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "This function frees a linked list of mode changes (parsing modes for the -m/--mode option), which is a kept feature, even if this specific cleanup routine was not hit during the test suite execution."
+}
+]
+},
+"mkdir-0142": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The code reports an error when a file exists at the target path but is not a directory, which is part of the required error handling for creating directories."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The code reports the required error when a target path exists but is not a directory, which is part of the kept error handling features."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The code reports an error when a file exists at the target path but is not a directory, which is part of the required error handling for creating directories."
+}
+]
+},
+"mkdir-0147": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The code changes directory to root when processing absolute paths with -p, which is part of the required parent directory creation feature."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The code handles changing directory to the root ('/') when creating parent directories with -p, which is a necessary part of absolute path resolution under mkdir -p."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The code handles creating absolute path parent directories via chdir('/'), which is part of the required -p feature when given absolute paths not yet tested."
+}
+]
+},
+"mkdir-0148": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The code at line 3667 (`slash++`) increments the pointer past leading slashes in a directory path, which is necessary for correctly parsing absolute paths when creating parent directories with -p."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The code at line 3667 (`slash++`) advances the pointer past leading slashes in an absolute path during parent directory creation, which is necessary for the kept `-p` feature to parse and create nested directories correctly."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The code at line 3667 increments the `slash` pointer past leading slashes when parsing absolute paths, which is necessary for the kept parent directory creation feature (`-p`)."
+}
+]
+},
+"mkdir-0150": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The code handles error cleanup when creating parent directories via -p fails, which is part of the kept feature set."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "This error-handling block executes when creating parent directories fails, which is part of the required -p feature's error reporting."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The code handles error cleanup when creating parent directories fails during the -p feature."
+}
+]
+},
+"mkdir-0151": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code prints verbose messages via `v_4`, which is explicitly listed as a removed feature."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code is inside an `if (v_4)` check corresponding to the verbose (`-v`) feature, which is explicitly listed in the feature specification to be removed."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code prints verbose messages via `v_4` when a directory is created, which is part of the removed `-v/--verbose` feature."
+}
+]
+},
+"mkdir-0156": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "This line skips consecutive slashes in a directory path (e.g., 'a//b'), which can occur during path parsing for kept features like parent directory creation."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "This line increments the pointer past consecutive slash characters (e.g. 'a//b') when parsing directory paths with -p, which is a standard path normalization necessary for creating parent directories."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "Line 3869 (`slash++;`) is part of the path parsing loop for `-p/--parents` that skips consecutive slashes, which is essential for correctly handling paths with multiple slashes like `a//b`."
+}
+]
+},
+"mkdir-0159": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code prints verbose messages (controlled by `v_4`), which are explicitly specified as removed features."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code prints verbose messages (`v_4`), which are explicitly specified as removed features."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The unexecuted block prints verbose messages (controlled by `v_4`), which are explicitly removed by the feature specification."
+}
+]
+},
+"mkdir-0165": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The code reports an error when a target path exists but is not a directory, which is part of the required error-handling behavior for existing files during directory creation."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The code handles the error case when a target path exists but is not a directory, which is part of the required error reporting for existing files under the kept features."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The code handles the error case where an existing target file is not a directory when creating directories, which is part of the required error reporting for existing files."
+}
+]
+},
+"mkdir-0168": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "This is a standard memory deallocation utility function that may be used during error handling or cleanup for kept features like parsing modes or parent directory creation."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "This is a standard memory deallocation utility function (`free(p)`) that may be called during error handling or cleanup for kept features like parsing modes or creating directories."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "This is a standard memory deallocation utility function (`free(p)`) that may be called during error handling or memory cleanup paths for the kept features like mode parsing or parent directory creation."
+}
+]
+},
+"mkdir-0172": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function checks for standard output errors and closing stdout, which only pertains to outputting help or version text (both of which are removed features)."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function handles stdout flushing and closing upon program exit; since verbose messages, help, and version output are removed, standard output is never written to and this error-checking cleanup code is entirely dead."
+},
+{
+"decision": "invalid",
+"confidence": 0.0,
+"reason": ""
+}
+]
+},
+"mkdir-0174": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "This function calculates the effective length of a directory path by stripping trailing slashes, which is essential for the -p/--parents feature when processing paths like 'dir/sub/'."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "This function calculates the effective path length by stripping trailing slashes, which is necessary for correct directory creation and parent directory handling under the -p flag."
+},
+{
+"decision": "keep",
+"confidence": 0.95,
+"reason": "The function calculates the effective length of a directory path by stripping trailing slashes, which is necessary for the -p/--parents feature to correctly handle paths like 'dir/sub/'."
+}
+]
+},
+"mkdir-0175": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code block exclusively prints the --help usage information and option descriptions, which are explicitly removed features."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code block implements the --help and --version usage text output, which are explicitly listed as features to remove."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code block implements the --help and usage text, which are explicitly specified as features to be removed."
+}
+]
+},
+"mkdir-0177": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The marked lines handle option 'v' (-v/--verbose), help (-130), and version (-131), which are explicitly specified as features to remove."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The selected lines handle command-line option parsing for the verbose (-v) option, help text, and version information, all of which are explicitly listed as removed features in the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The selected lines handle command-line option parsing for verbose mode (-v/--verbose) and help/version flags (-130, -131), which are explicitly specified as removed features."
+}
+]
+},
+"mkdir-0178": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code block handles the -v/--verbose flag, --help, and --version options, all of which are specified as features to remove."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code block handles the -v/--verbose, --help, and --version options, all of which are explicitly listed as removed features in the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code block implements the -v/--verbose option, help text, and version information, all of which are specified as removed features."
+}
+]
+},
+"mkdir-0179": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 0.99,
+"reason": "The code at line 5059 handles the case where mode parsing returns a special error value (change == 1), which in coreutils' mode parser typically represents a diagnostic/allocation failure for unsupported complex modes or out of memory in mode parsing, but here it's dead code not reached by tests and associated with internal error handling paths that are unreachable for standard numeric or symbolic"
+},
+{
+"decision": "remove",
+"confidence": 0.99,
+"reason": "The code at line 5059 is executed when `f_33` returns a special indicator `(struct mode_change *)1`, which represents an out-of-memory condition in the mode-parsing library (xmalloc failure) rather than a valid symbolic mode, and coreutils handles memory exhaustion by aborting internally rather than this specific branch for the kept features."
+},
+{
+"decision": "remove",
+"confidence": 0.95,
+"reason": "The function f_4() is called when the mode change parser returns a specific error value (change == 1), which in coreutils mode-string parsing represents a memory allocation failure or syntax error that cannot occur under normal operation or corresponds to internal library states that are unreachable or dead code for valid mode specifications."
+}
+]
+},
+"mkdir-0180": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "This block handles the error case when a directory already exists without the -p option, reporting 'cannot create directory' with error code EEXIST (17) as required by the kept error reporting features."
+},
+{
+"decision": "remove",
+"confidence": 0.99,
+"reason": "The code handles `mkdir` without `-p` succeeding when the directory already exists (`dir_created == 0`), which coreutils `mkdir` normally treats as an error ('File exists', errno 17), but the kept feature specification explicitly states that for `-p` it is no error if the directory exists, and without `-p` an existing directory is an error handled elsewhere."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code block handles the case where a directory already exists without the -p option, but the kept feature specification explicitly states that existing directories with -p should not error, while without -p existing directory creation fails at the syscall level (f_39) returning dir_created = 0 due to EEXIST, which coreutils handles by reporting that the file exists; however, this specific error"
+}
+]
+},
+"mkdir-0182": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code block is inside a check for `v_4`, which is only set when the removed `-v`/`--verbose` option is used."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code block is inside a check for `v_4`, which is only set by the `-v`/`--verbose` option that is specified for removal."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code block prints the verbose \"created directory\" message, but the -v/--verbose feature has been explicitly removed by the feature specification."
+}
+]
+}
+}

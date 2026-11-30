@@ -1,0 +1,4068 @@
+{
+"sort-0001": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The unexecuted code handles standard output write errors and exit reporting when flushing streams, which is essential error handling required by the kept features."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The unexecuted code handles standard output write errors and exit reporting when writing sorted lines to stdout, which is a required error-handling feature for keeping basic sorting functionality working."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The unexecuted code handles standard output write errors, which is part of the required error handling for kept features."
+}
+]
+},
+"sort-0003": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The code handles error conditions during stream closing and checking previous failures, which are part of the required error reporting for reading and processing input files."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "This line is part of the stream closing and error-handling logic (ferror/fclose failure paths), which is required for proper error reporting on input/output streams even for basic sorting."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The unexecuted line is part of error handling for file closing and stream state failures, which are essential for robust error reporting during standard input/output operations required by the kept features."
+}
+]
+},
+"sort-0004": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The unexecuted code handles stream closing errors and error numbers during file cleanup, which is part of the required error reporting for I/O operations on input or output streams."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The unexecuted code handles error conditions during stream closing and error reporting, which are required for robust I/O error handling in the kept features."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The unexecuted block handles error conditions related to closing input streams (like checking errno when fclose fails), which is part of the required error reporting for reading input files."
+}
+]
+},
+"sort-0005": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 0.95,
+"reason": "Function f_23 compares two strings using f_22, which is needed for plain byte/locale order sorting (-d, -f, etc., are removed, but basic string comparison still requires a comparison function)."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "This comparison function uses f_22, which suggests case-insensitivity or folding, but since general byte/locale ordering must be supported, it might be involved in string comparison paths for sorting."
+},
+{
+"decision": "remove",
+"confidence": 0.95,
+"reason": "The function uses f_22, which applies case-folding or dictionary transformations used for removed ordering modes like -f or -d."
+}
+]
+},
+"sort-0006": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The function checks if a character is alphanumeric, which is only needed for removed sorting options like -d (dictionary order) or -f (ignore case)."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function checks if a character is alphanumeric, which is only needed for removed ordering options like -d (dictionary order) or -f (ignore case)."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The function checks if a character is alphanumeric (digits 0-9 or letters A-Z/a-z), which is only used for removed ordering modes like dictionary or numeric sorting, and was never executed during the test suite for plain byte/locale sorting."
+}
+]
+},
+"sort-0007": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 0.95,
+"reason": "This function checks if a character is alphabetic (A-Z or a-z), which is used by removed ordering modes like dictionary or fold case, and is not needed for plain byte/locale sorting."
+},
+{
+"decision": "remove",
+"confidence": 0.95,
+"reason": "This function checks if a character is alphabetic (A-Z or a-z), which is used for sorting modifications like dictionary order (-d) or case-insensitivity (-f), but plain byte/locale sorting does not require this check."
+},
+{
+"decision": "remove",
+"confidence": 0.95,
+"reason": "This function checks if a character is an alphabetic letter, which is only needed for locale-dependent or dictionary-order sorting options that have been removed."
+}
+]
+},
+"sort-0008": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function checks if a character is a digit (0-9), which is only needed for numeric or general-numeric sorting options that have been removed."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function checks if a character is a digit ('0' through '9'), which is only used for sorting options like numeric sorting (-n) that have been removed."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function checks if a character is a digit (0-9), which is used exclusively for numeric sorting options (-n) and key fields (-k), both of which are removed features."
+}
+]
+},
+"sort-0010": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function converts uppercase letters to lowercase, which is only needed for case-insensitive sorting (-f), a feature that has been removed."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function converts uppercase ASCII characters to lowercase, which is only needed for case-insensitive sorting (-f), a removed feature."
+},
+{
+"decision": "remove",
+"confidence": 0.99,
+"reason": "This function converts uppercase characters to lowercase, which is only needed for the dictionary/folding ordering modes that have been removed."
+}
+]
+},
+"sort-0011": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 0.95,
+"reason": "This function appears to be part of temporary/tempfile path handling (like for the removed -T option), and is completely unexecuted and unnecessary for basic sorting and I/O."
+},
+{
+"decision": "remove",
+"confidence": 0.95,
+"reason": "This function appears to extract the base name or temporary directory components (stripping slashes) specifically needed for removed tuning options like -T/--temporary-directory, and was never executed during test runs of the kept features."
+},
+{
+"decision": "remove",
+"confidence": 0.99,
+"reason": "This function appears to be used exclusively for extracting base names or handling temporary files for removed features like --files0-from or -T/--temporary-directory, and was never executed during the test suite for basic sorting."
+}
+]
+},
+"sort-0012": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 0.9,
+"reason": "The function f_36 is not called anywhere in the program, is unexecuted in the test suite, and appears to be dead code or related to removed command-line options like --help or --version."
+},
+{
+"decision": "remove",
+"confidence": 0.95,
+"reason": "The function f_36 is never called in the program and its invocation of f_35(1) corresponds to handling removed features like --help or --version."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The function is never executed by any test and corresponds to help or version output handling, which are explicitly excluded from the kept features."
+}
+]
+},
+"sort-0013": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function is a utility for parsing ambiguous command-line option arguments, which is unnecessary since all removed options have been stripped and the kept features do not use it."
+},
+{
+"decision": "remove",
+"confidence": 0.99,
+"reason": "This function is used for command-line argument/option parsing (like XGETOPT or similar lookup helpers) for removed features and long options, and was never executed during testing of the kept core sorting features."
+},
+{
+"decision": "remove",
+"confidence": 0.99,
+"reason": "This function is a general-purpose command-line option/argument matcher (like Xgetopt or parsing ambiguous options) that is never executed by any of the kept features."
+}
+]
+},
+"sort-0014": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 0.99,
+"reason": "This error reporting function is exclusively for invalid or ambiguous command-line arguments of removed options, as basic sorting features do not parse complex argument values via this routine."
+},
+{
+"decision": "remove",
+"confidence": 0.99,
+"reason": "The function reports invalid or ambiguous argument errors for options, but all command-line options related to sorting tuning and keys have been removed."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function reports invalid or ambiguous command-line option arguments, which are only associated with removed features like custom ordering options or tuning parameters."
+}
+]
+},
+"sort-0015": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "Function f_32 prints valid arguments for command-line options like --help or invalid option messages, which are removed features."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "Function f_32 prints valid arguments for command-line options such as help or version, which are excluded from the kept features."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "Function f_32 prints valid arguments for command-line options like --help or invalid option messages, which are removed features."
+}
+]
+},
+"sort-0016": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function is exclusively used for parsing complex argument lists or options that have been removed from the debloated feature specification (such as tuning parameters or extended configuration lists)."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "Function f_29 parses and validates command-line arguments against a list (like arglist/vallist), which is exclusively used for options and tuning parameters that have been removed."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function handles argument parsing error reporting for removed features like tuning parameters and options."
+}
+]
+},
+"sort-0018": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "Function f_39 handles scaling values for tuning options like -S, which are explicitly removed features."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The function f_39 handles scaling for tuning options like -S (buffer size) and --batch-size, which are explicitly removed features."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This scaling function is exclusively used for parsing tuning options like -S (buffer size) with scale suffixes (e.g., 'K', 'M'), which are explicitly removed features."
+}
+]
+},
+"sort-0019": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function parses numbers with power/base scaling (used for tuning options like -S), which have been removed from the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function parses multipliers/powers for tuning options like -S, which are explicitly excluded by the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function parses numbers with multipliers (power/base), which is exclusively used by tuning options like -S (buffer size) that have been removed."
+}
+]
+},
+"sort-0020": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function parses numeric strings with size suffixes (like K, M, G), which are only used by tuning options such as -S and --batch-size that have been removed."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "Function f_38 implements xstrtol with size multipliers and suffixes, which are only needed for tuning options like -S that have been removed from the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "Function `f_38` is xstrtol/xstrtoumax used for parsing numeric options with multipliers (like `-S` buffer size), which are all removed in this debloated version."
+}
+]
+},
+"sort-0023": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 0.95,
+"reason": "This function parses integers with scale suffixes (like -S for memory tuning), which is only used by removed options."
+},
+{
+"decision": "remove",
+"confidence": 0.95,
+"reason": "Function `f_41` parses numbers with unit suffixes (like K, M, G), which are only used by removed tuning options such as -S (buffer size)."
+},
+{
+"decision": "remove",
+"confidence": 0.99,
+"reason": "This function parses integers with scale suffixes (like -S memory tuning), which is removed because all tuning and memory-size options are excluded from the kept features."
+}
+]
+},
+"sort-0024": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function handles command-line argument parsing errors for numeric options (such as memory tuning or batch size) that have been removed from the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function handles command-line argument parsing errors for numeric options (such as tuning parameters like -S or --batch-size) that are not part of the kept feature set."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function is used exclusively for reporting errors in command-line arguments related to tuning options (like -S or --batch-size) which are removed in the feature specification."
+}
+]
+},
+"sort-0025": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function is solely responsible for reporting command-line option parsing errors via getopt/xstrtol, which are no longer needed since all removed options have been stripped."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function is solely responsible for handling command-line option parsing errors via getopt, but all command-line options outside the kept set (-r, -s, -u, -z) are removed."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function is solely responsible for handling command-line option parsing errors (--help, --version, and removed options), which are not needed for the kept features."
+}
+]
+},
+"sort-0028": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "This function handles collation and potential collation errors during line comparison for sorting, which is essential for standard byte or locale sorting."
+},
+{
+"decision": "remove",
+"confidence": 0.9,
+"reason": "The function handles locale-specific collation fallback and error reporting (`f_51`), which are not needed for plain byte-order sorting as specified by the feature set."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "This function handles collation and error reporting when comparing lines, which is necessary for general line sorting even if specific branches weren't hit during the test suite execution."
+}
+]
+},
+"sort-0030": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The function allocates memory using malloc and handles out-of-memory errors by calling f_4(), which is required for general error reporting across all retained features."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "This function implements standard memory allocation with out-of-memory error handling, which is explicitly required for all kept features when handling failures."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The unexecuted code handles out-of-memory errors for malloc, which is required for general robust error reporting of the kept features."
+}
+]
+},
+"sort-0033": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "This function handles memory allocation with out-of-memory error checking (via f_4), which is required for error handling when sorting lines."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "This function allocates memory using calloc and handles out-of-memory errors by calling f_4, which is required for basic core operations like sorting input lines."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "This function allocates memory with calloc and handles out-of-memory errors by calling f_4, which is required for basic operations like sorting lines."
+}
+]
+},
+"sort-0034": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "This function is a general memory allocation and copy wrapper (similar to xmemdup) that may be needed for line buffering or node storage during sorting."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "This function allocates memory and copies data, which is a fundamental utility that could be needed by core sorting and line handling routines for the kept features."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The function allocates memory and copies a buffer, which is a generic utility function likely needed for line storage or buffering during sorting operations."
+}
+]
+},
+"sort-0035": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The function f_4 reports a memory exhaustion error and aborts, which is required for the kept feature covering out-of-memory error handling."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The function f_4 handles out-of-memory errors by reporting them and aborting, which is explicitly required to be kept for all error reporting."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "This function handles memory exhaustion errors, which is explicitly required to be kept by the feature specification."
+}
+]
+},
+"sort-0036": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The function prints program version and copyright information, which corresponds to the removed '--version' feature."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function prints the program version and author information for the --version command-line option, which is explicitly excluded from the kept features."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "Function f_55 implements the --version output (printing copyright, license, and author information), which is explicitly excluded by the feature specification ('--help and --version' are removed)."
+}
+]
+},
+"sort-0037": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function handles author attribution printing for the --version output, which is explicitly specified to be removed."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function handles author metadata for the --version command, which is explicitly removed by the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function handles author attribution printing for the --help and --version options, both of which are explicitly excluded by the feature specification."
+}
+]
+},
+"sort-0038": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function implements version and help output reporting, which are explicitly listed in the feature specification as features to be removed."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function implements version and help output (--version / --help), which are explicitly excluded by the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function is a wrapper for printing help or version information, which are explicitly removed features."
+}
+]
+},
+"sort-0039": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 0.8,
+"reason": "This function converts a uintmax_t integer to a string and is likely used for formatting numbers in diagnostics, warnings, or memory/batch size reports that could be triggered during execution."
+},
+{
+"decision": "keep",
+"confidence": 0.8,
+"reason": "Function f_58 formats integer values into strings (likely for buffer size or line number formatting) which may be used by error handling or auxiliary features retained in the program."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "This function converts a uintmax_t integer to a string and is called by f_196 and f_199, which are likely involved in formatting buffer sizes, counts, or diagnostics needed during core sorting operations."
+}
+]
+},
+"sort-0043": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function performs numeric/human-numeric sorting (handling decimal points, thousands separators, and exponents), which is only needed for the removed `-n`, `-g`, `-h`, etc. options since the kept features only use plain byte/locale order."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function performs numeric/human-numeric sorting (handling decimal points, thousands separators, and signs), which belongs to removed ordering modes like -n and -h; plain byte/locale sort does not use it."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function performs numeric/human-numeric sorting (handling decimal points and thousands separators), which is part of removed ordering modes like -n and -h."
+}
+]
+},
+"sort-0044": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function compares strings using decimal points and thousands separators, which is only used for numeric ordering options (-g, -h, -n) that have been removed."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function is used for numeric or specialized parsing in removed ordering modes such as general-numeric (-g) or human-numeric (-h), and is never executed by any kept feature."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function is used for numeric or specialized ordering modes (-n, -g, -h, etc.), which are explicitly excluded by the feature specification."
+}
+]
+},
+"sort-0047": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The function initializes token structures for key fields (-k, -t), which are among the removed features."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function initializes token structures used exclusively for parsing key fields (-k), which are explicitly excluded by the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function initializes token structures used exclusively for parsing key fields (-k), which are removed features."
+}
+]
+},
+"sort-0048": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The function `f_69` operates on `struct Tokens`, which is part of token-based field parsing (-k/-t), a removed feature."
+},
+{
+"decision": "remove",
+"confidence": 0.99,
+"reason": "Function f_69 is part of line tokenization (struct Tokens), which is only used for key fields (-k) and advanced parsing options that are excluded from the kept feature set."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The function f_69 deals with parsing tokens (struct Tokens), which is exclusively used for complex field-based sorting (-k, -t) and other removed features, and is never executed during basic line sorting."
+}
+]
+},
+"sort-0049": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "Function f_68 parses tokens/lines from input files using obstacks, which is essential for standard sorting of lines in the kept feature set."
+},
+{
+"decision": "remove",
+"confidence": 0.99,
+"reason": "This function parses input into complex tokens/fields (using struct Tokens), which is only needed for the removed key fields (-k, -t) feature."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The function parses input into tokens, which is necessary for reading and sorting lines from files or standard input for the kept features."
+}
+]
+},
+"sort-0050": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "This function reports read errors on input files during sorting, which is part of the required error handling for kept features."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "This function handles read errors and end-of-file conditions for input files, which is necessary for error reporting on kept features like reading input files."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "This function handles read errors and end-of-file conditions when reading input files, which is necessary for core file input functionality."
+}
+]
+},
+"sort-0051": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function initializes random read sources for the random shuffle sorting mode (-R), which is explicitly excluded by the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function initializes a random read source for the random shuffle ordering option (-R), which is explicitly excluded by the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function sets up a random read source used exclusively by the -R (random sort) feature, which is explicitly excluded from the feature specification."
+}
+]
+},
+"sort-0053": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function initializes random read sources, which are exclusively used for the removed random shuffle ordering mode (-R)."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function initializes random read sources, which is exclusively used for the removed random shuffle ordering mode (-R)."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function is part of the `randread` module used exclusively for the removed random shuffle ordering mode (-R)."
+}
+]
+},
+"sort-0054": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function is used exclusively by the randread source for random shuffling (-R), which is explicitly excluded from the kept features."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function is used for reading random data for the -R (random sort) feature, which is explicitly excluded from the kept features."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function is used for random read operations required by the removed -R (random sort) option."
+}
+]
+},
+"sort-0056": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function handles random number generation for the removed -R (random sort) feature and is never executed by the kept sorting modes."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function is part of the random read source implementation used exclusively for the removed random sort (-R) feature."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function handles random source generation for the removed random sort (-R) feature."
+}
+]
+},
+"sort-0062": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "This helper function allocates memory for characters and is used for line buffering or sorting operations essential to basic sorting functionality, even if the test suite happened not to execute this specific code path."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "This inline function allocates memory using f_20 for character buffers, which is necessary for general operations like reading and sorting lines."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "This inline helper function allocates memory for character buffers of size n, which is fundamental for core line-sorting operations required by the kept features, even if this specific code path wasn't hit during testing."
+}
+]
+},
+"sort-0063": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function is part of quotearg/quoting-options handling used for formatting removed options like --help, --version, or debug messages, and is never executed under the kept feature set."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function is part of quotearg/quoting-options logic used for formatting diagnostics or debugging outputs of removed features like --debug or complex parsing options, and is never called for basic line sorting."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function is part of quoting options configuration (set_char_quoting from gnulib), which is exclusively used for formatting diagnostic messages related to removed features like key fields or command-line options."
+}
+]
+},
+"sort-0064": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 0.95,
+"reason": "The function configures quoting styles which are exclusively used in error messages or debugging for removed features like key fields or file name parsing."
+},
+{
+"decision": "keep",
+"confidence": 0.8,
+"reason": "This function initializes quoting options and is called by error-reporting routines which are required to be kept."
+},
+{
+"decision": "remove",
+"confidence": 0.99,
+"reason": "The function f_88 constructs quoting options, which are used exclusively for formatting file names or arguments in error messages for removed or unsupported features like --help, --version, or complex parsing, and the entire function was never executed during the tests of the kept features."
+}
+]
+},
+"sort-0065": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function deals with custom quote translation for specific locales (UTF-8, GB18030) used in diagnostic formatting, which is not required for the basic error reporting of the kept features."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function is part of quote translation and formatting in error messages (like gnulib's locale-dependent quotation marks), which are not executed by the basic sort features retained."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function is part of quote translation and formatting in gettext/quotearg, which is not needed for the core sorting and error handling of the kept features."
+}
+]
+},
+"sort-0066": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 0.99,
+"reason": "This code implements specialized string/character quoting and escaping styles used exclusively for --debug and diagnostic option formatting, which are removed features."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function is part of gnulib's quotearg module used for formatting command-line arguments and diagnostics, which is not needed for the core sorting features specified."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This code implements advanced shell quoting styles (like trigraphs and quoting options) used by coreutils' internal quote module for diagnostic messages, which are not triggered by the retained basic sorting features."
+}
+]
+},
+"sort-0067": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 0.95,
+"reason": "Function f_91 is part of quotearg slot management used for formatting argument strings in diagnostics, but was never executed by any kept feature tests."
+},
+{
+"decision": "remove",
+"confidence": 0.99,
+"reason": "This function is part of the quote-formatting slot machinery (quotearg equivalent) which is only called for diagnostic messages associated with removed or unused features and was never executed during the tests."
+},
+{
+"decision": "remove",
+"confidence": 0.95,
+"reason": "Function f_91 is part of quotearg slot management used for formatting diagnostic messages with complex quoting styles, which are not invoked by the kept basic sorting and error reporting features."
+}
+]
+},
+"sort-0068": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "This function is used for quoting file names or arguments in error messages (like missing file or read errors), which must be kept according to the feature specification."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "This function is used for quoting file names or arguments in error messages (like file open failures), which are required error-reporting features."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "This quoting/formatting function is called by error-reporting functions (f_187 and f_31) to properly quote filenames or arguments in error messages for kept features like missing input files."
+}
+]
+},
+"sort-0070": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function is used for quoting strings in debug messages and options like --debug, which are removed features."
+},
+{
+"decision": "remove",
+"confidence": 0.95,
+"reason": "This function quotes arguments for debugging or error messages related to removed features like --debug or complex keys, and is never executed by the retained standard sorting features."
+},
+{
+"decision": "remove",
+"confidence": 0.99,
+"reason": "This function is used for quoting strings in error messages and debugging output related to removed features like --debug or complex key options, and is never executed during basic sorting."
+}
+]
+},
+"sort-0071": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 0.9,
+"reason": "This function is solely used by key field parsing (-k) and related options which have been removed from the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 0.95,
+"reason": "The function f_85 is unused by any kept features, as key fields (-k) and other options requiring character/delimiter-based search have been removed."
+},
+{
+"decision": "remove",
+"confidence": 0.95,
+"reason": "The function f_85 is unused (never executed by tests) and relates to field/key parsing (-k/-t options), which are not part of the kept feature set."
+}
+]
+},
+"sort-0072": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 0.99,
+"reason": "This function is used for parsing command-line options containing colons, which is specific to removed features like key fields (-k)."
+},
+{
+"decision": "remove",
+"confidence": 0.99,
+"reason": "This function parses key field specifications (such as -k), which are explicitly excluded by the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 0.99,
+"reason": "This function parses key fields separated by colons (using `-k` / `-t`), which are removed features."
+}
+]
+},
+"sort-0073": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "This function formats filenames for error messages (such as missing or unreadable files), which are required to be kept."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "This function formats filenames for error messages when dealing with input files, which is required for error reporting."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The function formats file names for error reporting (such as missing files or read errors), which is required to be kept."
+}
+]
+},
+"sort-0074": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The function f_10 resolves file names (such as standard input '-' or actual files) and is called by core file/stream handling functions needed for sorting input files."
+},
+{
+"decision": "remove",
+"confidence": 0.99,
+"reason": "The function f_10 is exclusively used for handling output files (-o) and temporary file directories (-T), both of which are explicitly removed features."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "This function resolves and returns temporary file names, which is required for sorting files when internal memory limits are exceeded or for general file path handling."
+}
+]
+},
+"sort-0088": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The function creates a temporary file using mkstemp, which is solely used for temporary files in sorting tuning features (-T/--compress-program), all of which are removed."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function creates a temporary file using mkstemp, which is solely used for removed features like sorting large files with temporary directories (-T) or merging (-m)."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function creates a temporary file using mkstemp, which is solely used for removed features like temporary directories (-T) or external merge operations."
+}
+]
+},
+"sort-0089": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "Function f_101 implements locale-based string comparison (using strcoll), which is required for plain byte/locale order sorting when no special ordering options override it."
+},
+{
+"decision": "remove",
+"confidence": 0.9,
+"reason": "The function performs locale-based comparison on structured fields or multi-part lines, which are not needed for plain byte/locale line sorting in the kept features."
+},
+{
+"decision": "remove",
+"confidence": 0.9,
+"reason": "The function performs comparison involving multi-part fields or locale-sensitive line formats not used in basic byte-order sorting of simple lines."
+}
+]
+},
+"sort-0090": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "This comparison function is used for sorting lines in plain byte or locale order, which is a required core feature."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "This comparison function is used for sorting lines in plain byte/locale order, which is a required kept feature, even though the test suite did not execute this specific helper function."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The function compares two lines/keys and is called during sorting operations, which are essential for plain byte/locale sorting."
+}
+]
+},
+"sort-0096": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 0.95,
+"reason": "This code handles parsing of complex field/character options like numeric/human-numeric sorting and key specifications (-k), which are all removed features."
+},
+{
+"decision": "remove",
+"confidence": 0.95,
+"reason": "This code is part of parsing complex options or field specifiers (such as key fields and ordering options) which are excluded from the kept feature set."
+},
+{
+"decision": "remove",
+"confidence": 0.95,
+"reason": "This code handles parsing of complex field/ordering options such as character classes and options that have been removed from the debloated sort command."
+}
+]
+},
+"sort-0098": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "This function handles loading charset aliases (commonly via libiconv/gnulib), which is required for locale-aware string comparison and sorting operations."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "This function loads charset aliases which may be needed by locale-dependent sorting when processing plain byte or locale order."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "This function loads `charset.alias`, which is part of the standard GNU libiconv/locale infrastructure required for locale-dependent text sorting support included in the feature specification."
+}
+]
+},
+"sort-0099": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 0.99,
+"reason": "This function handles locale codeset normalization for advanced ordering modes like month or general numeric sorting, which have been removed."
+},
+{
+"decision": "remove",
+"confidence": 0.99,
+"reason": "This function resolves locale-specific codeset aliases for advanced sorting options (like month sorting or general numeric sorting), which are removed features."
+},
+{
+"decision": "remove",
+"confidence": 0.95,
+"reason": "This function handles locale codeset normalization and aliases which is only needed for complex ordering modes like dictionary, numeric, or month sorting (-d, -n, -M), all of which are explicitly removed features."
+}
+]
+},
+"sort-0104": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The function implements heap extraction which is part of the stable sorting feature (-s) and general sorting logic required for the kept features."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The function implements heap extraction, which is used for the stable sorting feature (-s) that must be kept."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "This function implements heap extraction (pop), which is required for stable sorting (-s) and maintaining sorted order."
+}
+]
+},
+"sort-0105": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "This function implements standard heap sort / priority queue sift-down logic, which is essential for sorting lines even when basic sorting features are requested."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "This function implements a heapify or sift-down operation (part of heapsort), which is actively used during sorting of lines, and the unexecuted lines handle the standard heap adjustment logic when there are multiple children."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "This function implements standard heap sort (sift-down), which is essential for sorting lines even though certain branches were not covered by the specific test suite run."
+}
+]
+},
+"sort-0106": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The unexecuted code performs the heap maintenance comparison during array sorting, which is essential for sorting lines correctly regardless of whether specific test inputs covered this branch."
+},
+{
+"decision": "keep",
+"confidence": 0.95,
+"reason": "The function implements standard heap-adjustment operations used during sorting, and the unexecuted block handles the case where elements need to be bubbled up, which is necessary for general sorting algorithms even if specific test inputs didn't trigger this branch."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The unexecuted code performs the heap-adjustment comparison in the sorting algorithm's sift-up/insertion routine, which is required for sorting lines even though the specific test inputs did not trigger this branch."
+}
+]
+},
+"sort-0107": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 0.99,
+"reason": "This function implements a standard heap/insertion operation used in sorting algorithms, and the unexecuted lines are part of the sift-up loop required for correct sorting functionality under kept features like stable or standard sorting."
+},
+{
+"decision": "keep",
+"confidence": 0.99,
+"reason": "The function implements standard binary heap insertion (sift-up), and the unexecuted lines are part of the core heap maintenance loop required for correct sorting."
+},
+{
+"decision": "keep",
+"confidence": 0.99,
+"reason": "This function implements a binary heap / sift-up operation used during sorting, and the unexecuted lines are part of the standard heap insertion loop that must remain intact to support sorting correctness."
+}
+]
+},
+"sort-0110": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This hash function is used exclusively for random sorting (-R), which is not among the kept features."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function implements a string hashing algorithm used exclusively by removed features like randomized sorting (-R) or parallel processing/hashing options."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This hash function is exclusively used by the removed random sort (-R) feature for bucket calculations and is never called by basic sorting operations."
+}
+]
+},
+"sort-0126": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 0.99,
+"reason": "The function computes a hash based on F_triple containing file names and inode numbers, which is used exclusively for the removed --files0-from or temporary file directory features."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The function operates on `struct F_triple` (which relates to temporary files and `--files0-from`), and since all tuning and auxiliary file options like temporary files and `--files0-from` are removed features, this function is dead code."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The function operates on `F_triple` and `st_ino`, which are used exclusively for handling temporary files (--compress-program, -T, etc.), a removed tuning feature."
+}
+]
+},
+"sort-0127": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function compares F_triple structures containing inode, device, and filename information, which relates to the removed '--files0-from' or temporary file handling features rather than basic sorting of lines."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function compares `F_triple` structures (inode, device, and filename), which are exclusively used for cycle detection when sorting with `--files0-from` or managing temporary files (`-T`), both of which are removed features."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function compares F_triple structures containing inode, device, and name fields, which are used solely for checking and preventing the sorting of temporary files against themselves or input files during advanced merging or temporary file management operations that are not part of the kept basic sorting features."
+}
+]
+},
+"sort-0128": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function implements a string hash calculation used exclusively for random sorting (-R), which is a removed feature."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function implements a string hash function used solely for the removed random shuffle (-R) feature."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function implements a string hash calculation (ELF hash) used exclusively for the removed random shuffle (-R) feature to bucket or randomize lines."
+}
+]
+},
+"sort-0129": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The function checks if the current locale is 'C' or 'POSIX', and keeping locale support requires recognizing the 'POSIX' locale in addition to 'C'."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The function checks if the current locale is 'C' or 'POSIX' for locale-dependent sorting, which is part of the kept locale sorting feature."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The POSIX locale check handles non-C standard locales which are part of the kept locale sorting feature."
+}
+]
+},
+"sort-0132": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function is used for parsing human-readable or version-sort suffixes, which are removed features."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function parses version strings or complex ordering options such as -V (version sort) and general numeric/human numeric sorts, which are excluded by the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function is used for parsing complex ordering/version sorting options which are excluded from the feature specification."
+}
+]
+},
+"sort-0133": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function handles special ordering modes such as dictionary order (-d) or fold lower case (-f), which are explicitly excluded by the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 0.99,
+"reason": "This function checks characters for complex ordering modes like dictionary or numeric sorts which have been removed from the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function handles complex character transformations used only by removed ordering modes like dictionary, numeric, or month sorting, and is never executed during plain byte/locale sorting."
+}
+]
+},
+"sort-0134": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 0.99,
+"reason": "This function implements numeric/version/other specialized comparison modes (such as handling leading zeros and character classification via f_26) which are part of the removed options like -n or -h, whereas kept features require only plain byte or locale order comparison."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function implements numeric/general-numeric sorting (-n, -g, -h), which is excluded by the feature specification requiring only plain byte/locale order."
+},
+{
+"decision": "remove",
+"confidence": 0.99,
+"reason": "This function performs numeric or specialized comparison logic (handling signs, leading zeros, and digit sequences via functions like f_26 and f_135), which is exclusively needed for removed ordering options like -n or -g, whereas the feature specification only requires plain byte/locale order."
+}
+]
+},
+"sort-0135": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function implements version sort (-V), which is an excluded ordering mode."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "Function f_133 implements version sort (-V), which is explicitly excluded by the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function implements version sort (-V), which is an explicit ordering mode specified to be removed."
+}
+]
+},
+"sort-0138": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 0.9,
+"reason": "The function f_9 is never executed by any tests covering the kept features and handles stream duplication related to standard file descriptors that are not exercised in the baseline sorting pipeline."
+},
+{
+"decision": "remove",
+"confidence": 0.95,
+"reason": "The function is entirely unexecuted during test suites and appears to be a helper related to safe duplication of standard file descriptors for features or error conditions not required by the core sorting specifications."
+},
+{
+"decision": "remove",
+"confidence": 0.9,
+"reason": "The function f_9 and its caller f_100 are entirely unexecuted by the test suite and relate to file descriptor duplication or adjustment not required for basic sorting and I/O under the kept feature set."
+}
+]
+},
+"sort-0140": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The code handles closing a file stream when its underlying file descriptor is invalid, which is part of robust error handling for input/output operations required by the feature specification."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The code handles closing a file stream when its file descriptor is invalid, which is part of standard error handling and cleanup for file operations required by the kept features."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The unexecuted code handles closing the file stream when the file descriptor is invalid, which is part of necessary error handling for file operations required by the kept features."
+}
+]
+},
+"sort-0145": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function prints help and bug-reporting information for --help, which is explicitly listed as a feature to remove."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function prints help and bug-reporting information, and the feature specification explicitly states that --help and --version (along with their associated help output functions) must be removed."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The feature specification explicitly removes '--help' and '--version', which are the only commands that trigger help and bug report printing functions like this one."
+}
+]
+},
+"sort-0146": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The function prints a usage message pointing to '--help', which is explicitly excluded by the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The function prints a usage message pointing to '--help', which is explicitly excluded from the kept features."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The function prints a usage message pointing to '--help', which is explicitly excluded by the feature specification."
+}
+]
+},
+"sort-0147": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The function `f_1` reports I/O errors and exit, which is required for error handling when writing to standard output or files under the kept features."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "This function reports I/O or system errors during standard output writing or file processing for the kept sorting functionality, so it must be preserved."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "This function handles critical I/O error reporting (e.g., write errors to standard output or a file) which is required for the kept feature set."
+}
+]
+},
+"sort-0148": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "Function f_35 implements the --help and --version output, which are explicitly excluded by the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function implements the help output (--help and usage information), which is explicitly excluded by the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "Function f_35 implements the help and version output (`--help` and `--version`), which are explicitly excluded in the feature specification."
+}
+]
+},
+"sort-0149": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "Signal masking status retrieval via sigprocmask is a core utility mechanism used broadly across sort execution and signal handling for the kept sorting functionality."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "This function manages signal masks (`caught_signals`), which are required for robust error handling and proper asynchronous signal management during file sorting and I/O operations."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "Signal masking status retrieval via sigprocmask is a core utility mechanism used across various operations including signal handling for kept features like sorting."
+}
+]
+},
+"sort-0150": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 0.95,
+"reason": "The function is never executed by any test and deals with signal status related to advanced tuning or parallel execution features that have been removed."
+},
+{
+"decision": "remove",
+"confidence": 0.95,
+"reason": "The function f_145 manages signal masks related to complex tuning or parallel operations which are explicitly removed features."
+},
+{
+"decision": "keep",
+"confidence": 0.8,
+"reason": "The function manages signal masks during asynchronous operations like sorting or merging, which can be invoked by kept features under system-level conditions."
+}
+]
+},
+"sort-0162": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function is used for creating temporary files, which is only needed for large sorts requiring external merge sorting (tuned by removed options like -S, -T, or large inputs exceeding memory limits), whereas the kept features only support sorting in memory."
+},
+{
+"decision": "remove",
+"confidence": 0.99,
+"reason": "This function is used for creating temporary files (e.g. for sorting via temporary files), but tuning and external sorting options like -S, -T, and merging (-m) are removed, making temporary file creation unnecessary."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function is responsible for creating temporary files (using -T or default temp dirs), which are only needed for sorting large inputs requiring external merge sort, an option that has been removed."
+}
+]
+},
+"sort-0164": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The function opens input files for sorting, and the unexecuted branch is responsible for opening files in write mode ('w'), which could be needed depending on how output or temporary streams are handled in some configurations."
+},
+{
+"decision": "remove",
+"confidence": 0.99,
+"reason": "The unexecuted code handles opening files for writing (`how` mode not starting with 'r'), but the kept features only read input files and write to standard output."
+},
+{
+"decision": "remove",
+"confidence": 0.99,
+"reason": "The unexecuted code handles opening files for writing (`how` mode starting with something other than 'r', such as writing to an output file specified by `-o`), but the output file feature is explicitly removed by the feature specification."
+}
+]
+},
+"sort-0163": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The unexecuted block handles reading from standard input when opened with mode 'r', which is a core feature required for processing input files named '-' or standard input."
+},
+{
+"decision": "keep",
+"confidence": 0.95,
+"reason": "The function opens files for reading or writing, and standard input ('-') handling when reading is part of the required functionality even if not covered by the specific test suite run."
+},
+{
+"decision": "remove",
+"confidence": 0.99,
+"reason": "The code explicitly sets stdin and a read flag for reading input files, but `how == 114` ('r') with file '-' is already tested or handled elsewhere, making this specific block dead code for the kept file-reading behavior."
+}
+]
+},
+"sort-0165": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The code handles file opening errors by reporting when opening a file fails, which is part of the required error reporting for keeping file input working."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The code handles file opening errors by reporting when opening an input file fails, which is part of the required error reporting for input files."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The code handles file opening errors by reporting when opening a file fails, which is part of the required error reporting for keeping input file processing."
+}
+]
+},
+"sort-0166": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 0.9,
+"reason": "The unexecuted line handles standard input (file descriptor 0) specifically clearing EOF, which is unnecessary for basic output file closing/flushing handled by the other cases."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The unexecuted line handles standard input (file descriptor 0) clearing EOF, which can be reached when processing multiple input files including stdin."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The unexecuted line handles standard input file descriptor (fileno 0), which can be reached when sorting from stdin for kept features."
+}
+]
+},
+"sort-0167": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "Although not covered by the test suite, case_0 handles standard input clearing/EOF management which could theoretically be reached during normal processing of standard input."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The unexecuted code handles resetting the end-of-file indicator on standard input (file descriptor 0) when it is reopened or reused, which can be triggered during standard sorting operations."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The unexecuted code handles resetting the end-of-file indicator on standard input (file descriptor 0) when reopened or re-read, which could occur during standard sorting operations."
+}
+]
+},
+"sort-0168": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The code handles flushing standard output (`fileno(fp) == 1`) and reports an error if `fflush_unlocked` fails, which is a required error-reporting mechanism for writing output in kept features."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The code handles flushing output streams and reports write/flush errors, which are part of the kept error reporting features."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The code handles flushing output streams and reports write/flush errors, which is necessary for error reporting on standard output as required by the kept features."
+}
+]
+},
+"sort-0172": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 0.99,
+"reason": "This function deals with creating and compressing temporary files using a compression program (v_19, controlled by --compress-program), which is a tuning feature explicitly excluded from the kept features."
+},
+{
+"decision": "remove",
+"confidence": 0.99,
+"reason": "This function manages temporary files for external sorting and compression programs like --compress-program (v_19), which are part of removed tuning and merging features."
+},
+{
+"decision": "remove",
+"confidence": 0.99,
+"reason": "This function manages temporary files for external compression and parallel merging, features that are explicitly excluded by the feature specification."
+}
+]
+},
+"sort-0173": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 0.95,
+"reason": "This function is solely called by f_222, f_223, and f_224, which are part of the file merging or advanced temporary file handling features that have been removed."
+},
+{
+"decision": "remove",
+"confidence": 0.95,
+"reason": "The function f_164 and its caller functions f_222, f_223, and f_224 deal with temporary files used for external sorting/merging (-m or large inputs), which are not needed for plain sorting within memory under the kept feature specification."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "This function is part of the temporary file handling infrastructure invoked during external sort operations, which are still required when sorting large files."
+}
+]
+},
+"sort-0175": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 0.99,
+"reason": "This function manages temporary files for external sorting and compression features (like -S, -T, or parallel sorting), which are explicitly excluded from the kept features."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The function f_167 manages temporary files (specifically unlinking and cleaning up nodes in temphead), which is only needed for external sorting and merge operations (-m, tuning options like -S/-T), all of which are explicitly excluded from the kept feature set."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The function f_167 manages temporary files used for external sorting when datasets exceed available memory (-T, -S, --parallel tuning options), which are not part of the kept feature specification."
+}
+]
+},
+"sort-0176": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 0.95,
+"reason": "The function compares names of struct v_8 which is associated with temporary files or parallel sorting tuning options (like --batch-size or --parallel), both of which are excluded by the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 0.9,
+"reason": "The function performs a comparison based on 'name' which is used by removed sorting/key options or metadata structures, and was never executed during the test suite for plain byte/locale sorting."
+},
+{
+"decision": "remove",
+"confidence": 0.9,
+"reason": "The function performs a comparison based on file or structure names, which relates to removed features such as --files0-from or multi-file handling, and is not needed for sorting plain lines of input files."
+}
+]
+},
+"sort-0177": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code handles month-name sorting for the removed '-M' (month sort) feature under 'hard_LC_TIME'."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code handles month-name parsing for the removed -M (month) sort option when hard_LC_TIME is set."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code block deals with initializing month names for the month sort feature (-M), which has been explicitly removed according to the feature specification."
+}
+]
+},
+"sort-0178": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function parses command-line arguments related to tuning options such as --batch-size or --parallel, which are explicitly excluded by the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function validates arguments for tuning options like --batch-size or --parallel, which are explicitly excluded by the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function validates tuning parameters like batch size (--batch-size), which are explicitly excluded from the kept features."
+}
+]
+},
+"sort-0179": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "Function f_171 parses tuning options like memory size (-S), which is explicitly excluded by the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "Function f_171 parses memory size arguments for tuning options like -S, which are explicitly excluded by the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "Function f_171 parses memory size options like -S, which are explicitly listed as removed features."
+}
+]
+},
+"sort-0180": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The function parses the argument for the removed '--parallel' tuning feature."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The function parses the number of threads for the --parallel option, which is explicitly excluded in the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "Function f_172 parses the argument for the removed '--parallel' tuning option."
+}
+]
+},
+"sort-0186": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The unexecuted code paths handle statting input files when they are passed as filenames rather than open file streams, which is required when sorting multiple files."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The unexecuted code handles `stat` on input files when they are not in the open file pointer array (`fps`), which is necessary for processing multiple files correctly under the kept features."
+},
+{
+"decision": "keep",
+"confidence": 0.95,
+"reason": "The function calculates buffer/memory sizing based on input files, and the unexecuted branch handles `stat` on files that do not have an open `FILE*` yet, which is needed when sorting multiple files."
+}
+]
+},
+"sort-0188": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The code handles non-regular inputs (such as pipes or character devices) when calculating buffer sizes, which can occur during normal sorting of standard input or streams even for kept features."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The code handles non-regular input files (like pipes or character devices) when calculating buffer sizes, which can occur during normal standard input or file sorting under kept features."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The marked lines handle non-regular files (like pipes or special devices) encountered among the input files, which can occur during standard sorting operations under kept features."
+}
+]
+},
+"sort-0190": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "This code computes buffer/memory sizing based on input file sizes, which is required for general sorting operation and not tied exclusively to removed features."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "This code computes buffer/memory sizing based on input file sizes, which can execute during normal sorting operations when processing multiple or large files."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "This line checks buffer sizing against the worst-case file size, which can be reached during regular file sorting when processing large inputs under memory constraints."
+}
+]
+},
+"sort-0192": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The function `f_177` takes a `struct keyfield const *key` argument and parses sort keys (`-k`, `-t`, `-b`), which are explicitly removed features according to the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The function f_177 takes a struct keyfield argument and processes key fields (-k, -t, -b), which are explicitly excluded in the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function operates on 'struct keyfield const *key', which is used exclusively for key fields (-k, -t) and ordering options that have been removed from the feature specification."
+}
+]
+},
+"sort-0193": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function operates on 'struct keyfield const *key', which is used exclusively for key fields (-k, -t), a feature specified to be removed."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function operates on 'struct keyfield const *key', which is exclusively used for sorting key fields (-k, -t) that are explicitly excluded by the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The function `f_178` takes a `struct keyfield const *key` argument and parses sort keys (`eword`, `echar`), which are exclusively used for the removed key field options (`-k`, `-t`, `-b`)."
+}
+]
+},
+"sort-0194": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 0.99,
+"reason": "Line 10264 is inside a check for buf___1->eof right after initialization, but EOF is already checked and handled further down in the read loop, making this specific early return path unreachable."
+},
+{
+"decision": "remove",
+"confidence": 0.99,
+"reason": "Line 10264 handles EOF check on subsequent buffer reads that cannot be reached since buf___1->eof is already checked and handled elsewhere in the control flow for the kept features."
+},
+{
+"decision": "remove",
+"confidence": 0.99,
+"reason": "The unexecuted line (10264) checks buf->eof at the start of the function, but since subsequent buffer state checks already handle EOF correctly during reads, this specific early exit is unreachable under the kept features."
+}
+]
+},
+"sort-0195": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The code block handles buffer management when partial lines are carried over across buffer reads, which is necessary for standard line sorting regardless of options."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The code handles buffer management when partial lines remain at the end of a buffer across multiple read operations, which is necessary for sorting large files under the kept features."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The code handles buffer management when partial lines are carried over between reads, which is necessary for correct input parsing of large files regardless of enabled features."
+}
+]
+},
+"sort-0196": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "This line calculates the start pointer of the next line when multiple lines have already been read into the buffer, which is necessary for correctly parsing line boundaries during normal sorting operations."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "Line 10280 handles continuation of line text buffers when multiple chunks are read into memory, which is necessary for correctly parsing lines across buffer boundaries in the standard sorting feature."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The line calculates line text start when nlines is non-zero, but since key fields and complex parsing are removed, this branch is dead code not needed for basic byte/locale line sorting."
+}
+]
+},
+"sort-0197": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The code handles buffer space constraints during standard line reading operations when input data exceeds available buffer space, which is necessary for general file sorting."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The code handles buffer space checks during line reading which can be triggered when input chunks are larger than available buffer space."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The code handles buffer space constraints during standard line-by-line file reading, which can be reached with long lines or specific input buffer sizes during plain sorting."
+}
+]
+},
+"sort-0198": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The code handles read errors on input files, which is required for proper error reporting under kept features."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The code handles read errors on input files, which is required for error reporting during standard sorting operations."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The code handles a read error on the input file, which is part of the required error reporting for reading input files."
+}
+]
+},
+"sort-0199": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "Line 10305 handles reaching EOF immediately when starting to read a buffer, which can occur when sorting empty files under the kept features."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "Line 10305 handles reaching EOF when no bytes have been read into the buffer during line reading, which can occur when reading empty files or at the end of a file."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "This line checks if the buffer pointer equals the read limit at EOF, which can be reached during normal line reading of empty files or blocks under kept features."
+}
+]
+},
+"sort-0200": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 0.9,
+"reason": "The line updates `v_28` to `line->length` when it exceeds the current `v_28`, but since key fields and advanced ordering modes are removed, line length tracking for keys is not needed for plain byte sorting."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "Line 10330 updates v_28 when a line's length exceeds it, which can happen for any sorting operation with long lines under the kept features."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "Line 10330 updates v_28 to line->length when it is larger than v_28, which is only needed for line length tracking related to complex sorting keys or line width limits that are removed."
+}
+]
+},
+"sort-0201": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code block deals exclusively with key fields (-k), which are explicitly removed by the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code block handles key fields (-k, -t), which are explicitly listed in the feature specification as features to be removed."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code block deals exclusively with key fields (-k, -t) and advanced ordering options, which are explicitly listed as removed features."
+}
+]
+},
+"sort-0203": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function parses numbers with thousands separators and decimal points (such as for numeric sorts like -n or -h), which are removed features."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function parses numeric strings with scale suffixes (like human-numeric sorting -h), which is a removed feature."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function parses human-numeric strings with thousands separators and decimal points (used by numeric/human sort options like -n or -h), which are excluded by the feature specification."
+}
+]
+},
+"sort-0204": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function implements comparison for specialized ordering modes like numeric or month sorting (-n, -M), which are explicitly excluded from the kept feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This comparison function handles special ordering modes like numeric or blank-skipping sorts, which are excluded from the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function implements comparison for specialized ordering modes like numeric or human-numeric sorting (-n, -h), which are explicitly excluded by the feature specification."
+}
+]
+},
+"sort-0205": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The function skips blanks (handled by the removed -b option) and compares using numeric/locale-specific functions (like decimal_point and thousands_sep for -n/-h), which are not needed for plain byte/locale sorting."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function handles skipping blanks and comparing strings using locale-specific numeric formatting features (like decimal points and thousands separators), which are part of the removed numeric/ordering options (-n, -h, etc.), not plain byte/locale sorting."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function handles blank-skipping (`blanks`) and numeric/locale comparison (`f_62`), which correspond to removed ordering flags like `-b`, `-n`, `-g`, etc., and is never executed during plain byte/locale sorting."
+}
+]
+},
+"sort-0207": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function performs numeric sorting (using strtold), which is explicitly excluded by the feature specification limiting sorting to plain byte/locale order."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function performs general numeric comparison (strtold) which is used for the removed '-n' (numeric) ordering mode."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The function `f_184` performs numeric/floating-point comparison (`strtold`), which is only used for the removed general numeric sorting mode (`-g`), and is therefore not needed for plain byte/locale sorting."
+}
+]
+},
+"sort-0208": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 0.99,
+"reason": "This function parses named options or special specifiers (indicated by folding to upper case and looking up in a table like v_17), which are associated with removed features such as advanced sorting options, debug flags, or tuning parameters."
+},
+{
+"decision": "remove",
+"confidence": 0.99,
+"reason": "The function performs case-insensitive lookup of month names (`fold_toupper`, `v_17`), which is exclusively used for the removed month sorting option (-M)."
+},
+{
+"decision": "remove",
+"confidence": 0.99,
+"reason": "This function parses named options or special arguments using case-insensitive comparison, which is related to removed features like sorting options and help/version handling."
+}
+]
+},
+"sort-0209": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function handles random source initialization for the removed -R (random sort) feature."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function implements random source initialization (randread) used exclusively by the removed random sort option (-R), so it is not needed for the kept features."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function implements random reading for the removed '-R' (random sort) option and is not needed for the kept sorting features."
+}
+]
+},
+"sort-0212": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function calculates display width for tab characters, which is only needed for advanced ordering modes like human-numeric or general-numeric sorts and is never used in plain byte/locale sorting."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function calculates the column width of text considering tab characters, which is exclusively used for field-based or human-numeric ordering options (-b, -h, -k, etc.) that have been removed."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function calculates display width or tab expansions for fields or specific ordering modes, which are not needed since only plain byte/locale sorting with specific flags (-r, -s, -u, -z) is kept."
+}
+]
+},
+"sort-0213": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function prints debugging output for sort keys (e.g., '^ no match for key'), but key fields (-k) and debugging (--debug) are removed features."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function prints debugging output for sort keys ('no match for key'), but key-based sorting options (-k) are excluded from the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function prints debug information ('^ no match for key') associated with the removed --debug option and key fields (-k), which are not part of the kept features."
+}
+]
+},
+"sort-0214": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The function checks keyfield properties for sorting options like key fields and alternative ordering modes, which are explicitly removed features."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The function checks keyfield options which are not needed since key fields (-k, -t) are removed features."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The function operates on keyfield structures and fields related to key ordering options (-k, -t, etc.), which are explicitly removed features."
+}
+]
+},
+"sort-0215": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The function checks keyfield properties (like key->v_6) which are exclusively used for key fields (-k) and advanced ordering options that are explicitly excluded from the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The function checks keyfield options like v_6 which are used for advanced ordering modes or key fields (-k) that have been entirely removed by the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The struct keyfield and ordering flags like key->v_6 are exclusively associated with key fields (-k) and other ordering modes, which are explicitly removed features."
+}
+]
+},
+"sort-0216": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The function checks keyfields and specific ordering modes like numeric or human-numeric sorting which are excluded from the kept features."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The function checks keyfields (v_4, v_6, v_7) which are part of key sorting (-k) and advanced ordering modes that are explicitly removed by the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 0.95,
+"reason": "The function checks keyfield options which are part of key fields (-k) that are explicitly excluded by the feature specification."
+}
+]
+},
+"sort-0217": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The function 'f_192' deals entirely with 'struct keyfield const *key', but key fields (-k, -t) and all non-default ordering options are removed features."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function is entirely dedicated to parsing and processing key fields (`struct keyfield const *key`), which are removed since all key-based sorting options (-k, -t, and ordering flags like -n, -g, etc.) are excluded from the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function deals entirely with key fields ('struct keyfield const *key'), which are removed since key fields (-k, -t) and specialized ordering modes are not kept features."
+}
+]
+},
+"sort-0219": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The function f_194 checks keyfield properties (such as key->ignore), but all key field and ordering options (-k, -b, -d, -f, etc.) are removed according to the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The function f_194 checks keyfield attributes and sorting options (-k, -b, -d, -f, etc.) which are all explicitly excluded in the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The function f_194 operates on key fields (struct keyfield), but key fields (-k, -t) are explicitly listed among the features to be removed."
+}
+]
+},
+"sort-0218": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The function processes key fields via keylist (-k), which are explicitly excluded in the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The function processes key fields (keylist) which are explicitly removed features since -k is not supported."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The function processes key fields via keylist, which are used for advanced ordering (-k), and key fields are explicitly removed by the feature specification."
+}
+]
+},
+"sort-0220": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The function evaluates keyfield properties such as translate, ignore, and various ordering modes, which correspond to removed features like key fields and alternative sorting options (-d, -f, etc.)."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The function checks keyfield properties like translation, which is used for removed options like -f (folding), and since all key fields (-k) are removed, this entire key analysis function and its unexecuted branches are obsolete."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The function f_194 operates on keyfields (struct keyfield), but key fields (-k, -t) and all non-byte ordering modes are removed features, making this entire key-checking logic dead code."
+}
+]
+},
+"sort-0221": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The function checks keyfield options and ordering modes like key->skipsblanks (-b), which are part of the explicitly removed features."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The function checks key-related fields like `skipsblanks` (-b option), which are removed according to the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The function checks keyfield options and ordering modes (-b, -d, -f, etc.) which are explicitly excluded by the feature specification since key fields and other ordering modes are removed."
+}
+]
+},
+"sort-0223": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 0.95,
+"reason": "The function f_194 deals with keyfields (struct keyfield) and options like ignore, translate, skipsblanks, etc., which are all related to the removed key field (-k) and ordering mode features."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The function checks keyfields and ordering mode flags, and although the specific line was not executed by the test suite, it is part of the core logic evaluating key properties used in sort comparisons."
+},
+{
+"decision": "remove",
+"confidence": 0.95,
+"reason": "The function `f_194` is part of key field processing (`struct keyfield`), which is excluded since all key fields (-k, -t) and advanced ordering modes are removed."
+}
+]
+},
+"sort-0224": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The function evaluates sorting key properties like 'key->ignore', 'key->translate', and various other key flags, but key fields (-k) and all other ordering modes have been removed from the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The function evaluates sorting key properties (like `ignore`, `translate`, and specific ordering flags) which belong to removed sorting modes and key fields (-k, -b, -d, etc.), making this key-checking code completely obsolete for basic byte/locale sorting."
+},
+{
+"decision": "remove",
+"confidence": 0.95,
+"reason": "The function checks keyfields and specific sorting ordering options like v_8, which correspond to removed features such as specialized ordering modes or keys, making this code path unreachable for plain byte/locale sorting."
+}
+]
+},
+"sort-0226": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 0.9,
+"reason": "The function checks keyfield attributes corresponding to removed ordering options like key fields and alternative sorting modes (-b, -d, -f, etc.), making this key validation logic obsolete for plain byte/locale sorting."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The function f_194 checks keyfield properties for sorting options (-k, -b, -d, -f, etc.) which are explicitly excluded in the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The function f_194 checks keyfield properties (like ignore, translate, skipsblanks, etc.) which are exclusively used for key fields (-k) and advanced ordering modes that have been removed from the feature specification."
+}
+]
+},
+"sort-0225": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 0.95,
+"reason": "The function evaluates various keyfields options like ignore, translate, skipsblanks, and various v_* flags related to sorting order modes (-b, -d, -f, etc.), which are all removed features since only plain byte/locale order sorting is kept."
+},
+{
+"decision": "remove",
+"confidence": 0.9,
+"reason": "The unexecuted code corresponds to checking key-based ordering flags (such as specific key options like versionsort or month-sort) which are disabled since all key fields and alternative ordering modes are removed from the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 0.9,
+"reason": "The unexecuted code corresponds to checking keyfield properties (`v_9`) for advanced ordering options like `-g` or `-V`, which are explicitly removed features."
+}
+]
+},
+"sort-0227": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function formats options for key fields (-k, -b, -d, -f, -g, -h, -i, -M, -n, -R, -V), all of which have been removed from the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "Function f_195 processes key fields (such as -b, -d, -f, -g, -h, -i, -M, -n, -R, -V) which are explicitly excluded by the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "Function f_195 populates option strings based on key fields (-k) and advanced ordering modes (-b, -d, -f, -g, -h, -i, -M, -n, -R, -V), all of which have been removed from the feature specification."
+}
+]
+},
+"sort-0228": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The entire function processes sort keys (-k and related field-specifying options), which are explicitly excluded in the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function processes key fields (-k) and related options, which are explicitly excluded from the kept feature set."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function processes key fields and sort options (like -k, numeric, dictionary order) which are explicitly excluded from the kept feature specification."
+}
+]
+},
+"sort-0229": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 0.99,
+"reason": "The code handles options like ignore (-i), translate (-f/-M), and specific ordering modes (-d, -n, etc.) which are all explicitly excluded by the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 0.99,
+"reason": "This code handles options like ignore (-i), translation (-f), and specific ordering modes (-d, -n, etc.) which are excluded from the kept feature set."
+},
+{
+"decision": "remove",
+"confidence": 0.99,
+"reason": "The code handles options like ignore, translate, and specialized key fields (-f, -i, -b, etc.) which are excluded by the feature specification."
+}
+]
+},
+"sort-0230": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code guarded by 'if (keylist)' is unreachable because the key field feature (-k) is explicitly removed in the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code block is guarded by 'keylist', which corresponds to the removed key fields (-k, -t) feature."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code block is guarded by `if (keylist)`, but key fields (-k, -t) are part of the removed feature specification."
+}
+]
+},
+"sort-0231": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The code handles `hard_LC_COLLATE` for line comparison in default locale order, which is a kept feature when sorting in locale order."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The code handles `hard_LC_COLLATE`, which is needed for locale-based line comparison when sorting in plain byte or locale order without keys."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The code handles line comparison under hard_LC_COLLATE for plain byte/locale order sorting, which is part of the kept features even if not exercised by the specific test suite run."
+}
+]
+},
+"sort-0232": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 0.99,
+"reason": "The unexecuted block handles the debug option (--debug), which is explicitly excluded by the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 0.99,
+"reason": "The marked block handles visual debugging output (--debug), which is explicitly excluded by the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 0.99,
+"reason": "The unexecuted block handles the debug option (--debug), which has been explicitly removed from the feature specification."
+}
+]
+},
+"sort-0233": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The line `_L:` is a jump target from line 12079, which is executed when outputting lines normally without debug mode (`v_20`), so it is essential for normal output writing."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The code block at line 12082 is labeled '_L', which is reached when `output_file` is NULL (the standard output case used by the kept features) and `v_20` is false, executing the normal line-writing logic."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The code block starting at line 12082 serves as the primary code path for writing lines when no custom output file is specified (since output_file is NULL), which is required for standard output."
+}
+]
+},
+"sort-0235": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function performs check/checking operations (-c or -C), which are explicitly excluded by the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function checks whether a file is sorted (-c or -C option), but checking is explicitly removed in the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function performs line ordering check (corresponding to the removed -c/-C options), which is outside the kept features."
+}
+]
+},
+"sort-0236": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 0.99,
+"reason": "This function handles temporary sorting files used in external merge sorting and parallel/tuning features (-S, -T, etc.) which are explicitly excluded from the kept feature set."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function handles temporary files used for sorting multiple files or large datasets requiring external merge sort, which are eliminated when merging and tuning features are removed."
+},
+{
+"decision": "remove",
+"confidence": 0.99,
+"reason": "This function handles temporary sorting files (temp state), which are exclusively used during external merge sorting triggered by large datasets or merging options (-m), both of which have been removed."
+}
+]
+},
+"sort-0237": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function implements multi-file merging (merge-sort across sorted temporary files), which is part of the removed merging/tuning features since plain sorting without memory limits is handled differently."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This entire function implements external sorting/merging (merging pre-sorted chunks from multiple files or temporary files), which is only used by the removed merging (-m) and tuning features, as coreutils sort uses internal sorting when merging is not requested."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This entire function implements merging multiple sorted streams, which is part of the removed '-m' (merge) and external sorting features, whereas the kept features only require plain sorting."
+}
+]
+},
+"sort-0238": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The function f_202 manages file opening and merging/output for sort files, which is required when sorting multiple files or temporary files even for basic sorting features."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The function handles opening temporary files and managing merge/sort output streams which are necessary for internal sorting operations even when external options are removed."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The function handles opening temporary files and managing sorted streams, which is integral to the core sorting mechanism even if specific test cases did not exercise this exact error-handling or wrapper path."
+}
+]
+},
+"sort-0239": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This comparison function is exclusively used for complex key-based or advanced sorting structures not required by basic byte/locale sorting with -r, -s, -u, and -z."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The function f_208 is used for sorting key fields or complex data structures like debug/merge hierarchies, which are not part of the kept simple line sorting features."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This comparison function is part of the complex sorting key or tree structure logic associated with advanced options like `-k` or debugging, which are not in the kept feature set."
+}
+]
+},
+"sort-0240": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 0.95,
+"reason": "The feature specification explicitly removes parallel execution (--parallel and related threading/queuing optimizations), making this thread condition wait loop for worker queues unused."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The function implements thread-safe queue operations used during sorting, and the condition wait handles thread synchronization which may be reached under normal multithreaded sorting operations even if this specific line was not hit during the test suite execution."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The function handles thread synchronization for parallel execution, and even if parallel options are removed, the multithreading queue structure might still be invoked or required by internal dependencies."
+}
+]
+},
+"sort-0241": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "This function implements a sorting/merging tree node processing routine (specifically the merge-sort recursion step when node->level > 1) which is necessary for sorting large numbers of lines correctly regardless of specific user flags."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "This function implements sorting merge-tree recursion levels that are reached for larger inputs, which can be triggered by sorting files with enough lines even under kept features."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "This function implements part of the sorting algorithm's merge/sort recursion (specifically when node->level > 1U), which is part of the core sorting logic required for any input size."
+}
+]
+},
+"sort-0242": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 0.8,
+"reason": "The function f_217 is part of the internal queue management for sorting, and the unexecuted line is just one branch of a conditional logic determining whether to queue a node during sorting operations."
+},
+{
+"decision": "keep",
+"confidence": 0.8,
+"reason": "The function f_217 is part of the core sorting and merging queue management logic which is still used when performing sort operations, and unexecuted branches may be reached under different input sizes or conditions."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The unexecuted code block is part of the merge-sort queue management logic for balancing/checking available ranges, which can be reached under different sorting inputs and must be preserved for correct execution of the kept sorting features."
+}
+]
+},
+"sort-0243": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The function f_217 is part of queue management used during sorting, and the unexecuted line is part of standard conditional logic for handling queue nodes which must be kept intact for correct sorting operation."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The code at line 13046 is part of the merge/queue logic handling tree nodes (`node->nlo`) which is still utilized when sorting and merging lines even without advanced options like -m."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The function `f_217` manages internal queue nodes for sorting, and although this specific line was not hit by the test suite, it is part of the core sorting and merging logic needed for sorting files."
+}
+]
+},
+"sort-0244": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 0.8,
+"reason": "The function handles tree node navigation and balancing for the merge/sort queue which is part of the core sorting algorithm, and unused paths may be triggered by larger inputs."
+},
+{
+"decision": "keep",
+"confidence": 0.8,
+"reason": "The function manages tree node levels during sorting, and while the specific parent-processing block was not hit in the current test cases, it may be necessary for multi-level sorting structures in larger inputs."
+},
+{
+"decision": "remove",
+"confidence": 0.95,
+"reason": "The marked lines handle multi-level merge tree nodes, which are only used by the removed parallel/merge features."
+}
+]
+},
+"sort-0245": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function is part of multi-threaded parallel sorting infrastructure (--parallel), which is explicitly excluded in the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function is part of multi-threaded parallel sorting, but the --parallel tuning option is explicitly excluded by the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function is part of multi-threaded sorting logic (args->nthreads), and parallel sorting tuning options are explicitly excluded by the feature specification."
+}
+]
+},
+"sort-0246": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The code implements parallel sorting threads for large inputs, which is part of the multi-threading feature used in sorting operations."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The function implements parallel sorting (`pthread_create`), and the feature specification explicitly keeps `--parallel` tuning capabilities and large-scale thread management for sorting."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The code handles parallel sorting (multithreading via pthread_create), which is executed when sorting large inputs, and the feature specification explicitly allows parallel sorting parameters to be removed but the core sorting functionality with threads can still be reached under large data inputs."
+}
+]
+},
+"sort-0247": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The line is a target label (`_L___0:`) jumped to when `nthreads <= 1` or when thread creation fails, which is part of the core multithreaded sorting fallback logic needed for normal execution."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The code at label _L___0 is the fallback/serial execution path for sorting lines when multi-threading is not used or thread creation fails, which is fully required for standard sorting functionality."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The label _L___0 is a legitimate fallback execution path when thread creation fails or thread counts are low, which is part of the standard multi-threaded sort implementation needed for the kept features."
+}
+]
+},
+"sort-0248": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 0.99,
+"reason": "This function checks for input files that conflict with the output destination, but the output file option (-o) is among the removed features."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function handles check-and-copy behavior specifically required when an input file is the same as the output file (-o option), which is a removed feature."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This entire function deals with checking if an input file is the same as the output file (-o option) and copying it to a temporary file to avoid corruption, but the output file feature (-o) has been removed from the kept features."
+}
+]
+},
+"sort-0249": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 0.95,
+"reason": "The function f_223 handles multi-way merging of temporary sort files and output file specification (-o), both of which are part of the removed features (merging and output file options)."
+},
+{
+"decision": "remove",
+"confidence": 0.99,
+"reason": "The function f_223 handles multi-way merging of temporary files using an output file parameter, which is disabled since the output file feature (-o) and merging functionality are excluded from the kept features."
+},
+{
+"decision": "remove",
+"confidence": 0.99,
+"reason": "This function is part of the multi-file sorting and temporary file merging subsystem for large sorts, which is not executed during basic sorting of files or standard input under the specified feature set."
+}
+]
+},
+"sort-0250": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The function f_224 handles multiple input files and temporary sorting/merging files, but the kept feature specification explicitly removes multiple-file merging, temporary file tuning options, and output file redirection (-o), making this entire function and its loop logic unnecessary."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The function f_224 implements multi-file chunked sorting and merging (using temporary files and threads), which is part of the removed tuning, merging (-m), and output file (-o) features."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The line `if (!nfiles) goto while_break;` at the beginning of the main processing loop is reachable and necessary for loop termination when processing multiple files."
+}
+]
+},
+"sort-0251": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The marked code computes buffer line sizes when sorting is performed single-threaded (nthreads <= 1), which can be reached if threading is disabled or unavailable."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The line sets bytes_per_line when nthreads <= 1, which is executed in single-threaded sort operations."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The code computes bytes_per_line when nthreads <= 1, which can be executed in single-threaded mode during sort execution."
+}
+]
+},
+"sort-0252": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "Line 13497 is the break statement for the inner line-reading loop when `f_179` returns false (end of file or buffer full), which is necessary for successfully reading input files in the sorting process."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The line is part of the inner loop reading input lines and is only unreached because the test suite's input files all fit within the buffer on the first read attempt."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "Line 13497 is the break statement for the inner line-reading loop when `f_179` returns false (end of file or buffer exhaustion); removing it would cause an infinite loop during file reading."
+}
+]
+},
+"sort-0253": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The code block checks if there is remaining buffer space to read more from subsequent input files when multiple files are provided, which is relevant to sorting multiple files."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The code handles multi-file input buffer optimization when reading multiple files, which can be executed when sorting more than one file."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The code handles multi-file input buffer optimization when reading multiple files, which is necessary for processing multiple files correctly under memory constraints."
+}
+]
+},
+"sort-0254": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The code block handles writing sorted chunks to temporary files when input exceeds memory buffers, which is essential for sorting large files under the kept features."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The code block handles writing sorted chunks to temporary files when input buffers fill up or multiple files are processed, which is essential for sorting larger inputs even under kept features."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The code block handles cases where multiple input chunks or temporary files are created during sorting, which can occur for any input size exceeding memory buffers under the kept features."
+}
+]
+},
+"sort-0255": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The unchecked lines handle closing the input file and breaking the file-processing loop when input buffering requires multiple chunks per file or multiple files, which is necessary for standard file sorting."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The unchecked lines handle closing the input file and breaking the file-processing loop when input buffering requires multiple chunks per file, which is necessary for standard file sorting."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The unchecked lines handle input file closure when a buffer boundary breaks the inner read loop, which is required when processing multiple or large input files."
+}
+]
+},
+"sort-0256": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The marked lines handle merging multiple temporary files when output goes to a file via -o, but the feature specification explicitly removes the -o output file option (writing only to standard output)."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code block handles merging of temporary files when there are multiple chunks, which is only reachable via features like multi-file merging or tuning parameters (-o, --parallel, -S) that are explicitly excluded from the kept features."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code handles merging temporary files when output_file is used, but output_file (-o) is among the removed features."
+}
+]
+},
+"sort-0257": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function handles keyfields (from the -k option), which is explicitly excluded by the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function manages keyfields (`struct keyfield`), which are exclusively used for the removed `-k` (key fields) option."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function manages keyfields (`struct keyfield`), which are exclusively used for the removed `-k` (key fields) option."
+}
+]
+},
+"sort-0258": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function reports invalid field specifications, which is only relevant to the removed -k (key fields) feature."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function handles invalid field specifications (-k), which is a removed feature."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function reports errors for invalid field specifications (-k), which is a removed feature."
+}
+]
+},
+"sort-0259": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "This function reports incompatible command-line options, which is a required error-handling feature when invalid combinations of the kept options are passed."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "This error-reporting function handles incompatible command-line options, which is relevant for the kept features (-r, -s, -u, -z) if the user passes conflicting options."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "This error-handling function reports incompatible command-line options and could be triggered by invalid combinations of the retained flags (-r, -s, -u, -z)."
+}
+]
+},
+"sort-0260": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code processes key fields (such as `-k`, `-b`, `-d`, `-n`, etc.), which are explicitly removed by the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code deals with key fields (-k) and advanced sorting options which are explicitly excluded by the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code deals with key fields (-k) and advanced ordering options, which are explicitly excluded by the feature specification."
+}
+]
+},
+"sort-0261": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function parses numeric arguments with suffixes for tuning options like --batch-size or memory size, which are removed features."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function parses numeric arguments with suffixes for tuning parameters like --batch-size or --parallel, which have been removed from the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function parses numeric arguments with suffixes for tuning options like --batch-size or memory limits, which are removed from the feature set."
+}
+]
+},
+"sort-0262": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "Character 98 corresponds to the '-b' option, which is explicitly excluded as all other ordering modes (-b, -d, -f, etc.) are removed."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "Character 98 corresponds to option 'b', which is an ordering modifier and explicitly removed from the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "Character 'b' (ASCII 98) corresponds to the -b ordering option (ignore leading blanks), which is explicitly excluded from the kept features."
+}
+]
+},
+"sort-0263": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "Line 13729 handles case 100 ('d' for dictionary-order), which corresponds to a removed ordering option (-d)."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code handles character 'd' (ASCII 100), which corresponds to the removed '-d' (dictionary order) option."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code at line 13729 handles character 'd', which corresponds to the removed dictionary-order option (-d)."
+}
+]
+},
+"sort-0264": {
+"samples": [
+{
+"decision": "invalid",
+"confidence": 0.0,
+"reason": ""
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code at line 13732 handles the 'f' ordering option (case_102, fold_toupper), which corresponds to the removed -f flag."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code handles the 'f' flag (case_102, ASCII 102), which corresponds to the case-folding ordering option (-f) that is excluded from the kept features."
+}
+]
+},
+"sort-0265": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code handles the 'g' option (general numeric sort), which is explicitly excluded from the kept features."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code handles character 'g' (ASCII 103), which corresponds to the general numeric sort option '-g', which is explicitly excluded from the kept features."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code handles the 'g' option (-g / general-numeric-sort), which is explicitly excluded from the kept feature specification."
+}
+]
+},
+"sort-0266": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code parses option characters like 'h', which corresponds to human-numeric sorting (-h), but all ordering modes except plain byte/locale and reverse (-r) are removed by the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function parses ordering option flags like 'h' (human-numeric), which are not part of the kept features since all other ordering modes (-b, -d, -f, -g, -h, -i, -M, -n, -R, -V) are removed."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code handles character 'h' (case_104), which corresponds to the human-numeric sorting option (-h) that is explicitly excluded in the feature specification."
+}
+]
+},
+"sort-0267": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code handles option 'i' (case 105), which corresponds to the removed feature for ignoring non-printable characters (-i), making it entirely unnecessary."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code handles the 'i' character for the -i (ignore nonprinting) option, which is explicitly removed in the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code handles the 'i' character corresponding to the removed -i/--ignore-nonprinting option."
+}
+]
+},
+"sort-0268": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code corresponds to parsing the 'M' ordering option (month sort), which is not part of the kept features since all other ordering modes (-b, -d, -f, -g, -h, -i, -M, -n, -R, -V) are explicitly excluded."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code handles character 'M' corresponding to the month sort option (-M), which is explicitly excluded from the kept features."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code corresponds to parsing the 'M' ordering option (month sort), which is not part of the kept features since all alternative ordering modes are removed."
+}
+]
+},
+"sort-0269": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The function parses sorting option characters like 'n' (numeric sorting), which has been removed as all other ordering modes are excluded by the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The function parses option characters like 'n' for numeric sorting (-n), which is not part of the kept features since all other ordering modes are removed."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function parses ordering options like -b, -d, -f, -n, etc., which are explicitly removed by the feature specification."
+}
+]
+},
+"sort-0270": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code handles the 'R' option for random sorting, which is explicitly excluded from the kept feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code handles sorting options like -R (random sort), which is explicitly excluded by the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code handles option 'R' (random sort), which is explicitly excluded by the feature specification."
+}
+]
+},
+"sort-0271": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code handles sorting option characters like 'V' (version sort) and others which correspond to removed ordering modes (-b, -d, -f, -g, -h, -i, -M, -n, -R, -V), whereas only basic sorting and the -r option are kept."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The unexecuted code parses sorting options like -b, -d, -f, -g, -h, -i, -M, -n, -R, and -V, which are explicitly excluded by the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The function parses option characters like 'b', 'd', 'f', 'g', 'h', 'i', 'M', 'n', 'R', 'V' which belong to removed ordering modes and key field options (-k), meaning this unused switch cases code only serves removed features."
+}
+]
+},
+"sort-0272": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The function `f_230` parses ordering options like `-b`, `-d`, `-f`, `-g`, `-h`, `-i`, `-M`, `-n`, `-R`, and `-V`, all of which are explicitly excluded by the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The function f_230 parses key-specific ordering options (such as -V and default/invalid cases), which are entirely part of removed features like key fields (-k) and other ordering modes (-V), whereas the kept features only need global sorting options like -r."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The function `f_230` parses global or field-specific ordering options like key fields (-k), numeric (-n), human-numeric (-h), general-numeric (-g), etc., which are explicitly excluded in the feature specification."
+}
+]
+},
+"sort-0277": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 0.99,
+"reason": "This line jumps to `_L` when `c == -1`, but `c` is initialized to 0 and immediately updated by `getopt_long` in the loop, making this specific condition dead or unreachable under normal execution paths."
+},
+{
+"decision": "remove",
+"confidence": 0.99,
+"reason": "Line 14024 (`goto _L;`) is inside an unexecuted branch of the option-parsing loop when `c == -1`, and can never be reached during normal execution of the kept features."
+},
+{
+"decision": "remove",
+"confidence": 0.99,
+"reason": "This line is part of a jump target from `c == -1` when `posixly_correct` is enabled, which is not exercised nor required by the kept basic sorting features."
+}
+]
+},
+"sort-0279": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "This block handles non-option arguments as input files when getopt_long returns -1, which is necessary for the kept feature of sorting files specified on the command line."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "This block handles non-option arguments as input files when getopt_long returns -1, which is necessary for processing file arguments in 'sort'."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "This block handles non-option command-line arguments (file names) when getopt returns -1, which is essential for processing input files in the kept sort feature."
+}
+]
+},
+"sort-0280": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "Line 14079 handles option character 134, which corresponds to a removed feature such as --help, --version, or --debug, making this code unreachable for the kept features."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "Line 14079 handles option case 134 (such as --help or --version), which are explicitly excluded in the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code handles option character 134 (corresponding to a removed feature such as --help or --version), which is never executed during tests for the kept sorting features."
+}
+]
+},
+"sort-0281": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "Option 'b' corresponds to the removed '-b' (ignore leading blank) ordering option, making this case unreachable under the kept feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "Option 'b' corresponds to the removed '-b' (ignore leading blank) ordering option, making this code unreachable for the kept features."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "Character 'b' corresponds to the removed option -b (ignore leading blanks), making this code unreachable for the kept features."
+}
+]
+},
+"sort-0282": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code at line 14085 handles option character 100 ('d'), which corresponds to the dictionary-order (-d) sorting mode specified as removed in the feature requirements."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code handles option 'd' (dictionary order), which is explicitly excluded from the kept features specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "Character code 100 corresponds to the -d (dictionary order) option, which is explicitly listed as a removed ordering mode in the feature specification."
+}
+]
+},
+"sort-0283": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "Line 14088 handles option 'f' (fold lower case to upper case), which is part of the removed ordering mode features."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code handles option 'f' (-f / --ignore-case), which is explicitly excluded by the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The line handles option 'f' (-f / --ignore-case), which is explicitly excluded by the feature specification."
+}
+]
+},
+"sort-0284": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "Character 'g' corresponds to general-numeric sorting (-g), which is explicitly excluded by the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "Option -g (general-numeric-sort) is explicitly listed among the ordering modes to be removed according to the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "Character code 103 corresponds to the general numeric sort option (-g), which is explicitly excluded by the feature specification."
+}
+]
+},
+"sort-0285": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "Line 14094 handles option 'h' (human-numeric sort), which is explicitly excluded from the kept feature list."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "Line 14094 handles option character 'h' (human-numeric sort), which is explicitly excluded from the kept features."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "Character 104 ('h', human-numeric sort) is explicitly listed among the removed ordering modes in the feature specification."
+}
+]
+},
+"sort-0286": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "Character 'i' (ASCII 105) corresponds to the removed -i (ignore-nonprinting) ordering option."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "Character 'i' (ASCII 105) corresponds to the -i (ignore-case / general numeric or similar unsupported) option, which is explicitly listed as a removed ordering mode in the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "Character 'i' (ASCII 105) corresponds to the -i (ignore-case/general numeric or similar ordering) option, which is explicitly listed as a removed feature in the feature specification."
+}
+]
+},
+"sort-0287": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The option corresponding to character 'M' (code 77) represents the month sort ordering mode (-M), which is explicitly listed in the feature specification as an ordering mode to be removed."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "Option -M corresponds to month sorting, which is among the explicitly removed ordering modes."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code handles option -M (month sort), which is explicitly listed as a removed ordering mode in the feature specification."
+}
+]
+},
+"sort-0288": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "Line 14103 handles option 'n' (numeric sorting), which is explicitly listed as a removed feature in the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "Line 14103 handles option 'n' (numeric sort), which is explicitly listed as a removed feature in the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "Line 14103 jumps to case_98 for option 'n' (-n, numeric sort), which is explicitly listed among the removed ordering modes."
+}
+]
+},
+"sort-0289": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code handles option -R (random sort), which is explicitly excluded by the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code handles option `-R` (random sort), which is explicitly excluded by the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "Option -R (random sort) is explicitly listed among the removed ordering modes in the feature specification."
+}
+]
+},
+"sort-0290": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code handles option -V (version sort), which is explicitly excluded by the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "Line 14112 handles command-line option character 86 ('V', for version sort -V), which is explicitly excluded in the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "Line 14112 handles command-line option character 'V' (version sort -V), which is explicitly excluded in the feature specification."
+}
+]
+},
+"sort-0291": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "Option value 128 corresponds to a removed feature (such as --debug or --files0-from), making this target case unreachable for the kept features."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "Option value 128 corresponds to a removed feature (--files0-from or similar tuning/debug option), so this jump target is never needed."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "Option code 128 corresponds to a removed feature (such as --help, --version, or another disabled option), making this jump target unreachable for the kept features."
+}
+]
+},
+"sort-0292": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This line handles option 'c' (-c/--check), which is explicitly excluded in the kept feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This line handles option 'c' (-c/--check), which is explicitly excluded by the feature specification (checking is removed)."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This line handles option 'c' (-c/--check), which is explicitly excluded by the feature specification (checking is removed)."
+}
+]
+},
+"sort-0293": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "Line 14121 handles option 'C', which corresponds to checking if a file is sorted; checking is listed among the features to be removed."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The line handles option 'C', which corresponds to checking if a file is sorted (-C), an explicitly removed feature."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "Line 14121 handles option 'C' for checking sortedness, which is explicitly listed in the removed features (-c/-C)."
+}
+]
+},
+"sort-0294": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code at line 14124 handles a command-line option (value 129, corresponding to --debug or similar removed features) which is not part of the kept features (-r, -s, -u, -z)."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code at line 14124 handles a command-line option code (129) associated with a removed feature (such as debug, files0-from, or similar long options), making it completely unnecessary for the kept sorting features."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "Option code 129 corresponds to a removed feature (such as debug or files0-from), making the goto case_129 line unreachable for any kept features."
+}
+]
+},
+"sort-0295": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The line handles option value 130, which corresponds to a removed feature such as --files0-from or tuning parameters."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code handles a command-line option value (c == 130) corresponding to a removed feature such as --files0-from or tuning parameters."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code handles a specific command-line option value (c == 130), which corresponds to a removed feature such as --debug or tuning options, and is thus never needed for the kept features."
+}
+]
+},
+"sort-0296": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "Option code 131 corresponds to a removed feature (such as --files0-from or tuning options), making this jump target dead code for the specified feature set."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "Option code 131 corresponds to a removed command-line option (such as --files0-from or tuning parameters), so its jump target cannot be reached by any kept feature."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "Option character 131 corresponds to a removed feature (such as --files0-from or another unsupported long option), making this code unreachable for the kept features."
+}
+]
+},
+"sort-0297": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The line handles option 'k' (-k), which is part of key fields and explicitly stated as removed in the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "Option -k (case 107) is explicitly excluded by the feature specification, so the code handling it can never be reached for kept features."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "Option -k (character code 107) is explicitly listed among the removed features in the feature specification."
+}
+]
+},
+"sort-0298": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "Option character 109 ('m') corresponds to merging, which is explicitly excluded by the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "Line 14136 handles option 'm' (merging), which is explicitly excluded by the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code at line 14136 handles the merge option (-m), which is explicitly excluded by the feature specification."
+}
+]
+},
+"sort-0299": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code handles option character 132, which corresponds to a removed feature (such as a long option for tuning, debugging, or files0-from), making it unreachable for the kept features."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The line handles option character 132 (corresponding to a removed feature such as --debug or --files0-from), so it is not needed for the kept features."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "Option code 132 corresponds to a removed feature (such as --debug or --files0-from), making this switch case unreachable for the kept features."
+}
+]
+},
+"sort-0300": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "Character code 111 corresponds to the '-o' (output file) option, which is explicitly listed in the feature specification as removed."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "Character 'o' corresponds to option -o (output file), which is explicitly excluded in the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "Character 'o' corresponds to option -o (output file), which is explicitly excluded in the feature specification."
+}
+]
+},
+"sort-0301": {
+"samples": [
+{
+"decision": "invalid",
+"confidence": 0.0,
+"reason": ""
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "Option character 133 corresponds to a removed feature (such as --files0-from or a tuning parameter) not present in the kept feature set."
+},
+{
+"decision": "remove",
+"confidence": 0.9,
+"reason": "Option character 133 corresponds to a removed feature such as --files0-from or debug options."
+}
+]
+},
+"sort-0302": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code handles option -S (tuning memory size), which is explicitly listed among the features to be removed."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "Option -S (corresponding to case 83) is explicitly listed among the removed tuning options."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "Option -S (represented by case 83/character 'S') is part of tuning memory size, which is explicitly listed as a removed feature."
+}
+]
+},
+"sort-0303": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code handles option character 116 ('t'), which corresponds to the field separator option (-t), but key fields and delimiters are explicitly excluded by the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "Character 116 corresponds to the option '-t' (field separator), which is explicitly listed as a removed feature in the specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "Character 116 corresponds to the '-t' option (field separator), which is explicitly excluded in the kept feature specification."
+}
+]
+},
+"sort-0304": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "Character code 84 corresponds to option -T (--temporary-directory), which is part of the removed tuning options."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "Character code 84 corresponds to option -T (--temporary-directory), which is explicitly listed as a removed tuning feature."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "Character '84' corresponds to the long option --temporary-directory (-T) or similar tuning parameter, which is explicitly listed as a removed feature."
+}
+]
+},
+"sort-0305": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "Option value 135 corresponds to a removed feature such as --debug or --files0-from, making this code unreachable for the kept features."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "Option value 135 corresponds to a removed feature (--files0-from or similar debug/tuning option), so this jump target is never needed."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "Option code 135 corresponds to a removed feature (such as --files0-from or another unsupported long option) and can never be executed for the kept basic sorting features."
+}
+]
+},
+"sort-0307": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code handles command-line option values -130 and -131 which correspond to removed features like --files0-from or --debug."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code handles option values (-130, -131) beyond standard options and removed features, meaning it cannot be reached by any of the kept sorting features."
+},
+{
+"decision": "remove",
+"confidence": 0.99,
+"reason": "The marked lines handle command-line option values corresponding to removed features like --help or --version (negative option values from getopt_long), which are not part of the kept sorting features."
+}
+]
+},
+"sort-0309": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code block handles the `--sort` option, which is part of ordering modes that are excluded by the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code block implements the --sort option, which is explicitly listed among the features to be removed."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code at lines 14259-14263 implements the `--sort` option, which specifies ordering modes like numeric or human-numeric sorting that are excluded by the feature specification."
+}
+]
+},
+"sort-0310": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The marked lines implement command-line options such as --check (-c), compress program, files0-from, key fields (-k), merge (-m), output file (-o), and random-source, all of which are excluded by the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The marked code handles options like checking (-c), compress-program, files0-from, key fields (-k), merging (-m), output file (-o), and random sources, none of which are in the kept feature set."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code block implements options like --check (-c), --compress-program, --files0-from, key fields (-k), merging (-m), output file (-o), and random source (-R), all of which are excluded by the feature specification."
+}
+]
+},
+"sort-0311": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code block implements options -S, -t, -T, and --parallel, which are part of tuning and key field features explicitly excluded by the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code block implements options `-S`, `-t`, `-T`, and related threading/tuning features that are explicitly excluded by the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code block implements options -S, -t, -T, and --parallel, which are part of tuning and key field specifications explicitly excluded by the feature specification."
+}
+]
+},
+"sort-0313": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The marked lines handle --help and --version options, which are explicitly excluded by the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The marked lines handle the --help and --version options, which are explicitly excluded by the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "Lines 14435-14444 handle help (--help) and version (--version) options, which are explicitly excluded in the feature specification."
+}
+]
+},
+"sort-0314": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code block deals exclusively with the --files0-from feature, which is explicitly listed for removal in the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code block deals exclusively with the --files0-from feature, which is explicitly listed for removal in the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code block implements the `--files0-from` feature, which is explicitly listed in the removed features specification."
+}
+]
+},
+"sort-0315": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This loop processes key fields (-k), which are explicitly excluded by the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This loop processes key fields (-k), which are removed according to the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This block deals with key fields (-k) and field-specific options, which are explicitly excluded by the feature specification."
+}
+]
+},
+"sort-0316": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The code handles debug output for the default global key configuration when no explicit key list is provided, which is reachable under kept features when --debug is specified."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The code block handles global key settings and debug/optimization routines when no specific key list is provided, which can be executed under default sorting options."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The code block is executed when no keylist is provided and gkey needs initialization, which applies to basic sorting of files or stdin."
+}
+]
+},
+"sort-0317": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The block prints debugging information about sorting rules and options when `--debug` is specified, but `--debug` is explicitly listed among the removed features."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code block controls debugging output and checking modes (--debug, -c/-C), which are explicitly excluded by the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code block prints debug information about sorting keys and rules when --debug is specified, but the debug feature is explicitly excluded from the kept feature set."
+}
+]
+},
+"sort-0318": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The unexecuted code corresponds to checking mode (-c or -C), which is explicitly excluded from the kept features."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code block checks sorting/checking options (-c/-C), which are removed features."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code at line 14582 is guarded by `v_40`, which is set only by advanced ordering or numeric/random options that are removed according to the feature specification."
+}
+]
+},
+"sort-0320": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "This code handles the case where no input files are specified on the command line, defaulting `nfiles` to 1 and setting the input file to standard input (`-`), which is required for basic sorting from stdin."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "This block handles the case where no input files are specified on the command line (nfiles == 0), defaulting to reading from standard input (represented by '&minus;')."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "This block handles the case where no input files are specified on the command line (nfiles == 0), defaulting to standard input ('-'), which is required for basic sorting functionality."
+}
+]
+},
+"sort-0321": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 0.95,
+"reason": "The code adjusts sort_size, which is part of the removed tuning options (-S / --buffer-size)."
+},
+{
+"decision": "remove",
+"confidence": 0.95,
+"reason": "The code adjusts sort_size based on tuning parameters and memory limits, which are part of the removed tuning features (-S/--buffer-size)."
+},
+{
+"decision": "remove",
+"confidence": 0.95,
+"reason": "The code tunes 'sort_size' based on options like -S, which are explicitly listed in the feature specification as removed."
+}
+]
+},
+"sort-0322": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code block checks for option -c or -C (checking sortedness), which is explicitly excluded from the kept features."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code handles checking mode (-c or -C), which is explicitly excluded from the kept feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code block checks for options like -c/-C (checking), which are explicitly excluded by the feature specification."
+}
+]
+},
+"sort-0323": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The variable v_39 corresponds to the removed merging feature (-m), making this entire block dead code for the kept sorting functionality."
+},
+{
+"decision": "invalid",
+"confidence": 0.0,
+"reason": ""
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code block inside the 'if (v_39)' branch implements file merging (-m), which is an explicitly removed feature according to the feature specification."
+}
+]
+},
+"sort-0326": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "This code handles closing standard input when it has been read, which is necessary for error reporting on standard input under kept sorting features."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "This block handles closing standard input when it has been read, which is part of standard I/O error handling required for sorting stdin under the kept features."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "This code handles closing standard input when it has been read, which is necessary for correct error reporting on input streams under kept sorting features."
+}
+]
+}
+}

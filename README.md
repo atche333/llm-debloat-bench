@@ -41,6 +41,9 @@ harness/labels.py   step 3  needed / removable / unknown per unit -> results/lab
 judge/judge.py      step 4  LLM keep/remove/uncertain, 5 samples per unit -> results/judge/<model>/
 judge/prompt.txt            the exact prompt template
 judge/analyze.py    step 7  consistency, calibration, failure categories
+judge/name_traps.py         name-trap analysis (removed-feature words from each option table)
+judge/stats.py              95% intervals, McNemar/Fisher tests, line-weighted metrics
+judge/blind_compare.py      name-blind ablation: same units, identifier names hidden (judge.py --blind)
 harness/score.py    step 5  score every method -> results/scores.md
 harness/rebuild.py  step 6  real rebuild with removed functions trapped, rerun eval tests
 run_all.sh          runs steps 1-7 in order
@@ -111,10 +114,13 @@ Which command produces which table or figure in the report:
 
 | Report item | Command | Output file |
 |---|---|---|
-| Coverage per input set (Table 2) | `python3 harness/collect.py` | `results/coverage/<prog>.json` |
-| Units and labels (Table 3) | `python3 harness/units.py; python3 harness/labels.py` | `results/units/`, `results/labels/` |
-| Main results (Table 4) | `python3 harness/score.py` | `results/scores.md` |
-| Rebuild check (Table 5) | `python3 harness/rebuild.py "<method>"` | `results/rebuild/<method>.json` |
+| Coverage, units and labels per program (Table 4) | `python3 harness/collect.py; python3 harness/units.py; python3 harness/labels.py` | `results/coverage/`, `results/units/`, `results/labels/` |
+| Label examples (Table 2) | read from the files above | `results/labels/<prog>.json`, `results/units/<prog>.json` |
+| Main results (Table 5, Figure 2) | `python3 harness/score.py` | `results/scores.md` |
+| 95% intervals, paired tests, line-weighted metrics, unlabeled-unit behavior | `python3 judge/stats.py` | `results/stats.md` |
+| Rebuild check (Table 6) | `python3 harness/rebuild.py "<method>"` | `results/rebuild/<method>.json` |
+| Name trap (Table 7) | `python3 judge/name_traps.py` | `results/name_traps.md` |
+| Name-blind ablation | `./run_gemini.sh blind` then `python3 judge/blind_compare.py` | `results/judge/<model>-blind/`, `results/blind.md` |
 | LLM consistency, calibration, failures | `python3 judge/analyze.py` | `results/judge/<model>/analysis.md` |
 | Rebuild check of LLM removals | `python3 harness/rebuild.py "doc + LLM [<model>] (>=3/5 remove)"` | `results/rebuild/` |
 

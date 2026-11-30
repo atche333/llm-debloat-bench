@@ -88,4 +88,4 @@ def main(models):
 
 if __name__ == "__main__":
     jdir = os.path.join(ROOT, "results", "judge")
-    main(sys.argv[1:] or sorted(m for m in os.listdir(jdir) if os.path.isdir(os.path.join(jdir, m)) and m != "mock"))
+    main(sys.argv[1:] or sorted(m for m in os.listdir(jdir) if os.path.isdir(os.path.join(jdir, m)) and m != "mock" and not m.endswith("-blind")))

@@ -106,6 +106,6 @@ def analyze(model):
 
 if __name__ == "__main__":
     jdir = os.path.join(ROOT, "results", "judge")
-    models = sys.argv[1:] or [m for m in sorted(os.listdir(jdir)) if m != "mock"] if os.path.isdir(jdir) else []
+    models = sys.argv[1:] or [m for m in sorted(os.listdir(jdir)) if m != "mock" and not m.endswith("-blind")] if os.path.isdir(jdir) else []
     for m in models:
         analyze(m)

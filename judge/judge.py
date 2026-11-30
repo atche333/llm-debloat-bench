@@ -81,15 +81,59 @@ def callers_of(cov, src):
     return callers
 
 
-def build_prompt(prog, spec, unit, cov, src, callers):
+C_KEYWORDS = set("""auto break case char const continue default do double else enum extern float for goto if
+inline int long register restrict return short signed sizeof static struct switch typedef union unsigned void
+volatile while _Bool bool NULL main""".split())
+TOKEN = re.compile(r'"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])*\'|/\*.*?\*/|//[^\n]*|[A-Za-z_][A-Za-z0-9_]*', re.S)
+
+
+class Blinder:
+    """Name-blind ablation: rename the program's own functions, and every identifier that
+    contains a removed feature's name, to neutral names (f_1, v_1, ...); drop comments.
+    String literals, the feature spec, line numbers and markers are left unchanged."""
+
+    def __init__(self, prog, cov, src):
+        from name_traps import removed_words
+        _, words = removed_words(prog)
+        word_re = re.compile("|".join(map(re.escape, words)), re.I) if words else None
+        funcs = set(cov["functions"]) - {"main"}
+        self.map = {}
+        nf = nv = 0
+        def sub(m):
+            nonlocal nf, nv
+            t = m.group()
+            if t.startswith(("/*", "//")):
+                return "\n" * t.count("\n")          # drop comments, keep line numbers
+            if t[0] in "\"'" or t in C_KEYWORDS:
+                return t
+            if t in self.map:
+                return self.map[t]
+            if t in funcs:
+                nf += 1
+                self.map[t] = f"f_{nf}"
+            elif word_re and word_re.search(t):
+                nv += 1
+                self.map[t] = f"v_{nv}"
+            else:
+                return t
+            return self.map[t]
+        self.src = TOKEN.sub(sub, "\n".join(src)).split("\n")
+        assert len(self.src) == len(src), "line count changed"
+
+    def name(self, ident):
+        return self.map.get(ident, ident)
+
+
+def build_prompt(prog, spec, unit, cov, src, callers, blind=None):
     template = open(PROMPT_FILE).read()
-    who = sorted(callers.get(unit["function"], ()))
+    nm = blind.name if blind else (lambda x: x)
+    who = sorted(nm(c) for c in callers.get(unit["function"], ()))
     return template.format(
         callers=", ".join(who[:30]) + (" ..." if len(who) > 30 else "") if who else "(none found; may be called through a pointer or be main)",
         program=prog, version=spec["version"], description=spec["description"],
         kind="the whole function" if unit["kind"] == "function" else "a block of lines inside the function",
-        function=unit["function"], start=unit["start"], end=unit["end"], nlines=len(unit["lines"]),
-        code=function_context(unit, cov, src))
+        function=nm(unit["function"]), start=unit["start"], end=unit["end"], nlines=len(unit["lines"]),
+        code=function_context(unit, cov, blind.src if blind else src))
 
 
 def parse_reply(text):
@@ -297,16 +341,18 @@ def main():
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--limit", type=int, help="judge at most this many units per program")
     ap.add_argument("--dry-run", action="store_true", help="print one prompt and a size estimate, call nothing")
+    ap.add_argument("--blind", action="store_true",
+                    help="name-blind ablation: neutral identifier names; results go to results/judge/<model>-blind/")
     a = ap.parse_args()
     model = a.model or DEFAULT_MODELS[a.backend]
-    out_dir = os.path.join(ROOT, "results", "judge", model)
+    out_dir = os.path.join(ROOT, "results", "judge", model + ("-blind" if a.blind else ""))
     os.makedirs(os.path.join(out_dir, "raw"), exist_ok=True)
     pool = None if a.dry_run else KeyPool.from_env(a.backend)
     log = CallLog(os.path.join(out_dir, "calls.jsonl"))
     run = {"run_id": uuid.uuid4().hex[:12], "start": now_iso(), "git_commit": git_commit(),
            "argv": sys.argv, "backend": a.backend, "model": model, "temperature": a.temperature,
            "thinking": os.environ.get("GEMINI_THINKING") if a.backend == "gemini" else None,
-           "samples": a.samples, "units": a.units, "progs": a.progs,
+           "samples": a.samples, "units": a.units, "progs": a.progs, "blind": a.blind,
            "prompt_template_sha1": hashlib.sha1(open(PROMPT_FILE, "rb").read()).hexdigest(),
            "python": platform.python_version(), "os": platform.platform(),
            "keys": pool.summary() if pool else []}
@@ -319,13 +365,14 @@ def main():
         spec = json.load(open(os.path.join(ROOT, "programs", prog, "spec.json")))
         src = open(os.path.join(ROOT, "programs", prog, "src", prog + ".c")).read().split("\n")
         callers = callers_of(cov, src)
+        blind = Blinder(prog, cov, src) if a.blind else None
         if a.units == "labeled":
             units = [u for u in units if labels[u["id"]]["label"] != "unknown"]
         if a.limit:
             units = units[: a.limit]
 
         if a.dry_run:
-            prompts = [build_prompt(prog, spec, u, cov, src, callers) for u in units]
+            prompts = [build_prompt(prog, spec, u, cov, src, callers, blind) for u in units]
             chars = sum(map(len, prompts))
             print(prompts[0])
             print(f"\n[{prog}] units={len(units)} calls={len(units) * a.samples} "
@@ -338,7 +385,7 @@ def main():
         jobs = []
         for u in units:
             have = len(results.get(u["id"], {}).get("samples", []))
-            prompt = build_prompt(prog, spec, u, cov, src, callers)
+            prompt = build_prompt(prog, spec, u, cov, src, callers, blind)
             jobs += [(u["id"], prompt)] * max(0, a.samples - have)
 
         stop = threading.Event()

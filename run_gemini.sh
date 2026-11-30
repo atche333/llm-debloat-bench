@@ -3,6 +3,7 @@
 #   ../gemini_keys.txt (or ../gemini_key.txt)  one key per line, optionally "name key"
 #
 #   ./run_gemini.sh quota  [N]  find each model's free limits (stops at first 429)
+#   ./run_gemini.sh blind       name-blind ablation (identifier names hidden), labeled units, 3 samples
 #   ./run_gemini.sh test        2 real calls with the chosen model, show parsed answers
 #   ./run_gemini.sh             full run: labeled units, then all units; then analyze + score
 #
@@ -23,6 +24,14 @@ SAMPLES="${SAMPLES:-5}"; WORKERS="${WORKERS:-4}"
 
 case "${1:-}" in
   quota) python3 judge/quota_gemini.py "${2:-15}"; exit 0 ;;
+  blind)  # name-blind ablation: labeled units, 3 samples, identifiers renamed
+    set +e
+    python3 judge/judge.py --backend gemini --model "$MODEL" --units labeled --samples 3 --workers "$WORKERS" --blind
+    code=$?; set -e
+    [ $code -eq 3 ] && { echo "== paused: all keys used up for today. Rerun './run_gemini.sh blind' later; it resumes."; exit 0; }
+    [ $code -eq 0 ] || exit $code
+    python3 judge/blind_compare.py "$MODEL" 3
+    echo "== done. Results: results/judge/$MODEL-blind and results/blind.md"; exit 0 ;;
   test)
     python3 judge/judge.py --backend gemini --model "$MODEL" --progs mkdir --limit 2 --samples 1 --workers 1
     echo "== parsed answers (should say keep/remove/uncertain, not invalid):"

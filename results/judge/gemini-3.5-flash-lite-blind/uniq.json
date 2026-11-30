@@ -1,0 +1,1256 @@
+{
+"uniq-0000": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The code handles standard output write errors and properly reports write failures when an output file argument is provided, which is a required error-reporting feature."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The unexecuted code handles write error reporting when flushing stdout fails, which is required for general output error handling."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The unexecuted block handles standard output write errors and reporting when writing to an output file, which is required for the kept output file feature and mandatory write error handling."
+}
+]
+},
+"uniq-0003": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The unexecuted block handles error conditions during closing of an input or output stream, which is essential for proper error reporting required by the kept features when I/O operations fail."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The code handles stream closing error checking and pending output states for standard input/output streams, which can be triggered during regular file reading operations under I/O error conditions required by the feature specification."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The unexecuted block handles error checking during stream closure (specifically checking errno for `EBADF` or pending output), which is part of the required error reporting for file I/O operations."
+}
+]
+},
+"uniq-0004": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "This function performs case-insensitive string comparison and is called when the kept -i feature is used."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "Function f_13 performs case-insensitive string comparison and is called by f_42, which is necessary for the kept -i feature."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The function performs case-insensitive string comparison and is referenced by f_42, which is needed for the kept -i (case-insensitive compare) feature."
+}
+]
+},
+"uniq-0005": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "This function converts uppercase characters to lowercase and is required for the kept case-insensitive compare (-i) feature."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "This function performs case-insensitive character conversion (converting uppercase letters to lowercase), which is required to support the kept -i feature."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "This function performs case-insensitive character conversion (converting uppercase ASCII to lowercase) and is required to support the kept '-i' (case-insensitive compare) feature."
+}
+]
+},
+"uniq-0006": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 0.95,
+"reason": "This function appears to extract the base name of a file path, which was only used for obsolete or removed options like version/help or legacy syntax processing."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "This function appears to extract the basename from a file path, which may be called during error reporting for input or output files."
+},
+{
+"decision": "remove",
+"confidence": 0.99,
+"reason": "This function implements basename-like path extraction logic used solely for handling obsolete command-line option syntax (such as +N/-N based on program invocation name), which is explicitly excluded in the feature specification."
+}
+]
+},
+"uniq-0007": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The function f_22 and its call to f_21(1) are never executed during tests and correspond to the removed --help or --version option handling."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The function f_22 is never called by any code in the program and has zero test coverage, making it dead code."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The function f_22 and its call to f_21(1) are never executed by any tests, are not referenced anywhere in the program, and correspond to the removed --help or --version output handling."
+}
+]
+},
+"uniq-0008": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 0.95,
+"reason": "Function f_16 performs ambiguous prefix matching on argument lists (like getopt_long option parsing), which was only used for obsolete option syntax (--help, --version, or obsolete +/- options) that have been explicitly removed."
+},
+{
+"decision": "remove",
+"confidence": 0.99,
+"reason": "This function performs prefix-matching on argument lists (such as long options), which was only used for parsing removed options like --help or --version."
+},
+{
+"decision": "remove",
+"confidence": 0.95,
+"reason": "The function `f_16` implements argument ambiguity checking and prefix-matching for options (typically used by `Xargmatch` for parsing enumerations or options), which are not needed after removing obsolete option syntaxes and help/version texts."
+}
+]
+},
+"uniq-0009": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "This function handles invalid or ambiguous argument error reporting for command-line options like -f, -s, or -w, which are kept features."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "This function handles invalid or ambiguous argument error reporting for command-line options like -f, -s, or -w, which are kept features."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "This function handles invalid or ambiguous argument error reporting for command-line options like -f, -s, or -w, which are kept features."
+}
+]
+},
+"uniq-0010": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function prints valid argument lists for options like --help or --version, which are explicitly removed features."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function prints valid arguments for help text, but --help text has been specified as a removed feature."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function prints valid arguments for help text, which is explicitly removed according to the feature specification."
+}
+]
+},
+"uniq-0011": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 0.95,
+"reason": "The function is entirely unexecuted (marked '>>') and handles argument parsing validation errors for obsolete option syntaxes like +/-N, which have been removed from the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 0.9,
+"reason": "The function is entirely unexecuted by the test suite and its references are related to obsolete option parsing and argument validation that are not required for the kept feature set."
+},
+{
+"decision": "remove",
+"confidence": 0.95,
+"reason": "The function is entirely unexecuted (marked '>>') and handles argument parsing or lookup errors that correspond to removed features like obsolete option syntax or help/version flags."
+}
+]
+},
+"uniq-0017": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "This function parses numeric arguments for options like -f, -s, and -w, and the unchecked line handles negative numbers which should trigger a bad number error for these options."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "This code handles negative numbers passed to numeric options like -f, -s, or -w, which is part of the required error handling for bad numbers."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "This function parses numeric arguments for options like -f, -s, and -w, and the unchecked line handles negative numbers by returning a conversion error."
+}
+]
+},
+"uniq-0018": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "This error-handling block executes when numeric arguments for options like -f, -s, or -w are invalid or missing, which is required for proper error reporting."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "This code handles parsing errors when invalid numeric arguments are passed to options like -f, -s, or -w, which are part of the kept features."
+},
+{
+"decision": "keep",
+"confidence": 0.99,
+"reason": "This code handles parse errors for numeric arguments such as -f, -s, and -w, which are kept features."
+}
+]
+},
+"uniq-0019": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The code handles numeric overflow during command-line argument parsing for options like -f and -s (-1 values or numbers exceeding range), which is part of required error reporting."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The code handles numeric overflow during string-to-integer conversion (like -f or -s options), which is required for proper error handling when given large numbers."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The code handles numeric overflow during string-to-integer conversion for options like -f and -s, which are kept features."
+}
+]
+},
+"uniq-0021": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 0.99,
+"reason": "This code handles size suffixes (like K, M, G) for parsing multipliers in numeric options, but uniq's options (-f, -s, -w) do not accept size suffixes."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This code handles size suffixes (like K, M, G) for parsing numbers, which is used by removed obsolete options like -N, whereas kept options like -f and -s take plain integers without suffixes."
+},
+{
+"decision": "remove",
+"confidence": 0.99,
+"reason": "This function parses size suffixes (like K, M, G) for options such as -s and -f, but coreutils uniq only takes plain integer arguments without block-size suffixes."
+}
+]
+},
+"uniq-0023": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "This function compares lines (likely handling case-insensitive or locale-aware comparisons) which are essential for core uniq operations like filtering and case-insensitive comparison."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "Function f_28 performs string comparison using f_26 and handles collation errors, which is required for normal line comparison and error reporting in the kept features."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "Function f_28 handles string comparison and captures collation errors during line comparisons, which is required for normal line filtering and case-insensitive/field/character skipping features."
+}
+]
+},
+"uniq-0025": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "This function allocates memory and handles allocation failures by calling an error reporting function, which is required for general robust operation including out-of-memory error handling for kept features."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "This function allocates memory and reports out-of-memory errors via f_1(), which is required for error handling across all kept features."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The function implements standard memory allocation with out-of-memory error handling via f_1(), which is required for general operations like buffering lines or parsing arguments for the kept features."
+}
+]
+},
+"uniq-0027": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "This function is a realloc wrapper that calls f_1() (out of memory handler) when reallocation fails, which is part of the required error handling for out of memory."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The code handles realloc failure when out of memory, which is a required error handling path for keeping memory allocation robust across all features."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "This function is a realloc wrapper handling memory allocation failure, and the feature specification explicitly requires keeping out-of-memory error reporting for the retained features."
+}
+]
+},
+"uniq-0028": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "This function handles out-of-memory errors by reporting \"memory exhausted\" and aborting, which is required for proper error handling across kept features."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The function f_1 handles out-of-memory errors by reporting 'memory exhausted' and aborting, which is explicitly required to be kept for error handling in the feature specification."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "This function handles out-of-memory errors by printing a localized message and exiting, which is explicitly required for error reporting by the kept features."
+}
+]
+},
+"uniq-0029": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "Function f_33 implements the standard GNU version information output, which is explicitly removed per the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "Function `f_33` implements the standard GNU coreutils version output function, which is exclusively used when displaying version information (--version). Since version text and help text are explicitly removed by the feature specification, this function and all its code are entirely removable."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "Function f_33 implements version output printing (copyright, GPL notice, and authors), which is part of the removed --version feature."
+}
+]
+},
+"uniq-0030": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function handles author lists for version/help output, which is explicitly specified to be removed."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The function `f_34` processes author arguments for version output, but the --version feature is explicitly removed by the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function handles author metadata for the --version command output, which is explicitly specified to be removed."
+}
+]
+},
+"uniq-0031": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function is exclusively used for printing version and help information, which are explicitly removed features."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function handles printing version and authors information, which corresponds to the removed --version feature."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function handles printing version and authorship information, which is part of the removed --version and --help text features."
+}
+]
+},
+"uniq-0032": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "This helper function allocates memory for line buffers and is essential for general buffer allocation used by the core filtering functionality, even if the test suite happened not to execute this specific wrapper."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The function allocates memory for line buffers and character comparisons used throughout the core line-processing functionality, which is required for kept features."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The function allocates memory for character buffers used in line processing and string manipulation, which are essential for core uniq functionality like storing lines to compare."
+}
+]
+},
+"uniq-0034": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 0.99,
+"reason": "This function constructs quoting options, which are solely used for formatting command-line arguments and file names in error/help messages, specifically related to removed options or general quote formatting not triggered by the retained core features."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The function f_41 initializes quoting options which may be used by error-reporting functions (called by f_19 or f_27) when formatting filenames or arguments for output or error messages."
+},
+{
+"decision": "remove",
+"confidence": 0.95,
+"reason": "This function initializes quoting options which are only used for formatting arguments or filenames in error messages related to removed features like obsolete syntax or help/version outputs."
+}
+]
+},
+"uniq-0035": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 0.95,
+"reason": "This function is part of quote translation for quoting styles (e.g., --help/--version or diagnostic formatting), which are removed or not required by the kept features."
+},
+{
+"decision": "remove",
+"confidence": 0.95,
+"reason": "This function is part of gnulib's quote-locale / quotation-style handling used by --help and --version, both of which are removed features."
+},
+{
+"decision": "remove",
+"confidence": 0.9,
+"reason": "This function is part of the quoting translation/locale formatting infrastructure for command-line help and version text, which have been removed according to the feature specification."
+}
+]
+},
+"uniq-0036": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 0.95,
+"reason": "This function handles quoting styles and escape sequences for general argument formatting (such as quotearg from gnulib), which is not needed for the core filtering features of uniq."
+},
+{
+"decision": "remove",
+"confidence": 0.95,
+"reason": "This function is part of general shell-quoting and escaping logic (gnulib's quotearg/locale routines) that is not reached during standard uniq operations and can be safely removed."
+},
+{
+"decision": "remove",
+"confidence": 0.95,
+"reason": "This function is part of general shell-quoting and escape-formatting logic (quotearg/gnulib) that is never reached during standard line-filtering operations of uniq."
+}
+]
+},
+"uniq-0038": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The function f_19 is part of quoting/locale formatting for help or version text, which are explicitly removed features."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The function f_19 is part of quotation formatting (quoting_style) used for help/version messages or obsolete options, which are explicitly removed features."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The function f_19 is solely used for quoting style argument formatting in help, version, or obsolete option parsing, all of which have been removed from the feature specification."
+}
+]
+},
+"uniq-0037": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "Function `f_44` is part of coreutils' quoting/slotting mechanism used for formatting arguments and error messages, which may be invoked during error handling for kept features."
+},
+{
+"decision": "remove",
+"confidence": 0.95,
+"reason": "Function f_44 is part of quoting/slot management infrastructure used for error formatting (like quotearg), which is not exercised or needed by the retained core uniq features."
+},
+{
+"decision": "remove",
+"confidence": 0.95,
+"reason": "The function f_44 is part of gnulib's quotearg slot management utilities, which are typically used for formatting diagnostic messages with quoted arguments; since the kept features do not invoke this slot-based quoting function and it was never executed during testing, it is not needed."
+}
+]
+},
+"uniq-0043": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 0.8,
+"reason": "Although unexecuted in the test suite, this function formats file names or arguments for error messages (such as missing files or bad numbers), which are required error reporting features."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The function f_20 is entirely unexecuted (marked '>>'), and since help and version texts (--help, --version) and obsolete options are removed, quote formatting helper functions used solely for usage/version or removed options are no longer needed."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "Although not executed during tests, this function formats file names for error reporting (such as when input or output files cannot be opened), which is required for kept error handling features."
+}
+]
+},
+"uniq-0044": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The function f_3 translates or wraps input file names (using f_20) and is referenced by main and f_18 during normal file argument handling, which is part of the kept features."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The function `f_3` wraps `f_20` to resolve/normalize file names and is called by `f_18` for file argument processing, which is needed for the kept optional output file argument feature."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The function f_3 wraps f_20 to handle file name translation or redirection, which is used by the kept file argument processing."
+}
+]
+},
+"uniq-0048": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function checks the obsolete POSIX2_VERSION environment variable to support the deprecated +/-N option syntax, which has been explicitly excluded from the kept features."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function handles checking the POSIX2_VERSION environment variable to support obsolete option syntax (+N/-N), which has been explicitly removed in the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function checks the obsolete POSIX2_VERSION environment variable to support the deprecated +/-N option syntax, which has been explicitly removed in the feature specification."
+}
+]
+},
+"uniq-0049": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The function f_47 performs line comparison (using strcoll) which is essential for filtering adjacent duplicate lines, even though the specific lines marked were not hit during testing."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "This function compares lines or strings (handling embedded null characters by looping over string lengths), which is used by the core comparison logic for the kept uniq features."
+},
+{
+"decision": "keep",
+"confidence": 0.95,
+"reason": "Function f_47 performs string comparison with locale support (strcoll) and error handling, which is used by the core line comparison logic required for the kept features (-i and general duplicate filtering)."
+}
+]
+},
+"uniq-0050": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "This function performs line comparisons used by the core line-filtering logic of uniq, even if this specific helper was not covered by the test suite."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "This function performs line comparisons (with and without case sensitivity via f_47) and is called by line-processing functions needed for standard filtering and case-insensitive comparison (-i), even though it was not covered by the specific test suite run."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "This function performs line comparisons (with support for case-insensitivity or other transformations via f_47) which is central to uniq's core line-filtering functionality."
+}
+]
+},
+"uniq-0051": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "This function handles character set alias loading (`charset.alias`) which is necessary for case-insensitive comparison (`-i`) under non-standard locales."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "This function implements charset alias loading used for case-insensitive character comparison (-i), which is a required kept feature."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "This function implements charset alias loading used for case-insensitive character comparison (-i), which is a required kept feature."
+}
+]
+},
+"uniq-0052": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "Function f_36 determines the character set encoding via nl_langinfo, which is needed by case-insensitive comparison (-i) to correctly handle character folding."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "This function retrieves and canonicalizes the current character set (codeset), which is required for proper case-insensitive line comparison (-i) under different locale settings."
+},
+{
+"decision": "remove",
+"confidence": 0.9,
+"reason": "This function is part of locale/codeset alias resolution, which is only needed for internationalized multi-byte character support or features like zero-terminated lines that have been removed."
+}
+]
+},
+"uniq-0054": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 0.99,
+"reason": "The marked lines handle stream read errors (ferror_unlocked) and delimiter handling when EOF is reached without a trailing newline, which is essential for robust line-buffering even if the test suite didn't trigger this specific error path."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The marked lines handle the case where an input file does not end with a newline character, checking for read errors and supplying the missing delimiter, which is essential for standard line-based input processing in uniq."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The marked lines handle the case where a file ends without a newline character and check for stream read errors, which can occur during normal input processing for kept features."
+}
+]
+},
+"uniq-0055": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The code checks if the current locale is \"POSIX\", which is necessary for correct case-insensitive comparison (-i) behavior under the POSIX locale."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The code checks if the current locale is \"POSIX\", which is necessary for correct case-insensitive comparison (-i) and character handling under standard POSIX locales."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The code checks if the locale is POSIX, which is relevant for determining hard character comparisons under the kept case-insensitive (-i) feature."
+}
+]
+},
+"uniq-0059": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The switch statement handles standard file descriptors (stdin=0, stdout=1, stderr=2), and skipping standard output (file descriptor 1) via fall-through logic is part of standard robust stream redirection wrappers used when reopening input or output files."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The code at line 6170 is part of a standard stream-redirection safety wrapper (gnulib's close_stdout/protect pattern) handling stdout (fd 1), which can be reached during normal file output operations even if not covered by the specific test suite run."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The switch statement handles standard output (fd 1) alongside standard input and error for file redirection safety, so missing coverage on that case label is just a test gap rather than dead code."
+}
+]
+},
+"uniq-0060": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "This code handles file redirection and protection (such as ensuring standard file descriptors are valid before freopen), which is part of standard robust I/O handling required for file arguments."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "This code is part of standard coreutils file reopening/descriptor protection logic that handles file streams safely and must be kept for correct file I/O handling under various file descriptors."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "This function handles standard stream reopening and protection (e.g., when stdin/stdout/stderr file descriptors are closed or unusual), which is part of robust I/O error handling required for standard input/output operations."
+}
+]
+},
+"uniq-0067": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The code restores saved_errno when freopen fails (f is NULL), which is essential for correct error reporting when opening input or output files fails."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The code restores saved_errno if freopen fails (f is NULL), which is essential for correct error reporting when opening files fails under kept features."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The code restores saved_errno when freopen fails (f is null), which is necessary for correct error reporting for the kept file input/output features."
+}
+]
+},
+"uniq-0070": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The unexecuted block handles the error case when a file stream has an invalid file descriptor during cleanup, which can occur with standard input/output or redirected streams under error conditions needed by the core features."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The unexecuted block handles closing the file stream when the file descriptor is invalid, which is a standard error-handling path that can be reached under unusual input or file states for any kept file-processing feature."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The unexecuted code handles file closure when the file descriptor is invalid, which is a standard error-handling path that could be triggered by anomalous inputs under the kept features."
+}
+]
+},
+"uniq-0071": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 0.95,
+"reason": "The unexecuted lines capture and restore errno if f_7 fails during input file processing, which is part of error handling for standard input/file operations required by the kept features."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The code captures errno when f_7 indicates an error during file reading/seeking, which is necessary for proper error reporting on input streams as required by the kept features."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The unexecuted code saves errno if f_7 fails during input stream cleanup, which is part of standard error handling for reading files under the kept features."
+}
+]
+},
+"uniq-0072": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The code restores the saved errno if an error occurred during stream processing or closing, which is part of standard robust I/O error handling required for kept input/output operations."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "This code restores the saved error code from a preceding input/seek operation before closing the file, which is necessary for proper error reporting on kept input-reading features."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The code restores the saved errno before returning a failure from closing the input file when a preceding file-positioning or reading error occurred, which is part of standard robust I/O error handling needed for kept input operations."
+}
+]
+},
+"uniq-0073": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function prints bug report and documentation footer information for the --help output, which is explicitly specified to be removed."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The function `f_57` exclusively prints bug reporting, help, and documentation links related to `--help` and `--version`, which are explicitly removed features."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function prints bug report links, homepage information, and help text for version/usage documentation, which are part of the removed --help and --version features."
+}
+]
+},
+"uniq-0074": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The function prints the help message suggestion (\"Try '%s --help' for more information.\"), and the feature specification explicitly states that --help text and --version text are removed."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The function prints the help message for --help, which is explicitly listed as a removed feature in the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The function prints the help suggestion referencing '--help', which has been explicitly removed in the feature specification."
+}
+]
+},
+"uniq-0075": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This function implements the usage/help output (`--help`), which is explicitly listed in the feature specification as a removed feature."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "Function f_21 implements the usage help message and version information, which are explicitly listed among the removed features."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The function implements the usage/help output which is explicitly requested to be removed."
+}
+]
+},
+"uniq-0076": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The function parses numeric arguments for kept features like -f, -s, and -w, and the unexecuted switch cases handle potential return values from number parsing errors that must be reported."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The unexecuted lines handle numeric parsing error return codes (like overflow) from `f_23`, which are needed for robust error reporting when parsing invalid numbers for kept options like -f, -s, or -w."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The unexecuted switch cases handle potential return values from string-to-number conversion errors for command-line options like -f, -s, or -w, which are kept features."
+}
+]
+},
+"uniq-0077": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "This function parses numeric arguments for kept features like -f, -s, and -w, and the unexecuted default switch case handles invalid numeric input errors required by the feature specification."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The unexecuted code handles invalid numeric arguments for kept options like -f, -s, and -w, which triggers error reporting that must be preserved."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The unexecuted code handles invalid numeric arguments for kept options like -f, -s, and -w, which triggers an error message."
+}
+]
+},
+"uniq-0078": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The unexecuted code handles the boundary condition where the parsed numeric option value is out of range or reaches the maximum size limit, which can be reached via valid options like -f, -s, or -w."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The code handles numeric bounds checking for options like -f, -s, and -w, and even though this specific branch was not covered, it is a standard safety check for parsing option arguments."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The unexecuted code handles the boundary condition where the parsed numeric option value reaches or exceeds the maximum possible unsigned long value, which could theoretically be triggered by a very large argument to -f, -s, or -w."
+}
+]
+},
+"uniq-0079": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The code handles line comparison under hard_LC_COLLATE, which can be executed during normal case-sensitive comparisons when complex locale rules are active, even if the test suite didn't exercise it."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The code handles line comparison under hard_LC_COLLATE locales, which can be triggered during case-sensitive comparisons when non-C locales are active."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The function f_61 performs line comparison and the unexecuted block handles locale-dependent comparisons (hard_LC_COLLATE) which is necessary for correct string comparison under standard kept features when non-C locales are used."
+}
+]
+},
+"uniq-0080": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The code handles output decisions when a line matches (match is true), which is needed for features like -d or -u depending on the match condition."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The line determines output behavior when matching duplicate lines (`match` is true), which is needed for the kept `-c` and `-d` features when handling groups of duplicates."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The code handles printing duplicated lines based on matching criteria and the `v_6` configuration, which is part of the core filtering logic for `-d` and `-u` options."
+}
+]
+},
+"uniq-0081": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The code handles error reporting when opening an input file fails (e.g., file not found), which is a required feature."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The code handles error reporting when opening an input file fails (e.g., file not found), which is a required kept feature."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The code handles error reporting when opening an input file fails (e.g., file not found), which is a required kept feature."
+}
+]
+},
+"uniq-0082": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The code handles opening an output file specified by the user argument, which is a required kept feature."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The marked lines handle opening and error-checking for a custom output file argument, which is a required feature."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The marked code handles opening a custom output file and reporting write/open errors, which is required when an output file argument is provided."
+}
+]
+},
+"uniq-0083": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The code at line 6898 is a `goto while_break` inside a loop checking `feof_unlocked(stdin)`, which is a standard loop-termination condition that can be reached if EOF is detected during input processing."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "This line is the break condition for an input-reading loop in uniq, which can be reached during valid execution when the end of the file is detected via feof_unlocked."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The line is part of a standard loop termination check (feof_unlocked) for reading input lines, which is necessary for core uniq filtering functionality."
+}
+]
+},
+"uniq-0088": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The variable `delimit_groups` implements the `-D`/`--all-repeated` feature and output group delimitation options, which are explicitly listed in the feature specification as removed."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code block controls the `-D`/`--all-repeated` feature with group delimiting, which is explicitly listed as removed in the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The variable 'delimit_groups' implements the -D/--all-repeated feature and group-delimit options which are explicitly requested to be removed."
+}
+]
+},
+"uniq-0089": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code block is part of the implementation for the removed -D/--all-repeated feature (indicated by references to `v_6` and `delimit_groups`)."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code block is inside a conditional check for `v_6`, which corresponds to the removed `-D`/`--all-repeated` feature."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "This code block is part of the implementation for the removed -D/--all-repeated feature (guarded by `v_6` and related to `delimit_groups`), which is not in the kept feature set."
+}
+]
+},
+"uniq-0090": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The unexecuted block handles a standard input/file reading error when `ferror_unlocked(stdin)` is true, which is part of the required error reporting for reading input files."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The code handles read errors from input files, which is part of the required error reporting for reading input."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The code handles read errors from the input file when reading from a named file rather than stdin, which is required error reporting for kept features."
+}
+]
+},
+"uniq-0096": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "Line 7178 handles option '1' via fallthrough to case_48, which is part of digit option parsing ('-0' through '-9') that is kept as part of the requested functionality."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "Line 7178 handles option '1' via `goto case_48`, which is part of digit option parsing (`-0` through `-9`) used to specify skipped fields/chars, a required feature."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "Line 7178 handles option character '1' (ASCII 49) by falling through to case_48, which is part of processing numeric options for skipping fields or obsolete syntax; keeping numeric option handling requires it."
+}
+]
+},
+"uniq-0097": {
+"samples": [
+{
+"decision": "invalid",
+"confidence": 0.0,
+"reason": ""
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "Line 7181 handles the digit option '2' (ASCII 50) which falls through to case_48 along with all other digits, making it necessary for parsing numeric options like -f or skip fields."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "Line 7181 handles the digit '2' option (ASCII 50) for skipping fields, which falls through to the same case handler as other digits ('0'-'9') and is thus needed for the kept -N field-skipping functionality."
+}
+]
+},
+"uniq-0105": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "Line 7211 handles option case_68 (-D/--all-repeated), which is explicitly excluded in the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "Line 7211 handles option case_68 (-D/--all-repeated), which is explicitly excluded in the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "Line 7211 handles option case_68 (-D/--all-repeated), which is explicitly excluded in the feature specification."
+}
+]
+},
+"uniq-0106": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code handles option 122 ('-z'/--zero-terminated), option -130 (--help), and option -131 (--version), all of which are explicitly specified as removed features."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code handles option 'z' (ASCII 122) and negative option codes corresponding to --zero-terminated, --help, and --version, which are explicitly listed as removed features."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code handles option 122 ('-z'/--zero-terminated), option -130 (--help), and option -131 (--version), all of which are explicitly specified as removed features."
+}
+]
+},
+"uniq-0107": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code handles the obsolete +N option syntax for skipping characters, which is explicitly listed in the feature specification as removed."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code handles the obsolete +N option syntax for skipping characters, which is explicitly listed in the removed features."
+},
+{
+"decision": "remove",
+"confidence": 0.99,
+"reason": "The code handles the obsolete +N option syntax for skipping characters, which is explicitly listed in the removed feature set."
+}
+]
+},
+"uniq-0108": {
+"samples": [
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "This error-handling block triggers when too many file operands are passed via command-line option arguments (case_1), which is part of standard input/file parsing error behavior for the kept features."
+},
+{
+"decision": "keep",
+"confidence": 0.9,
+"reason": "The code handles the scenario where an extra operand (input/output file) is passed via option argument formatting, which is part of normal input validation for kept features."
+},
+{
+"decision": "keep",
+"confidence": 1.0,
+"reason": "The code handles extra non-option operands parsed during command-line argument processing, which is required for proper error reporting when too many input/output files are provided."
+}
+]
+},
+"uniq-0109": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code handles the obsolete -N/+N option syntax for skipping fields, which is explicitly listed in the feature specification as removed."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code handles the obsolete -N/+N option syntax for skipping fields, which is explicitly listed in the feature specification as removed."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code handles obsolete -N option syntax (digits 48-57 representing skip fields), which is explicitly excluded by the feature specification."
+}
+]
+},
+"uniq-0110": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code block implements handling for the -D/--all-repeated option, which is explicitly listed as a removed feature in the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code block implements handling for the -D/--all-repeated option, which is explicitly listed as a removed feature."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code block implements handling for the -D/--all-repeated option, which is explicitly listed in the removed features."
+}
+]
+},
+"uniq-0111": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "Lines 7333-7350 handle option -z (--zero-terminated), --help, --version, and default switch cases corresponding to removed features and options, which are explicitly excluded by the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The unexecuted block handles case 'z' (-z/--zero-terminated) and long options like --help and --version, which are explicitly specified to be removed."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The unexecuted lines handle the removed features `-z`/`--zero-terminated`, `--help`, `--version`, and invalid option fallthroughs."
+}
+]
+},
+"uniq-0112": {
+"samples": [
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code handles the error condition when both count mode (-c) and all-repeated mode (-D) are specified together, but -D is explicitly removed by the feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code handles combining the removed -c and -D options, which is impossible under the kept feature specification."
+},
+{
+"decision": "remove",
+"confidence": 1.0,
+"reason": "The code handles the error condition when the kept features -c and removed feature -D/--all-repeated are used together, which is no longer possible since -D is removed."
+}
+]
+}
+}

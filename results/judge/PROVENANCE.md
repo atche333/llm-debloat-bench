@@ -24,8 +24,10 @@ The code that ran was identified by the SHA-1 of each file (`sha1sum`) after the
   The first 97 mkdir answers (04:04-04:08 UTC) came from the previous version
   (`641e8100e0…`), which differs only in saving results every 25 answers instead of
   after every answer (no change to prompts, parsing, sampling or decisions).
-- The committed `judge/judge.py` is that file with an unused second API backend removed.
-  Prompt construction, reply parsing, sampling and decisions are unchanged.
+- The committed `judge/judge.py` is that file plus the `--blind` option (the version
+  used for the name-blind run and by the prove-it agent, SHA-1 `56b3ed35e782…`), with
+  an unused second API backend removed. Prompt construction, reply parsing, sampling and
+  decisions are unchanged.
 - `judge/prompt.txt`, `harness/labels.py`, `programs/*/spec.json` and
   `results/{coverage,units,labels}/*.json` on the laptop were identical to this repo.
 
@@ -45,3 +47,12 @@ The code that ran was identified by the SHA-1 of each file (`sha1sum`) after the
   identify the keys, and every other field are unchanged.
 - Earlier setup tests with gemini-2.5-flash, gemini-3.5-flash and gemini-3.8-flash
   (20 requests/day free limit, or too slow) are not included and not reported.
+
+## Name-blind ablation (gemini-3.5-flash-lite-blind)
+
+| | |
+|---|---|
+| Run | `./run_gemini.sh blind` on 2026-11-30, run id `c8dcaf0cd4ca`, 1,035 answers (345 labeled units x 3 samples) |
+| Code | `judge/judge.py` SHA-1 `56b3ed35e7827a39db0aa4435769bb03bebe1168` (see above); `--blind` renames program-defined functions and identifiers containing removed-feature words, drops comments |
+| Check | no removed-feature word remains in any identifier of the 1,035 prompts; 93 prompts still contain one inside a string literal (e.g. usage text) |
+| Comparison | `judge/blind_compare.py` (majority of the first 3 samples of the normal run vs. the blind run) -> `results/blind.md`; recomputed here and identical to the laptop's output |

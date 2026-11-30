@@ -1,0 +1,582 @@
+{
+ "methods": {
+  "keep-all (no debloating)": {
+   "needed_deleted": [
+    0,
+    152,
+    [
+     0.0,
+     2.5
+    ]
+   ],
+   "removable_removed": [
+    0,
+    193,
+    [
+     0.0,
+     2.0
+    ]
+   ],
+   "needed_deleted_lines": [
+    0,
+    2470
+   ],
+   "removable_removed_lines": [
+    0,
+    4220
+   ]
+  },
+  "coverage-only (Chisel-style)": {
+   "needed_deleted": [
+    152,
+    152,
+    [
+     97.5,
+     100.0
+    ]
+   ],
+   "removable_removed": [
+    193,
+    193,
+    [
+     98.0,
+     100.0
+    ]
+   ],
+   "needed_deleted_lines": [
+    2470,
+    2470
+   ],
+   "removable_removed_lines": [
+    4220,
+    4220
+   ]
+  },
+  "random 50% (seed 691)": {
+   "needed_deleted": [
+    81,
+    152,
+    [
+     45.4,
+     61.0
+    ]
+   ],
+   "removable_removed": [
+    94,
+    193,
+    [
+     41.7,
+     55.7
+    ]
+   ],
+   "needed_deleted_lines": [
+    1537,
+    2470
+   ],
+   "removable_removed_lines": [
+    2233,
+    4220
+   ]
+  },
+  "error-handling heuristic (RAZOR-style)": {
+   "needed_deleted": [
+    122,
+    152,
+    [
+     73.2,
+     85.8
+    ]
+   ],
+   "removable_removed": [
+    151,
+    193,
+    [
+     71.9,
+     83.5
+    ]
+   ],
+   "needed_deleted_lines": [
+    1379,
+    2470
+   ],
+   "removable_removed_lines": [
+    2491,
+    4220
+   ]
+  },
+  "doc inputs (FIND)": {
+   "needed_deleted": [
+    134,
+    152,
+    [
+     82.1,
+     92.4
+    ]
+   ],
+   "removable_removed": [
+    193,
+    193,
+    [
+     98.0,
+     100.0
+    ]
+   ],
+   "needed_deleted_lines": [
+    2249,
+    2470
+   ],
+   "removable_removed_lines": [
+    4220,
+    4220
+   ]
+  },
+  "doc inputs + heuristic": {
+   "needed_deleted": [
+    106,
+    152,
+    [
+     62.0,
+     76.5
+    ]
+   ],
+   "removable_removed": [
+    151,
+    193,
+    [
+     71.9,
+     83.5
+    ]
+   ],
+   "needed_deleted_lines": [
+    1166,
+    2470
+   ],
+   "removable_removed_lines": [
+    2491,
+    4220
+   ]
+  },
+  "LLM only [gemini-3.1-flash-lite] (>=3/5 remove)": {
+   "needed_deleted": [
+    29,
+    152,
+    [
+     13.6,
+     26.1
+    ]
+   ],
+   "removable_removed": [
+    159,
+    193,
+    [
+     76.4,
+     87.1
+    ]
+   ],
+   "needed_deleted_lines": [
+    1664,
+    2470
+   ],
+   "removable_removed_lines": [
+    3906,
+    4220
+   ]
+  },
+  "doc + LLM [gemini-3.1-flash-lite] (>=3/5 remove)": {
+   "needed_deleted": [
+    28,
+    152,
+    [
+     13.1,
+     25.3
+    ]
+   ],
+   "removable_removed": [
+    159,
+    193,
+    [
+     76.4,
+     87.1
+    ]
+   ],
+   "needed_deleted_lines": [
+    1660,
+    2470
+   ],
+   "removable_removed_lines": [
+    3906,
+    4220
+   ]
+  },
+  "doc + LLM [gemini-3.1-flash-lite] (>=4/5 remove)": {
+   "needed_deleted": [
+    25,
+    152,
+    [
+     11.4,
+     23.2
+    ]
+   ],
+   "removable_removed": [
+    158,
+    193,
+    [
+     75.8,
+     86.7
+    ]
+   ],
+   "needed_deleted_lines": [
+    1560,
+    2470
+   ],
+   "removable_removed_lines": [
+    3896,
+    4220
+   ]
+  },
+  "doc + LLM [gemini-3.1-flash-lite] (>=5/5 remove)": {
+   "needed_deleted": [
+    23,
+    152,
+    [
+     10.3,
+     21.7
+    ]
+   ],
+   "removable_removed": [
+    157,
+    193,
+    [
+     75.3,
+     86.2
+    ]
+   ],
+   "needed_deleted_lines": [
+    646,
+    2470
+   ],
+   "removable_removed_lines": [
+    3892,
+    4220
+   ]
+  },
+  "LLM only [gemini-3.5-flash-lite] (>=3/5 remove)": {
+   "needed_deleted": [
+    24,
+    152,
+    [
+     10.8,
+     22.4
+    ]
+   ],
+   "removable_removed": [
+    155,
+    193,
+    [
+     74.1,
+     85.3
+    ]
+   ],
+   "needed_deleted_lines": [
+    435,
+    2470
+   ],
+   "removable_removed_lines": [
+    3160,
+    4220
+   ]
+  },
+  "doc + LLM [gemini-3.5-flash-lite] (>=3/5 remove)": {
+   "needed_deleted": [
+    22,
+    152,
+    [
+     9.8,
+     20.9
+    ]
+   ],
+   "removable_removed": [
+    155,
+    193,
+    [
+     74.1,
+     85.3
+    ]
+   ],
+   "needed_deleted_lines": [
+    427,
+    2470
+   ],
+   "removable_removed_lines": [
+    3160,
+    4220
+   ]
+  },
+  "doc + LLM [gemini-3.5-flash-lite] (>=4/5 remove)": {
+   "needed_deleted": [
+    18,
+    152,
+    [
+     7.6,
+     17.9
+    ]
+   ],
+   "removable_removed": [
+    151,
+    193,
+    [
+     71.9,
+     83.5
+    ]
+   ],
+   "needed_deleted_lines": [
+    283,
+    2470
+   ],
+   "removable_removed_lines": [
+    3145,
+    4220
+   ]
+  },
+  "doc + LLM [gemini-3.5-flash-lite] (>=5/5 remove)": {
+   "needed_deleted": [
+    17,
+    152,
+    [
+     7.1,
+     17.2
+    ]
+   ],
+   "removable_removed": [
+    145,
+    193,
+    [
+     68.6,
+     80.7
+    ]
+   ],
+   "needed_deleted_lines": [
+    257,
+    2470
+   ],
+   "removable_removed_lines": [
+    3065,
+    4220
+   ]
+  },
+  "doc + both models agree [gemini-3.1-flash-lite & gemini-3.5-flash-lite] (>=3/5 each)": {
+   "needed_deleted": [
+    17,
+    152,
+    [
+     7.1,
+     17.2
+    ]
+   ],
+   "removable_removed": [
+    150,
+    193,
+    [
+     71.3,
+     83.0
+    ]
+   ],
+   "needed_deleted_lines": [
+    395,
+    2470
+   ],
+   "removable_removed_lines": [
+    3099,
+    4220
+   ]
+  }
+ },
+ "mcnemar": {
+  "doc + LLM [gemini-3.5-flash-lite] (>=3/5 remove)  vs  doc + LLM [gemini-3.1-flash-lite] (>=3/5 remove)": {
+   "needed_deleted": {
+    "only_first": 5,
+    "only_second": 11,
+    "p": 0.21
+   },
+   "removable_removed": {
+    "only_first": 5,
+    "only_second": 9,
+    "p": 0.424
+   }
+  },
+  "doc + LLM [gemini-3.5-flash-lite] (>=3/5 remove)  vs  doc + both models agree [gemini-3.1-flash-lite & gemini-3.5-flash-lite] (>=3/5 each)": {
+   "needed_deleted": {
+    "only_first": 5,
+    "only_second": 0,
+    "p": 0.062
+   },
+   "removable_removed": {
+    "only_first": 5,
+    "only_second": 0,
+    "p": 0.062
+   }
+  },
+  "doc + LLM [gemini-3.5-flash-lite] (>=3/5 remove)  vs  doc + LLM [gemini-3.5-flash-lite] (>=5/5 remove)": {
+   "needed_deleted": {
+    "only_first": 5,
+    "only_second": 0,
+    "p": 0.062
+   },
+   "removable_removed": {
+    "only_first": 10,
+    "only_second": 0,
+    "p": 0.002
+   }
+  },
+  "doc + both models agree [gemini-3.1-flash-lite & gemini-3.5-flash-lite] (>=3/5 each)  vs  doc + LLM [gemini-3.5-flash-lite] (>=5/5 remove)": {
+   "needed_deleted": {
+    "only_first": 3,
+    "only_second": 3,
+    "p": 1.0
+   },
+   "removable_removed": {
+    "only_first": 8,
+    "only_second": 3,
+    "p": 0.227
+   }
+  }
+ },
+ "name_trap": {
+  "gemini-3.5-flash-lite": {
+   "mkdir": {
+    "mentions": [
+     0,
+     0
+    ],
+    "no_mention": [
+     0,
+     56
+    ],
+    "fisher_p": null
+   },
+   "uniq": {
+    "mentions": [
+     2,
+     3
+    ],
+    "no_mention": [
+     2,
+     38
+    ],
+    "fisher_p": 0.021200750469043152
+   },
+   "sort": {
+    "mentions": [
+     13,
+     18
+    ],
+    "no_mention": [
+     7,
+     37
+    ],
+    "fisher_p": 0.00022096734523771792
+   },
+   "all": {
+    "mentions": [
+     15,
+     21
+    ],
+    "no_mention": [
+     9,
+     131
+    ],
+    "fisher_p": 2.4060510335595286e-10
+   }
+  },
+  "gemini-3.1-flash-lite": {
+   "mkdir": {
+    "mentions": [
+     0,
+     0
+    ],
+    "no_mention": [
+     2,
+     56
+    ],
+    "fisher_p": null
+   },
+   "uniq": {
+    "mentions": [
+     3,
+     3
+    ],
+    "no_mention": [
+     4,
+     38
+    ],
+    "fisher_p": 0.003283302063789869
+   },
+   "sort": {
+    "mentions": [
+     13,
+     18
+    ],
+    "no_mention": [
+     7,
+     37
+    ],
+    "fisher_p": 0.00022096734523771792
+   },
+   "all": {
+    "mentions": [
+     16,
+     21
+    ],
+    "no_mention": [
+     13,
+     131
+    ],
+    "fisher_p": 4.99884754247645e-10
+   }
+  }
+ },
+ "unknown_units": {
+  "gemini-3.5-flash-lite": {
+   "judged": 188,
+   "of": 279,
+   "remove": 35,
+   "by_program": {
+    "mkdir": [
+     15,
+     119
+    ],
+    "uniq": [
+     6,
+     47
+    ],
+    "sort": [
+     14,
+     22
+    ]
+   }
+  },
+  "gemini-3.1-flash-lite": {
+   "judged": 113,
+   "of": 279,
+   "remove": 9,
+   "by_program": {
+    "mkdir": [
+     9,
+     113
+    ],
+    "uniq": [
+     0,
+     0
+    ],
+    "sort": [
+     0,
+     0
+    ]
+   }
+  }
+ },
+ "removable_label_basis": {
+  "only excluded features run it": 189,
+  "statically unreachable function": 4
+ }
+}

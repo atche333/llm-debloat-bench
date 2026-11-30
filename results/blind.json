@@ -1,0 +1,71 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "samples": 3,
+ "units_compared": 345,
+ "groups": {
+  "needed, mentions a removed feature": {
+   "n": 21,
+   "normal_removed": 15,
+   "blind_removed": 15,
+   "only_normal": 4,
+   "only_blind": 4,
+   "p": 1.0,
+   "normal_ci": [
+    50.0,
+    86.2
+   ],
+   "blind_ci": [
+    50.0,
+    86.2
+   ]
+  },
+  "needed, does not": {
+   "n": 131,
+   "normal_removed": 9,
+   "blind_removed": 15,
+   "only_normal": 2,
+   "only_blind": 8,
+   "p": 0.109375,
+   "normal_ci": [
+    3.7,
+    12.5
+   ],
+   "blind_ci": [
+    7.1,
+    18.0
+   ]
+  },
+  "needed, all": {
+   "n": 152,
+   "normal_removed": 24,
+   "blind_removed": 30,
+   "only_normal": 6,
+   "only_blind": 12,
+   "p": 0.237884521484375,
+   "normal_ci": [
+    10.8,
+    22.4
+   ],
+   "blind_ci": [
+    14.2,
+    26.8
+   ]
+  },
+  "removable, all": {
+   "n": 193,
+   "normal_removed": 154,
+   "blind_removed": 166,
+   "only_normal": 8,
+   "only_blind": 20,
+   "p": 0.03569813817739487,
+   "normal_ci": [
+    73.6,
+    84.9
+   ],
+   "blind_ci": [
+    80.4,
+    90.2
+   ]
+  }
+ }
+}

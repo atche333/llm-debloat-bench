@@ -107,12 +107,13 @@ def methods():
     }
     jdir = os.path.join(ROOT, "results", "judge")
     for model in sorted(os.listdir(jdir)) if os.path.isdir(jdir) else []:
-        if model == "mock" or not os.path.isdir(os.path.join(jdir, model)):  # mock = pipeline test only
+        if model == "mock" or model.endswith("-blind") or not os.path.isdir(os.path.join(jdir, model)):
+            # mock = pipeline test only; -blind = ablation, compared separately (judge/blind_compare.py)
             continue
         m[f"LLM only [{model}] (>=3/5 remove)"] = llm_method(model, False, 3)
         for k in (3, 4, 5):
             m[f"doc + LLM [{model}] (>={k}/5 remove)"] = llm_method(model, True, k)
-    judged = [x for x in sorted(os.listdir(jdir)) if x != "mock" and os.path.isdir(os.path.join(jdir, x))] if os.path.isdir(jdir) else []
+    judged = [x for x in sorted(os.listdir(jdir)) if x != "mock" and not x.endswith("-blind") and os.path.isdir(os.path.join(jdir, x))] if os.path.isdir(jdir) else []
     if len(judged) >= 2:
         m[f"doc + both models agree [{' & '.join(judged)}] (>=3/5 each)"] = agree_method(judged, True, 3)
     return m

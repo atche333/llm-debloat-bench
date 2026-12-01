@@ -9,7 +9,8 @@ keep or remove for each. Metrics, computed on labeled units only:
   tests_broken     - held-out eval tests that would execute a removed line
   lines_removed    - executable lines removed, all units incl. unknown (size reduction)
 
-Writes results/scores.json and results/scores.md.
+Writes results/scores.json and results/scores.md, and the random-command budget curve
+results/agent/fuzz_budget.json (see fuzz_budget).
 """
 import json
 import os
@@ -97,12 +98,17 @@ def agree_method(models, use_doc, min_remove_votes):
 
 
 def agent_witnesses(model):
-    """Units the evidence agent (agent/prove.py) found a kept-feature witness for, as
-    'prog/unit' keys, over every verified round; None if the agent has not run."""
+    """Units executed by any allowed command the evidence agent (agent/prove.py) wrote,
+    as 'prog/unit' keys, over every verified round; None if the agent has not run.
+    A command protects every unit it executes, not only the one it was written for."""
     d = os.path.join(ROOT, "results", "agent", model)
     found, r = set(), 1
     while os.path.exists(os.path.join(d, f"verify{r}.json")):
-        found |= {k for k, v in json.load(open(os.path.join(d, f"verify{r}.json"))).items() if v["witness"]}
+        for k, v in json.load(open(os.path.join(d, f"verify{r}.json"))).items():
+            prog = k.split("/", 1)[0]
+            for t in v["tries"]:
+                if t.get("allowed"):
+                    found |= {f"{prog}/{u}" for u in t.get("units_reached", [])}
         r += 1
     return found if r > 1 else None
 
@@ -153,6 +159,8 @@ def methods():
             if agent == "mock" or not os.path.isdir(os.path.join(ROOT, "results", "agent", agent)):
                 continue
             m[f"doc + LLM [{main_model}] + prove-it agent [{agent}]"] = evidence_method(base, lambda a=agent: agent_witnesses(a))
+            m[f"doc + LLM [{main_model}] + prove-it agent [{agent}] + random tests"] = evidence_method(
+                base, lambda a=agent: (lambda w, f: None if w is None or f is None else w | f)(agent_witnesses(a), fuzz_witnesses()))
     if len(judged) >= 2:
         m[f"doc + both models agree [{' & '.join(judged)}] (>=3/5 each)"] = agree_method(judged, True, 3)
     return m
@@ -222,6 +230,27 @@ def main():
     json.dump(results, open(os.path.join(ROOT, "results", "scores.json"), "w"), indent=1)
     open(os.path.join(ROOT, "results", "scores.md"), "w").write(md)
     print(md)
+    fuzz_budget()
+
+
+def fuzz_budget(budgets=(1, 2, 3, 5, 10, 20, 30, 50, 100, 300, 1000)):
+    """Random commands at a smaller budget: needed units the doc + LLM judge (main model,
+    >=3/5) still deletes when only the first b random commands per program are run
+    (results/agent/fuzz.json, first_command_index). Writes results/agent/fuzz_budget.json."""
+    path = os.path.join(ROOT, "results", "agent", "fuzz.json")
+    if not os.path.exists(path) or not os.path.isdir(os.path.join(ROOT, "results", "judge", "gemini-3.5-flash-lite")):
+        return
+    first = {p: v["first_command_index"] for p, v in json.load(open(path))["programs"].items()}
+    base = llm_method("gemini-3.5-flash-lite", True, 3)
+    still = {}  # prog -> {needed unit the judge removes: first random command index reaching it, or None}
+    for prog in PROGS:
+        cov, units, labels, src = load(prog)
+        removed = base({"prog": prog, "cov": cov, "units": units, "labels": labels, "src": src}) or set()
+        still[prog] = {u: first[prog].get(u) for u in removed if labels.get(u, {}).get("label") == "needed"}
+    curve = [[b, sum(1 for s in still.values() for i in s.values() if i is None or i > b)] for b in budgets]
+    open(os.path.join(ROOT, "results", "agent", "fuzz_budget.json"), "w").write(
+        json.dumps({"per_program_budget_vs_needed_deleted": curve}))
+    print("budget (random commands per program) vs needed units deleted:", curve)
 
 
 if __name__ == "__main__":

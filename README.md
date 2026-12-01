@@ -9,6 +9,11 @@ GNU coreutils programs from ChiselBench (mkdir, uniq, sort), whether an LLM give
 plain-English list of features to keep can tell which never-tested code is still
 needed, and compares it with non-LLM baselines on the same ground truth.
 
+It also contains a working debloater built from these pieces (`debloat.py`): it takes a
+program, its keep/remove spec and a few documentation commands, decides what to remove
+(documentation coverage + LLM judge + "prove it or keep it" execution evidence), writes
+a debloated C source, builds it, and reports binary size and held-out test results.
+
 ## 1. Repository and frozen version
 
 | Item | Value |
@@ -46,7 +51,13 @@ judge/stats.py              95% intervals, McNemar/Fisher tests, line-weighted m
 judge/blind_compare.py      name-blind ablation: same units, identifier names hidden (judge.py --blind)
 harness/score.py    step 5  score every method -> results/scores.md
 harness/rebuild.py  step 6  real rebuild with removed functions trapped, rerun eval tests
-run_all.sh          runs steps 1-7 in order
+agent/tools.py      step 8  witness checker: kept-features check, sandbox, per-command coverage
+agent/prove.py              prove-it agent: LLM proposes kept-feature commands (propose), harness runs them (verify)
+agent/fuzz.py               no-LLM baseline: seeded random kept-feature commands
+agent/selftest.py           witness checker vs ground truth, no LLM
+agent/mcp_server.py         the same tools as an MCP server (interactive use only; see agent/README.md)
+debloat.py          step 9  the debloater: remove code, build -O2, measure size, rerun tests
+run_all.sh          runs every step in order
 ```
 
 Execution path for one program:
@@ -65,6 +76,19 @@ Execution path for one program:
    found, precision, held-out tests broken, and lines removed.
 6. `rebuild.py` checks the "tests broken" estimate for real: removed functions get
    `__builtin_trap()`, the program is rebuilt, and every eval test is rerun.
+7. `agent/prove.py` (prove it or keep it): for each unit the judge would remove, the LLM
+   is asked for up to 3 shell commands that use only kept features and execute the unit.
+   `agent/tools.py` checks each command (options parsed getopt-style against spec.json,
+   helper-command allowlist) and runs it in a sandbox on the coverage build. A unit that
+   any allowed command executes has a witness and is kept. `agent/fuzz.py` produces
+   witnesses the same way from random kept-feature commands, with no LLM.
+8. `debloat.py` applies a method's decisions to the source: removed functions keep their
+   signature with the body replaced by `__builtin_trap()`; inside partly used functions a
+   trap is inserted at every statement start of a removed block, so the compiler deletes
+   the dead code; edits that do not compile are undone. Original and debloated sources are
+   built with `gcc -O2 -ffunction-sections -fdata-sections -Wl,--gc-sections` (plus the
+   two fault-injection variants), and both are run on the benchmark's own tests (must not
+   change) and on the held-out tests.
 
 Methods compared (all decide keep/remove for the same units):
 keep-all, coverage-only (Chisel-style), random 50%, error-handling heuristic
@@ -78,7 +102,8 @@ Tested on Ubuntu 24.04.5 LTS, x86_64, 2 vCPUs, 7 GB RAM.
 | Dependency | Version used |
 |---|---|
 | gcc / gcov | 13.3.0 |
-| Python | 3.13 (standard library only, no pip packages) |
+| Python | 3.13 (standard library only; `pip install "mcp>=2.3"` only for the optional MCP server) |
+| util-linux `unshare` with unprivileged user namespaces | needed by the agent sandbox (`agent/`); verify refuses to run without it |
 | bash, coreutils (`seq`, `shuf`, `head`) | bash 5.2 |
 | git | any |
 | LLM API (step 4 only) | Gemini API (used for all reported results; free tier) |
@@ -123,6 +148,10 @@ Which command produces which table or figure in the report:
 | Name-blind ablation | `./run_gemini.sh blind` then `python3 judge/blind_compare.py` | `results/judge/<model>-blind/`, `results/blind.md` |
 | LLM consistency, calibration, failures | `python3 judge/analyze.py` | `results/judge/<model>/analysis.md` |
 | Rebuild check of LLM removals | `python3 harness/rebuild.py "doc + LLM [<model>] (>=3/5 remove)"` | `results/rebuild/` |
+| Witness checker self-test | `python3 agent/selftest.py` | `results/agent/selftest.json` |
+| Prove-it agent (LLM step, then re-run here) | `./run_gemini.sh prove 1`, `python3 agent/prove.py verify --round 1` (same for round 2) | `results/agent/<model>/`, `results/agent/PROVENANCE.md` |
+| Random kept-feature commands (no LLM) | `python3 agent/fuzz.py 1000` | `results/agent/fuzz.json` |
+| Debloater: size and tests per method | `python3 debloat.py --all` (one program: `python3 debloat.py sort --method llm+prove+tests`) | `results/debloat/summary.md`, `results/debloat/<method>.json` |
 
 Randomness: the random baseline uses seed 691. LLM sampling uses temperature 1.0 on
 purpose (to measure consistency), so a rerun gives different raw replies; the committed

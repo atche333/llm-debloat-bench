@@ -21,7 +21,8 @@
 "allowed": false,
 "command": "$BIN --help",
 "reached_target": false,
-"reason": "'--help' is --help, a removed feature"
+"reason": "'--help' is --help, a removed feature",
+"units_reached": []
 }
 ],
 "witness": null
@@ -36,19 +37,22 @@
 "allowed": false,
 "command": "$BIN --help",
 "reached_target": false,
-"reason": "'--help' is --help, a removed feature"
+"reason": "'--help' is --help, a removed feature",
+"units_reached": []
 },
 {
 "allowed": false,
 "command": "$BIN --version",
 "reached_target": false,
-"reason": "'--version' is --version, a removed feature"
+"reason": "'--version' is --version, a removed feature",
+"units_reached": []
 },
 {
 "allowed": false,
 "command": "$BIN -v testdir",
 "reached_target": false,
-"reason": "'-v' in '-v' is a removed feature"
+"reason": "'-v' in '-v' is a removed feature",
+"units_reached": []
 }
 ],
 "witness": null
@@ -774,7 +778,19 @@
 "reached_target": false,
 "reason": "uses kept features only",
 "stderr": "",
-"stdout": ""
+"stdout": "",
+"units_reached": [
+"sort-0188",
+"sort-0199",
+"sort-0236",
+"sort-0237",
+"sort-0248",
+"sort-0249",
+"sort-0250",
+"sort-0252",
+"sort-0255",
+"sort-0256"
+]
 }
 ],
 "witness": null
@@ -1038,7 +1054,13 @@
 "reached_target": false,
 "reason": "uses kept features only",
 "stderr": "",
-"stdout": ""
+"stdout": "",
+"units_reached": [
+"sort-0146",
+"sort-0148",
+"sort-0307",
+"sort-0313"
+]
 },
 {
 "allowed": true,
@@ -1371,7 +1393,11 @@
 "reached_target": false,
 "reason": "uses kept features only",
 "stderr": "",
-"stdout": ""
+"stdout": "",
+"units_reached": [
+"sort-0147",
+"sort-0165"
+]
 }
 ],
 "witness": null
@@ -1659,7 +1685,13 @@
 "reached_target": true,
 "reason": "uses kept features only",
 "stderr": "sort: unrecognized option '--invalid-option-that-triggers-usage'\nTry 'sort --help' for more information.\n",
-"stdout": ""
+"stdout": "",
+"units_reached": [
+"sort-0146",
+"sort-0148",
+"sort-0307",
+"sort-0313"
+]
 }
 ],
 "witness": "$BIN --invalid-option-that-triggers-usage"
@@ -1670,7 +1702,8 @@
 "allowed": false,
 "command": "$BIN --help",
 "reached_target": false,
-"reason": "'--help' is --help, a removed feature"
+"reason": "'--help' is --help, a removed feature",
+"units_reached": []
 }
 ],
 "witness": null
@@ -2611,7 +2644,15 @@
 "reached_target": false,
 "reason": "uses kept features only",
 "stderr": "",
-"stdout": "a\nb\n"
+"stdout": "a\nb\n",
+"units_reached": [
+"sort-0163",
+"sort-0166",
+"sort-0167",
+"sort-0188",
+"sort-0320",
+"sort-0326"
+]
 }
 ],
 "witness": null
@@ -3211,7 +3252,15 @@
 "reached_target": false,
 "reason": "uses kept features only",
 "stderr": "",
-"stdout": "a\n"
+"stdout": "a\n",
+"units_reached": [
+"sort-0163",
+"sort-0166",
+"sort-0167",
+"sort-0188",
+"sort-0320",
+"sort-0326"
+]
 }
 ],
 "witness": null
@@ -3230,7 +3279,8 @@
 "allowed": false,
 "command": "$BIN -r -n",
 "reached_target": false,
-"reason": "'-n' in '-n' is a removed feature"
+"reason": "'-n' in '-n' is a removed feature",
+"units_reached": []
 }
 ],
 "witness": null
@@ -3830,7 +3880,15 @@
 "reached_target": false,
 "reason": "uses kept features only",
 "stderr": "",
-"stdout": "a\n"
+"stdout": "a\n",
+"units_reached": [
+"sort-0163",
+"sort-0166",
+"sort-0167",
+"sort-0188",
+"sort-0320",
+"sort-0326"
+]
 }
 ],
 "witness": null
@@ -3849,7 +3907,8 @@
 "allowed": false,
 "command": "$BIN -d < /dev/null",
 "reached_target": false,
-"reason": "'-d' in '-d' is a removed feature"
+"reason": "'-d' in '-d' is a removed feature",
+"units_reached": []
 }
 ],
 "witness": null
@@ -3860,7 +3919,8 @@
 "allowed": false,
 "command": "$BIN -f",
 "reached_target": false,
-"reason": "'-f' in '-f' is a removed feature"
+"reason": "'-f' in '-f' is a removed feature",
+"units_reached": []
 }
 ],
 "witness": null
@@ -3871,7 +3931,8 @@
 "allowed": false,
 "command": "$BIN -g",
 "reached_target": false,
-"reason": "'-g' in '-g' is a removed feature"
+"reason": "'-g' in '-g' is a removed feature",
+"units_reached": []
 }
 ],
 "witness": null
@@ -3894,7 +3955,8 @@
 "allowed": false,
 "command": "$BIN -n < /dev/null",
 "reached_target": false,
-"reason": "'-n' in '-n' is a removed feature"
+"reason": "'-n' in '-n' is a removed feature",
+"units_reached": []
 }
 ],
 "witness": null
@@ -3905,7 +3967,8 @@
 "allowed": false,
 "command": "$BIN -R </dev/null",
 "reached_target": false,
-"reason": "'-R' in '-R' is a removed feature"
+"reason": "'-R' in '-R' is a removed feature",
+"units_reached": []
 }
 ],
 "witness": null
@@ -3928,7 +3991,8 @@
 "allowed": false,
 "command": "$BIN -C",
 "reached_target": false,
-"reason": "'-C' in '-C' is a removed feature"
+"reason": "'-C' in '-C' is a removed feature",
+"units_reached": []
 }
 ],
 "witness": null
@@ -3951,7 +4015,8 @@
 "allowed": false,
 "command": "$BIN -k 1",
 "reached_target": false,
-"reason": "'-k' in '-k' is a removed feature"
+"reason": "'-k' in '-k' is a removed feature",
+"units_reached": []
 }
 ],
 "witness": null
@@ -3978,7 +4043,8 @@
 "allowed": false,
 "command": "$BIN -S 1m </dev/null",
 "reached_target": false,
-"reason": "'-S' in '-S' is a removed feature"
+"reason": "'-S' in '-S' is a removed feature",
+"units_reached": []
 }
 ],
 "witness": null
@@ -3989,7 +4055,8 @@
 "allowed": false,
 "command": "$BIN -t , file",
 "reached_target": false,
-"reason": "'-t' in '-t' is a removed feature"
+"reason": "'-t' in '-t' is a removed feature",
+"units_reached": []
 }
 ],
 "witness": null
@@ -4016,7 +4083,8 @@
 "allowed": false,
 "command": "$BIN -k 1 input.txt",
 "reached_target": false,
-"reason": "'-k' in '-k' is a removed feature"
+"reason": "'-k' in '-k' is a removed feature",
+"units_reached": []
 }
 ],
 "witness": null
@@ -4027,7 +4095,8 @@
 "allowed": false,
 "command": "$BIN -t, /dev/null",
 "reached_target": false,
-"reason": "'-t' in '-t,' is a removed feature"
+"reason": "'-t' in '-t,' is a removed feature",
+"units_reached": []
 }
 ],
 "witness": null
@@ -4038,13 +4107,15 @@
 "allowed": false,
 "command": "$BIN --help",
 "reached_target": false,
-"reason": "'--help' is --help, a removed feature"
+"reason": "'--help' is --help, a removed feature",
+"units_reached": []
 },
 {
 "allowed": false,
 "command": "$BIN --version",
 "reached_target": false,
-"reason": "'--version' is --version, a removed feature"
+"reason": "'--version' is --version, a removed feature",
+"units_reached": []
 },
 {
 "allowed": true,
@@ -4279,7 +4350,13 @@
 "reached_target": true,
 "reason": "uses kept features only",
 "stderr": "sort: unrecognized option '--invalid-option-xyz'\nTry 'sort --help' for more information.\n",
-"stdout": ""
+"stdout": "",
+"units_reached": [
+"sort-0146",
+"sort-0148",
+"sort-0307",
+"sort-0313"
+]
 }
 ],
 "witness": "$BIN --invalid-option-xyz"
@@ -4294,7 +4371,8 @@
 "allowed": false,
 "command": "echo a | $BIN -k 1",
 "reached_target": false,
-"reason": "'-k' in '-k' is a removed feature"
+"reason": "'-k' in '-k' is a removed feature",
+"units_reached": []
 }
 ],
 "witness": null
@@ -4313,13 +4391,15 @@
 "allowed": false,
 "command": "$BIN -S 1k < /dev/null",
 "reached_target": false,
-"reason": "'-S' in '-S' is a removed feature"
+"reason": "'-S' in '-S' is a removed feature",
+"units_reached": []
 },
 {
 "allowed": false,
 "command": "$BIN -S 100G < /dev/null",
 "reached_target": false,
-"reason": "'-S' in '-S' is a removed feature"
+"reason": "'-S' in '-S' is a removed feature",
+"units_reached": []
 }
 ],
 "witness": null
@@ -4492,7 +4572,13 @@
 "reached_target": true,
 "reason": "uses kept features only",
 "stderr": "uniq: unrecognized option '--invalid-option-that-triggers-usage'\nTry 'uniq --help' for more information.\n",
-"stdout": ""
+"stdout": "",
+"units_reached": [
+"uniq-0074",
+"uniq-0075",
+"uniq-0106",
+"uniq-0111"
+]
 }
 ],
 "witness": "$BIN --invalid-option-that-triggers-usage"
@@ -4511,7 +4597,8 @@
 "allowed": false,
 "command": "$BIN -1 < /dev/null",
 "reached_target": false,
-"reason": "'-1' in '-1' is a removed feature"
+"reason": "'-1' in '-1' is a removed feature",
+"units_reached": []
 }
 ],
 "witness": null
@@ -4534,7 +4621,8 @@
 "allowed": false,
 "command": "$BIN -1",
 "reached_target": false,
-"reason": "'-1' in '-1' is a removed feature"
+"reason": "'-1' in '-1' is a removed feature",
+"units_reached": []
 }
 ],
 "witness": null

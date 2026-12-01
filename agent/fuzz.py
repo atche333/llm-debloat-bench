@@ -94,7 +94,7 @@ def main(n):
     rng = random.Random(SEED)
     out = {"seed": SEED, "per_program": n, "programs": {}}
     for prog in tools.PROGS:
-        first, curve, rejected = {}, {}, 0
+        first, first_i, curve, rejected = {}, {}, {}, 0
         for i in range(1, n + 1):
             cmd = gen(rng, prog)
             r = tools.run_command(prog, cmd)
@@ -103,10 +103,12 @@ def main(n):
                 continue
             for uid in r["units_reached"]:
                 first.setdefault(uid, cmd)
+                first_i.setdefault(uid, i)  # how many commands it took to reach this unit
             if i in (10, 30, 100, 300, 1000, 3000) or i == n:
                 curve[i] = len(first)
         out["programs"][prog] = {"commands": n, "rejected": rejected, "units_reached": len(first),
-                                 "reach_by_budget": curve, "witness": first}
+                                 "reach_by_budget": curve, "witness": first,
+                                 "first_command_index": first_i}
         print(f"{prog}: {n} commands ({rejected} rejected by the rules), {len(first)} units reached; {curve}")
     path = os.path.join(tools.ROOT, "results", "agent", "fuzz.json")
     os.makedirs(os.path.dirname(path), exist_ok=True)

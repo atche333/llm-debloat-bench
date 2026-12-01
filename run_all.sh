@@ -22,6 +22,7 @@ python3 harness/score.py             # 5. scores for every method
 python3 judge/name_traps.py          # 7b. name-trap analysis (needs results/judge/)
 python3 judge/stats.py               # 7c. intervals, paired tests, line-weighted metrics
 [ -d results/judge/gemini-3.5-flash-lite-blind ] && python3 judge/blind_compare.py gemini-3.5-flash-lite 3   # 7d. name-blind ablation
+python3 debloat.py --all             # 8. debloater: size + tests per method
 python3 harness/rebuild.py "coverage-only (Chisel-style)"   # 6. real rebuild check
 python3 harness/rebuild.py "doc inputs (FIND)"
 for m in $(ls results/judge 2>/dev/null | grep -v -e mock -e PROVENANCE); do

@@ -20,12 +20,17 @@ works, and so verify can be re-run from the saved replies with no API key:
                       (added after round 1, where the model declined on 150 of 177 units)
   verify  --round 2
 
+A command written for one unit protects every unit it executes: being executed by a
+kept-feature command is the evidence, whatever the command was aimed at.
+
 Target units: labeled units that "doc + LLM [<judge model>] (>=3/5 remove)" removes.
 Settings: temperature 0, one reply per unit per round, fixed prompt agent/prompt_prove.txt.
 
 Output in results/agent/<model>/:
   round<N>.json        {unit: {"commands": [...], "reason": str}}
   verify<N>.json       {unit: {"witness": cmd or null, "tries": [run_command results]}}
+                       a unit is kept if ANY allowed command executes it (units_reached),
+                       whichever unit that command was written for
   raw/round<N>.jsonl   every reply with full prompt, model version, tokens, key fingerprint
   calls.jsonl, runs.jsonl   as in judge/ (every API attempt; one line per run)
 
@@ -255,7 +260,9 @@ def verify(a):
         for cmd in props[key]["commands"]:
             r = tools.run_command(prog, cmd)
             r["reached_target"] = bool(r.get("units_reached")) and uid in r["units_reached"]
-            r.pop("units_reached", None)
+            # every unit an allowed kept-feature command executes is proven needed,
+            # not only the unit it was written for (same rule as agent/fuzz.py)
+            r["units_reached"] = r.get("units_reached", [])
             if r["reached_target"] and witness is None:
                 witness = cmd
             tries.append(r)

@@ -1,0 +1,300 @@
+{
+ "mkdir": {
+  "program": "mkdir",
+  "method": "llm",
+  "units_chosen": 23,
+  "units_removed": 22,
+  "units_kept_by_transform": {
+   "mkdir-0181": "no statement start to trap"
+  },
+  "functions_removed": 4,
+  "blocks_removed": 18,
+  "needed_units_removed": 0,
+  "removable_units_removed": 8,
+  "lines_removed": 319,
+  "lines_executable": 1738,
+  "size_original": {
+   "text_bytes": 10786,
+   "stripped_bytes": 30968
+  },
+  "size_debloated": {
+   "text_bytes": 8018,
+   "stripped_bytes": 26864
+  },
+  "text_reduction_pct": 25.7,
+  "bench_tests": 13,
+  "bench_changed": [],
+  "eval_tests": 81,
+  "eval_changed": [],
+  "debloated_source": "build/debloat/llm/mkdir/mkdir.c",
+  "source_lines_changed": 424
+ },
+ "uniq": {
+  "program": "uniq",
+  "method": "llm",
+  "units_chosen": 25,
+  "units_removed": 24,
+  "units_kept_by_transform": {
+   "uniq-0089": "no statement start to trap"
+  },
+  "functions_removed": 11,
+  "blocks_removed": 13,
+  "needed_units_removed": 4,
+  "removable_units_removed": 14,
+  "lines_removed": 376,
+  "lines_executable": 2167,
+  "size_original": {
+   "text_bytes": 15522,
+   "stripped_bytes": 43336
+  },
+  "size_debloated": {
+   "text_bytes": 11634,
+   "stripped_bytes": 35136
+  },
+  "text_reduction_pct": 25.0,
+  "bench_tests": 16,
+  "bench_changed": [],
+  "eval_tests": 62,
+  "eval_changed": [
+   {
+    "test": "$BIN a b c",
+    "original": [
+     1,
+     "",
+     "uniq: extra operand 'c'\nTry 'uniq --help' for more information.\n"
+    ],
+    "debloated": [
+     -4,
+     "",
+     "uniq: extra operand 'c'\n"
+    ]
+   },
+   {
+    "test": "$BIN -q data.txt",
+    "original": [
+     1,
+     "",
+     "uniq: invalid option -- 'q'\nTry 'uniq --help' for more information.\n"
+    ],
+    "debloated": [
+     -4,
+     "",
+     "uniq: invalid option -- 'q'\n"
+    ]
+   },
+   {
+    "test": "$BIN --skip 2 data.txt",
+    "original": [
+     1,
+     "",
+     "uniq: option '--skip' is ambiguous; possibilities: '--skip-fields' '--skip-chars'\nTry 'uniq --help' for more information.\n"
+    ],
+    "debloated": [
+     -4,
+     "",
+     "uniq: option '--skip' is ambiguous; possibilities: '--skip-fields' '--skip-chars'\n"
+    ]
+   },
+   {
+    "test": "printf 'a\\na\\n' > t; $BIN -f 1x t",
+    "original": [
+     1,
+     "",
+     "uniq: 1x: invalid number of fields to skip\n"
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   }
+  ],
+  "debloated_source": "build/debloat/llm/uniq/uniq.c",
+  "source_lines_changed": 562
+ },
+ "sort": {
+  "program": "sort",
+  "method": "llm",
+  "units_chosen": 164,
+  "units_removed": 164,
+  "units_kept_by_transform": {},
+  "functions_removed": 94,
+  "blocks_removed": 70,
+  "needed_units_removed": 18,
+  "removable_units_removed": 132,
+  "lines_removed": 3426,
+  "lines_executable": 7418,
+  "size_original": {
+   "text_bytes": 61554,
+   "stripped_bytes": 105032
+  },
+  "size_debloated": {
+   "text_bytes": 13282,
+   "stripped_bytes": 35048
+  },
+  "text_reduction_pct": 78.4,
+  "bench_tests": 135,
+  "bench_changed": [],
+  "eval_tests": 51,
+  "eval_changed": [
+   {
+    "test": "printf '' > t; $BIN t",
+    "original": [
+     0,
+     "",
+     ""
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "printf 'B\\na\\nA\\nb\\n' > t; LC_ALL=C.UTF-8 $BIN t",
+    "original": [
+     0,
+     "A\nB\na\nb\n",
+     ""
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "seq 1 200000 | shuf --random-source=/dev/zero > huge; $BIN huge | tail -1",
+    "original": [
+     0,
+     "99999\n",
+     ""
+    ],
+    "debloated": [
+     0,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "seq 1 200000 | shuf --random-source=/dev/zero > huge; $BIN -s huge | tail -1",
+    "original": [
+     0,
+     "99999\n",
+     ""
+    ],
+    "debloated": [
+     0,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "seq 1 200000 | shuf --random-source=/dev/zero > huge; cat huge | $BIN -r | head -1",
+    "original": [
+     0,
+     "99999\n",
+     ""
+    ],
+    "debloated": [
+     0,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "seq 1 600000 | shuf --random-source=/dev/zero > h2; $BIN -u h2 | tail -1",
+    "original": [
+     0,
+     "99999\n",
+     ""
+    ],
+    "debloated": [
+     0,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "yes abcdefghij | head -c 3000000 > long; $BIN -u long",
+    "original": [
+     0,
+     "abc\nabcdefghij\n",
+     ""
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "$BIN -q t",
+    "original": [
+     2,
+     "",
+     "sort: invalid option -- 'q'\nTry 'sort --help' for more information.\n"
+    ],
+    "debloated": [
+     -4,
+     "",
+     "sort: invalid option -- 'q'\n"
+    ]
+   },
+   {
+    "test": "printf 'b\\na\\n' > t; $BIN -- t",
+    "original": [
+     0,
+     "a\nb\n",
+     ""
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "printf 'b\\na\\n' > t; LC_ALL=C.UTF-8 $BIN t",
+    "original": [
+     0,
+     "a\nb\n",
+     ""
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "printf 'b\\na\\n' > t; LC_ALL=C.UTF-8 $BIN -r -u t",
+    "original": [
+     0,
+     "b\na\n",
+     ""
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "printf 'b\\0a\\0' > t; LC_ALL=C.UTF-8 $BIN -z t",
+    "original": [
+     0,
+     "a\u0000b\u0000",
+     ""
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   }
+  ],
+  "debloated_source": "build/debloat/llm/sort/sort.c",
+  "source_lines_changed": 5670
+ }
+}

@@ -574,23 +574,58 @@
   "uniq": {
    "needed": 41,
    "removable": 25,
-   "needed_deleted": 3,
+   "needed_deleted": 1,
    "removable_found": 15,
-   "removed_labeled": 18,
-   "tests_broken": 3,
+   "removed_labeled": 16,
+   "tests_broken": 1,
    "tests": 62,
-   "lines_removed": 373,
+   "lines_removed": 356,
    "lines_exec": 2167
   },
   "sort": {
    "needed": 55,
    "removable": 159,
-   "needed_deleted": 16,
+   "needed_deleted": 10,
    "removable_found": 132,
-   "removed_labeled": 148,
-   "tests_broken": 11,
+   "removed_labeled": 142,
+   "tests_broken": 9,
    "tests": 51,
-   "lines_removed": 3415,
+   "lines_removed": 3202,
+   "lines_exec": 7418
+  }
+ },
+ "doc + LLM [gemini-3.5-flash-lite] + prove-it agent [gemini-3.5-flash-lite] + random tests": {
+  "mkdir": {
+   "needed": 56,
+   "removable": 9,
+   "needed_deleted": 0,
+   "removable_found": 6,
+   "removed_labeled": 6,
+   "tests_broken": 0,
+   "tests": 81,
+   "lines_removed": 301,
+   "lines_exec": 1738
+  },
+  "uniq": {
+   "needed": 41,
+   "removable": 25,
+   "needed_deleted": 1,
+   "removable_found": 15,
+   "removed_labeled": 16,
+   "tests_broken": 1,
+   "tests": 62,
+   "lines_removed": 356,
+   "lines_exec": 2167
+  },
+  "sort": {
+   "needed": 55,
+   "removable": 159,
+   "needed_deleted": 10,
+   "removable_found": 132,
+   "removed_labeled": 142,
+   "tests_broken": 9,
+   "tests": 51,
+   "lines_removed": 3202,
    "lines_exec": 7418
   }
  },

@@ -1,0 +1,235 @@
+{
+ "mkdir": {
+  "program": "mkdir",
+  "method": "llm+prove+tests",
+  "units_chosen": 21,
+  "units_removed": 20,
+  "units_kept_by_transform": {
+   "mkdir-0181": "no statement start to trap"
+  },
+  "functions_removed": 4,
+  "blocks_removed": 16,
+  "needed_units_removed": 0,
+  "removable_units_removed": 6,
+  "lines_removed": 300,
+  "lines_executable": 1738,
+  "size_original": {
+   "text_bytes": 10786,
+   "stripped_bytes": 30968
+  },
+  "size_debloated": {
+   "text_bytes": 8050,
+   "stripped_bytes": 26864
+  },
+  "text_reduction_pct": 25.4,
+  "bench_tests": 13,
+  "bench_changed": [],
+  "eval_tests": 81,
+  "eval_changed": [],
+  "debloated_source": "build/debloat/llm+prove+tests/mkdir/mkdir.c",
+  "source_lines_changed": 410
+ },
+ "uniq": {
+  "program": "uniq",
+  "method": "llm+prove+tests",
+  "units_chosen": 22,
+  "units_removed": 21,
+  "units_kept_by_transform": {
+   "uniq-0089": "no statement start to trap"
+  },
+  "functions_removed": 10,
+  "blocks_removed": 11,
+  "needed_units_removed": 1,
+  "removable_units_removed": 14,
+  "lines_removed": 355,
+  "lines_executable": 2167,
+  "size_original": {
+   "text_bytes": 15522,
+   "stripped_bytes": 43336
+  },
+  "size_debloated": {
+   "text_bytes": 11986,
+   "stripped_bytes": 35136
+  },
+  "text_reduction_pct": 22.8,
+  "bench_tests": 16,
+  "bench_changed": [],
+  "eval_tests": 62,
+  "eval_changed": [
+   {
+    "test": "printf 'a\\na\\n' > t; $BIN -f 1x t",
+    "original": [
+     1,
+     "",
+     "uniq: 1x: invalid number of fields to skip\n"
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   }
+  ],
+  "debloated_source": "build/debloat/llm+prove+tests/uniq/uniq.c",
+  "source_lines_changed": 539
+ },
+ "sort": {
+  "program": "sort",
+  "method": "llm+prove+tests",
+  "units_chosen": 156,
+  "units_removed": 156,
+  "units_kept_by_transform": {},
+  "functions_removed": 89,
+  "blocks_removed": 67,
+  "needed_units_removed": 10,
+  "removable_units_removed": 132,
+  "lines_removed": 3202,
+  "lines_executable": 7418,
+  "size_original": {
+   "text_bytes": 61554,
+   "stripped_bytes": 105032
+  },
+  "size_debloated": {
+   "text_bytes": 14402,
+   "stripped_bytes": 43240
+  },
+  "text_reduction_pct": 76.6,
+  "bench_tests": 135,
+  "bench_changed": [],
+  "eval_tests": 51,
+  "eval_changed": [
+   {
+    "test": "printf 'B\\na\\nA\\nb\\n' > t; LC_ALL=C.UTF-8 $BIN t",
+    "original": [
+     0,
+     "A\nB\na\nb\n",
+     ""
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "seq 1 200000 | shuf --random-source=/dev/zero > huge; $BIN huge | tail -1",
+    "original": [
+     0,
+     "99999\n",
+     ""
+    ],
+    "debloated": [
+     0,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "seq 1 200000 | shuf --random-source=/dev/zero > huge; $BIN -s huge | tail -1",
+    "original": [
+     0,
+     "99999\n",
+     ""
+    ],
+    "debloated": [
+     0,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "seq 1 200000 | shuf --random-source=/dev/zero > huge; cat huge | $BIN -r | head -1",
+    "original": [
+     0,
+     "99999\n",
+     ""
+    ],
+    "debloated": [
+     0,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "seq 1 600000 | shuf --random-source=/dev/zero > h2; $BIN -u h2 | tail -1",
+    "original": [
+     0,
+     "99999\n",
+     ""
+    ],
+    "debloated": [
+     0,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "yes abcdefghij | head -c 3000000 > long; $BIN -u long",
+    "original": [
+     0,
+     "abc\nabcdefghij\n",
+     ""
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "printf 'b\\na\\n' > t; $BIN -- t",
+    "original": [
+     0,
+     "a\nb\n",
+     ""
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "printf 'b\\na\\n' > t; LC_ALL=C.UTF-8 $BIN t",
+    "original": [
+     0,
+     "a\nb\n",
+     ""
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "printf 'b\\na\\n' > t; LC_ALL=C.UTF-8 $BIN -r -u t",
+    "original": [
+     0,
+     "b\na\n",
+     ""
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "printf 'b\\0a\\0' > t; LC_ALL=C.UTF-8 $BIN -z t",
+    "original": [
+     0,
+     "a\u0000b\u0000",
+     ""
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   }
+  ],
+  "debloated_source": "build/debloat/llm+prove+tests/sort/sort.c",
+  "source_lines_changed": 5235
+ }
+}

@@ -18,7 +18,8 @@
 | doc + LLM [gemini-3.5-flash-lite] (>=4/5 remove) | 18/152 (11.8%) | 151/193 (78.2%) | 89.3% | 15/194 | 3939/11323 (34.8%) |
 | doc + LLM [gemini-3.5-flash-lite] (>=5/5 remove) | 17/152 (11.2%) | 145/193 (75.1%) | 89.5% | 15/194 | 3719/11323 (32.8%) |
 | doc + LLM [gemini-3.5-flash-lite] + random kept-feature tests (no LLM) | 11/152 (7.2%) | 153/193 (79.3%) | 93.3% | 10/194 | 3859/11323 (34.1%) |
-| doc + LLM [gemini-3.5-flash-lite] + prove-it agent [gemini-3.5-flash-lite] | 19/152 (12.5%) | 155/193 (80.3%) | 89.1% | 14/194 | 4108/11323 (36.3%) |
+| doc + LLM [gemini-3.5-flash-lite] + prove-it agent [gemini-3.5-flash-lite] | 11/152 (7.2%) | 155/193 (80.3%) | 93.4% | 10/194 | 3878/11323 (34.2%) |
+| doc + LLM [gemini-3.5-flash-lite] + prove-it agent [gemini-3.5-flash-lite] + random tests | 11/152 (7.2%) | 153/193 (79.3%) | 93.3% | 10/194 | 3859/11323 (34.1%) |
 | doc + both models agree [gemini-3.1-flash-lite & gemini-3.5-flash-lite] (>=3/5 each) | 17/152 (11.2%) | 150/193 (77.7%) | 89.8% | 15/194 | 3673/11323 (32.4%) |
 
 ## Per program
@@ -44,6 +45,7 @@
 | doc + LLM [gemini-3.5-flash-lite] (>=5/5 remove) | 0/56 (0.0%) | 8/9 (88.9%) | 100.0% | 0/81 | 305/1738 (17.5%) |
 | doc + LLM [gemini-3.5-flash-lite] + random kept-feature tests (no LLM) | 0/56 (0.0%) | 6/9 (66.7%) | 100.0% | 0/81 | 301/1738 (17.3%) |
 | doc + LLM [gemini-3.5-flash-lite] + prove-it agent [gemini-3.5-flash-lite] | 0/56 (0.0%) | 8/9 (88.9%) | 100.0% | 0/81 | 320/1738 (18.4%) |
+| doc + LLM [gemini-3.5-flash-lite] + prove-it agent [gemini-3.5-flash-lite] + random tests | 0/56 (0.0%) | 6/9 (66.7%) | 100.0% | 0/81 | 301/1738 (17.3%) |
 | doc + both models agree [gemini-3.1-flash-lite & gemini-3.5-flash-lite] (>=3/5 each) | 0/56 (0.0%) | 8/9 (88.9%) | 100.0% | 0/81 | 304/1738 (17.5%) |
 
 ### uniq
@@ -66,7 +68,8 @@
 | doc + LLM [gemini-3.5-flash-lite] (>=4/5 remove) | 4/41 (9.8%) | 15/25 (60.0%) | 78.9% | 4/62 | 367/2167 (16.9%) |
 | doc + LLM [gemini-3.5-flash-lite] (>=5/5 remove) | 4/41 (9.8%) | 15/25 (60.0%) | 78.9% | 4/62 | 361/2167 (16.7%) |
 | doc + LLM [gemini-3.5-flash-lite] + random kept-feature tests (no LLM) | 1/41 (2.4%) | 15/25 (60.0%) | 93.8% | 1/62 | 356/2167 (16.4%) |
-| doc + LLM [gemini-3.5-flash-lite] + prove-it agent [gemini-3.5-flash-lite] | 3/41 (7.3%) | 15/25 (60.0%) | 83.3% | 3/62 | 373/2167 (17.2%) |
+| doc + LLM [gemini-3.5-flash-lite] + prove-it agent [gemini-3.5-flash-lite] | 1/41 (2.4%) | 15/25 (60.0%) | 93.8% | 1/62 | 356/2167 (16.4%) |
+| doc + LLM [gemini-3.5-flash-lite] + prove-it agent [gemini-3.5-flash-lite] + random tests | 1/41 (2.4%) | 15/25 (60.0%) | 93.8% | 1/62 | 356/2167 (16.4%) |
 | doc + both models agree [gemini-3.1-flash-lite & gemini-3.5-flash-lite] (>=3/5 each) | 4/41 (9.8%) | 15/25 (60.0%) | 78.9% | 4/62 | 356/2167 (16.4%) |
 
 ### sort
@@ -89,5 +92,6 @@
 | doc + LLM [gemini-3.5-flash-lite] (>=4/5 remove) | 14/55 (25.5%) | 128/159 (80.5%) | 90.1% | 11/51 | 3267/7418 (44.0%) |
 | doc + LLM [gemini-3.5-flash-lite] (>=5/5 remove) | 13/55 (23.6%) | 122/159 (76.7%) | 90.4% | 11/51 | 3053/7418 (41.2%) |
 | doc + LLM [gemini-3.5-flash-lite] + random kept-feature tests (no LLM) | 10/55 (18.2%) | 132/159 (83.0%) | 93.0% | 9/51 | 3202/7418 (43.2%) |
-| doc + LLM [gemini-3.5-flash-lite] + prove-it agent [gemini-3.5-flash-lite] | 16/55 (29.1%) | 132/159 (83.0%) | 89.2% | 11/51 | 3415/7418 (46.0%) |
+| doc + LLM [gemini-3.5-flash-lite] + prove-it agent [gemini-3.5-flash-lite] | 10/55 (18.2%) | 132/159 (83.0%) | 93.0% | 9/51 | 3202/7418 (43.2%) |
+| doc + LLM [gemini-3.5-flash-lite] + prove-it agent [gemini-3.5-flash-lite] + random tests | 10/55 (18.2%) | 132/159 (83.0%) | 93.0% | 9/51 | 3202/7418 (43.2%) |
 | doc + both models agree [gemini-3.1-flash-lite & gemini-3.5-flash-lite] (>=3/5 each) | 13/55 (23.6%) | 127/159 (79.9%) | 90.7% | 11/51 | 3013/7418 (40.6%) |

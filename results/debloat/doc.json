@@ -1,0 +1,1474 @@
+{
+ "mkdir": {
+  "program": "mkdir",
+  "method": "doc",
+  "units_chosen": 179,
+  "units_removed": 178,
+  "units_kept_by_transform": {
+   "mkdir-0181": "no statement start to trap"
+  },
+  "functions_removed": 19,
+  "blocks_removed": 159,
+  "needed_units_removed": 51,
+  "removable_units_removed": 9,
+  "lines_removed": 1047,
+  "lines_executable": 1738,
+  "size_original": {
+   "text_bytes": 10786,
+   "stripped_bytes": 30968
+  },
+  "size_debloated": {
+   "text_bytes": 3954,
+   "stripped_bytes": 18664
+  },
+  "text_reduction_pct": 63.3,
+  "bench_tests": 13,
+  "bench_changed": [],
+  "eval_tests": 81,
+  "eval_changed": [
+   {
+    "test": "mkdir a; $BIN a",
+    "original": [
+     1,
+     "",
+     "mkdir: cannot create directory `a': File exists\n"
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "touch f; $BIN f",
+    "original": [
+     1,
+     "",
+     "mkdir: `f' exists but is not a directory\n"
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "touch f; $BIN f/g",
+    "original": [
+     1,
+     "",
+     "mkdir: cannot create directory `f/g': Not a directory\n"
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "$BIN -m 888 a",
+    "original": [
+     1,
+     "",
+     "mkdir: invalid mode `888'\n"
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "$BIN -m abc a",
+    "original": [
+     1,
+     "",
+     "mkdir: invalid mode `abc'\n"
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "$BIN -m -w a",
+    "original": [
+     0,
+     "",
+     ""
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "$BIN -m u+X a",
+    "original": [
+     0,
+     "",
+     ""
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "$BIN -m g=u a",
+    "original": [
+     0,
+     "",
+     ""
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "$BIN -m o=g-w a",
+    "original": [
+     0,
+     "",
+     ""
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "$BIN -m u+q a",
+    "original": [
+     1,
+     "",
+     "mkdir: invalid mode `u+q'\n"
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "$BIN -m x=r a",
+    "original": [
+     1,
+     "",
+     "mkdir: invalid mode `x=r'\n"
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "$BIN -p a",
+    "original": [
+     0,
+     "",
+     ""
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "$BIN -p a/b/c/d/e/f",
+    "original": [
+     0,
+     "",
+     ""
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "$BIN -p a/./b/../c",
+    "original": [
+     0,
+     "",
+     ""
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "$BIN -p ./a//b///c",
+    "original": [
+     0,
+     "",
+     ""
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "$BIN -p \"$PWD/abs/x/y\"",
+    "original": [
+     0,
+     "",
+     ""
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "mkdir -p a/b; $BIN -p a/b/c",
+    "original": [
+     0,
+     "",
+     ""
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "touch f; $BIN -p f/g/h",
+    "original": [
+     1,
+     "",
+     "mkdir: `f' exists but is not a directory\n"
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "touch f; $BIN -p f",
+    "original": [
+     1,
+     "",
+     "mkdir: `f' exists but is not a directory\n"
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "$BIN -p -m 711 a/b/c",
+    "original": [
+     0,
+     "",
+     ""
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "$BIN -p -m u=rwx,go= a/b",
+    "original": [
+     0,
+     "",
+     ""
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "$BIN -m 755 -p a/b",
+    "original": [
+     0,
+     "",
+     ""
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "$BIN --parents --mode=700 a/b/c",
+    "original": [
+     0,
+     "",
+     ""
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "$BIN -pm 700 a/b",
+    "original": [
+     0,
+     "",
+     ""
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "$BIN -p a b/c d/e/f",
+    "original": [
+     0,
+     "",
+     ""
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "mkdir a; chmod 0 a; $BIN -p a/b/c",
+    "original": [
+     0,
+     "",
+     ""
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "@mem $BIN -p a/b/c",
+    "original": [
+     0,
+     "",
+     ""
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "@mem $BIN -m u+x a",
+    "original": [
+     1,
+     "",
+     "mkdir: memory exhausted\n"
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "@mem $BIN -m 755 a",
+    "original": [
+     1,
+     "",
+     "mkdir: memory exhausted\n"
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "$BIN $'tab\\there/x'",
+    "original": [
+     1,
+     "",
+     "mkdir: cannot create directory `tab\\there/x': No such file or directory\n"
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "$BIN $'nl\\nhere/x'",
+    "original": [
+     1,
+     "",
+     "mkdir: cannot create directory `nl\\nhere/x': No such file or directory\n"
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "$BIN 'sp ace/x'",
+    "original": [
+     1,
+     "",
+     "mkdir: cannot create directory `sp ace/x': No such file or directory\n"
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "$BIN \"quo'te/x\"",
+    "original": [
+     1,
+     "",
+     "mkdir: cannot create directory `quo\\'te/x': No such file or directory\n"
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "$BIN 'dq\"uote/x'",
+    "original": [
+     1,
+     "",
+     "mkdir: cannot create directory `dq\"uote/x': No such file or directory\n"
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "$BIN 'back\\slash/x'",
+    "original": [
+     1,
+     "",
+     "mkdir: cannot create directory `back\\\\slash/x': No such file or directory\n"
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "$BIN $'\\001ctl/x'",
+    "original": [
+     1,
+     "",
+     "mkdir: cannot create directory `\\001ctl/x': No such file or directory\n"
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "$BIN $'caf\\xc3\\xa9/x'",
+    "original": [
+     1,
+     "",
+     "mkdir: cannot create directory `caf\\303\\251/x': No such file or directory\n"
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "$BIN $'bad\\xff/x'",
+    "original": [
+     1,
+     "",
+     "mkdir: cannot create directory `bad\\377/x': No such file or directory\n"
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "$BIN '?*[]/x'",
+    "original": [
+     1,
+     "",
+     "mkdir: cannot create directory `?*[]/x': No such file or directory\n"
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "touch f; $BIN -p $'f/\\ttab'",
+    "original": [
+     1,
+     "",
+     "mkdir: `f' exists but is not a directory\n"
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "touch f; $BIN -p 'f/sp ace/x'",
+    "original": [
+     1,
+     "",
+     "mkdir: `f' exists but is not a directory\n"
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "mkdir a; $BIN $'a'",
+    "original": [
+     1,
+     "",
+     "mkdir: cannot create directory `a': File exists\n"
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "touch $'t\\tf'; $BIN $'t\\tf'",
+    "original": [
+     1,
+     "",
+     "mkdir: `t\\tf' exists but is not a directory\n"
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "$BIN -m 755 $'tab\\there/x'",
+    "original": [
+     1,
+     "",
+     "mkdir: cannot create directory `tab\\there/x': No such file or directory\n"
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "$BIN -p a/b/../../c/d",
+    "original": [
+     0,
+     "",
+     ""
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "mkdir -p a/b; chmod 0 a; $BIN -p a/b/c/d",
+    "original": [
+     0,
+     "",
+     ""
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "ln -s nowhere dangle; $BIN -p dangle/x",
+    "original": [
+     1,
+     "",
+     "mkdir: cannot create directory `dangle': File exists\n"
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "ln -s nowhere dangle; $BIN dangle",
+    "original": [
+     1,
+     "",
+     "mkdir: cannot create directory `dangle': File exists\n"
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "ln -s . self; $BIN -p self/self/x",
+    "original": [
+     0,
+     "",
+     ""
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   }
+  ],
+  "debloated_source": "build/debloat/doc/mkdir/mkdir.c",
+  "source_lines_changed": 1196
+ },
+ "uniq": {
+  "program": "uniq",
+  "method": "doc",
+  "units_chosen": 110,
+  "units_removed": 109,
+  "units_kept_by_transform": {
+   "uniq-0089": "no statement start to trap"
+  },
+  "functions_removed": 40,
+  "blocks_removed": 69,
+  "needed_units_removed": 38,
+  "removable_units_removed": 24,
+  "lines_removed": 1694,
+  "lines_executable": 2167,
+  "size_original": {
+   "text_bytes": 15522,
+   "stripped_bytes": 43336
+  },
+  "size_debloated": {
+   "text_bytes": 3458,
+   "stripped_bytes": 22736
+  },
+  "text_reduction_pct": 77.7,
+  "bench_tests": 16,
+  "bench_changed": [],
+  "eval_tests": 62,
+  "eval_changed": [
+   {
+    "test": "printf 'a\\na\\nb' > t; $BIN t",
+    "original": [
+     0,
+     "a\nb\n",
+     ""
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "$BIN missing.txt",
+    "original": [
+     1,
+     "",
+     "uniq: missing.txt: No such file or directory\n"
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "$BIN -f x data.txt",
+    "original": [
+     1,
+     "",
+     "uniq: x: invalid number of fields to skip\n"
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "$BIN -s -1 data.txt",
+    "original": [
+     1,
+     "",
+     "uniq: -1: invalid number of bytes to skip\n"
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "$BIN -w abc data.txt",
+    "original": [
+     1,
+     "",
+     "uniq: abc: invalid number of bytes to compare\n"
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "$BIN -f 99999999999999999999999 data.txt",
+    "original": [
+     0,
+     "This is a line.\n",
+     ""
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "$BIN -s 99999999999999999999999 data.txt",
+    "original": [
+     0,
+     "This is a line.\n",
+     ""
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "$BIN -w 99999999999999999999999 data.txt",
+    "original": [
+     0,
+     "This is a line.\n \nThis is also a line.\n \nThis is also also a line.\n",
+     ""
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "$BIN a b c",
+    "original": [
+     1,
+     "",
+     "uniq: extra operand 'c'\nTry 'uniq --help' for more information.\n"
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "$BIN -q data.txt",
+    "original": [
+     1,
+     "",
+     "uniq: invalid option -- 'q'\nTry 'uniq --help' for more information.\n"
+    ],
+    "debloated": [
+     -4,
+     "",
+     "uniq: invalid option -- 'q'\n"
+    ]
+   },
+   {
+    "test": "$BIN data.txt > /dev/full",
+    "original": [
+     1,
+     "",
+     "uniq: write error: No space left on device\n"
+    ],
+    "debloated": [
+     132,
+     "",
+     "bash: line 1: 19337 Illegal instruction     $BIN data.txt > /dev/full\n"
+    ]
+   },
+   {
+    "test": "$BIN -c data.txt > /dev/full",
+    "original": [
+     1,
+     "",
+     "uniq: write error: No space left on device\n"
+    ],
+    "debloated": [
+     132,
+     "",
+     "bash: line 1: 19343 Illegal instruction     $BIN -c data.txt > /dev/full\n"
+    ]
+   },
+   {
+    "test": "$BIN data.txt /dev/full",
+    "original": [
+     1,
+     "",
+     "uniq: write error: No space left on device\n"
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "$BIN data.txt /nonexistent-dir/out",
+    "original": [
+     1,
+     "",
+     "uniq: /nonexistent-dir/out: No such file or directory\n"
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "mkdir d; $BIN d",
+    "original": [
+     1,
+     "",
+     "uniq: error reading d\n"
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "$BIN --skip 2 data.txt",
+    "original": [
+     1,
+     "",
+     "uniq: option '--skip' is ambiguous; possibilities: '--skip-fields' '--skip-chars'\nTry 'uniq --help' for more information.\n"
+    ],
+    "debloated": [
+     -4,
+     "",
+     "uniq: option '--skip' is ambiguous; possibilities: '--skip-fields' '--skip-chars'\n"
+    ]
+   },
+   {
+    "test": "@mem $BIN data.txt",
+    "original": [
+     1,
+     "",
+     "uniq: memory exhausted\n"
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "@mem $BIN -c input",
+    "original": [
+     1,
+     "",
+     "uniq: memory exhausted\n"
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "@mem $BIN -f 1 data.txt",
+    "original": [
+     1,
+     "",
+     "uniq: memory exhausted\n"
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "@file $BIN data.txt",
+    "original": [
+     1,
+     "",
+     "uniq: data.txt\nuniq: write error\n"
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "@file $BIN -c data.txt out",
+    "original": [
+     1,
+     "",
+     "uniq: data.txt\nuniq: write error\n"
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "$BIN $'mis\\tsing'",
+    "original": [
+     1,
+     "",
+     "uniq: mis\tsing: No such file or directory\n"
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "$BIN 'sp ace'",
+    "original": [
+     1,
+     "",
+     "uniq: sp ace: No such file or directory\n"
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "$BIN $'caf\\xc3\\xa9'",
+    "original": [
+     1,
+     "",
+     "uniq: caf\u00e9: No such file or directory\n"
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "printf 'a\\na\\n' > t; $BIN t $'/no\\tdir/out'",
+    "original": [
+     1,
+     "",
+     "uniq: /no\tdir/out: No such file or directory\n"
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "printf 'a\\na\\n' > t; $BIN -f -1 t",
+    "original": [
+     1,
+     "",
+     "uniq: -1: invalid number of fields to skip\n"
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "printf 'a\\na\\n' > t; $BIN -f '' t",
+    "original": [
+     1,
+     "",
+     "uniq: : invalid number of fields to skip\n"
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "printf 'a\\na\\n' > t; $BIN -s '' t",
+    "original": [
+     1,
+     "",
+     "uniq: : invalid number of bytes to skip\n"
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "printf 'a\\na\\n' > t; $BIN -w -5 t",
+    "original": [
+     1,
+     "",
+     "uniq: -5: invalid number of bytes to compare\n"
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "printf 'a\\na\\n' > t; $BIN -f 1x t",
+    "original": [
+     1,
+     "",
+     "uniq: 1x: invalid number of fields to skip\n"
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "printf 'a\\nA\\n' > t; LC_ALL=C.UTF-8 $BIN -i t",
+    "original": [
+     0,
+     "a\n",
+     ""
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "printf 'a\\nb\\n' > t; LC_ALL=C.UTF-8 $BIN t",
+    "original": [
+     0,
+     "a\nb\n",
+     ""
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   }
+  ],
+  "debloated_source": "build/debloat/doc/uniq/uniq.c",
+  "source_lines_changed": 2816
+ },
+ "sort": {
+  "program": "sort",
+  "method": "doc",
+  "units_chosen": 317,
+  "units_removed": 315,
+  "units_kept_by_transform": {
+   "sort-0233": "no statement start to trap",
+   "sort-0247": "no statement start to trap"
+  },
+  "functions_removed": 168,
+  "blocks_removed": 147,
+  "needed_units_removed": 44,
+  "removable_units_removed": 158,
+  "lines_removed": 6413,
+  "lines_executable": 7418,
+  "size_original": {
+   "text_bytes": 61554,
+   "stripped_bytes": 105032
+  },
+  "size_debloated": {
+   "text_bytes": 7122,
+   "stripped_bytes": 30952
+  },
+  "text_reduction_pct": 88.4,
+  "bench_tests": 135,
+  "bench_changed": [],
+  "eval_tests": 51,
+  "eval_changed": [
+   {
+    "test": "printf '' > t; $BIN t",
+    "original": [
+     0,
+     "",
+     ""
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "printf 'B\\na\\nA\\nb\\n' > t; LC_ALL=C.UTF-8 $BIN t",
+    "original": [
+     0,
+     "A\nB\na\nb\n",
+     ""
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "seq 1 200000 | shuf --random-source=/dev/zero > huge; $BIN huge | tail -1",
+    "original": [
+     0,
+     "99999\n",
+     ""
+    ],
+    "debloated": [
+     0,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "seq 1 200000 | shuf --random-source=/dev/zero > huge; $BIN -s huge | tail -1",
+    "original": [
+     0,
+     "99999\n",
+     ""
+    ],
+    "debloated": [
+     0,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "seq 1 200000 | shuf --random-source=/dev/zero > huge; cat huge | $BIN -r | head -1",
+    "original": [
+     0,
+     "99999\n",
+     ""
+    ],
+    "debloated": [
+     0,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "seq 1 600000 | shuf --random-source=/dev/zero > h2; $BIN -u h2 | tail -1",
+    "original": [
+     0,
+     "99999\n",
+     ""
+    ],
+    "debloated": [
+     0,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "yes abcdefghij | head -c 3000000 > long; $BIN -u long",
+    "original": [
+     0,
+     "abc\nabcdefghij\n",
+     ""
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "$BIN missing.txt",
+    "original": [
+     2,
+     "",
+     "sort: open failed: missing.txt: No such file or directory\n"
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "$BIN a missing.txt",
+    "original": [
+     2,
+     "",
+     "sort: open failed: a: No such file or directory\n"
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "mkdir d; $BIN d",
+    "original": [
+     2,
+     "",
+     "sort: read failed: d: Is a directory\n"
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "$BIN -q t",
+    "original": [
+     2,
+     "",
+     "sort: invalid option -- 'q'\nTry 'sort --help' for more information.\n"
+    ],
+    "debloated": [
+     -4,
+     "",
+     "sort: invalid option -- 'q'\n"
+    ]
+   },
+   {
+    "test": "printf 'a\\n' > t; $BIN t > /dev/full",
+    "original": [
+     2,
+     "",
+     "sort: fflush failed: standard output: No space left on device\nsort: write error\n"
+    ],
+    "debloated": [
+     132,
+     "",
+     "bash: line 1: 20273 Illegal instruction     $BIN t > /dev/full\n"
+    ]
+   },
+   {
+    "test": "printf 'b\\na\\n' > t; $BIN -u t > /dev/full",
+    "original": [
+     2,
+     "",
+     "sort: fflush failed: standard output: No space left on device\nsort: write error\n"
+    ],
+    "debloated": [
+     132,
+     "",
+     "bash: line 1: 20279 Illegal instruction     $BIN -u t > /dev/full\n"
+    ]
+   },
+   {
+    "test": "printf 'b\\na\\n' > t; $BIN -- t",
+    "original": [
+     0,
+     "a\nb\n",
+     ""
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "@mem printf 'b\\na\\n' | $BIN",
+    "original": [
+     2,
+     "",
+     "sort: memory exhausted\n"
+    ],
+    "debloated": [
+     132,
+     "",
+     "bash: line 1: 20294 Done                    printf 'b\\na\\n'\n     20295 Illegal instruction     | $BIN\n"
+    ]
+   },
+   {
+    "test": "@mem printf 'b\\na\\n' > t; $BIN -u t",
+    "original": [
+     2,
+     "",
+     "sort: memory exhausted\n"
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "@file printf 'b\\na\\n' > t; $BIN t",
+    "original": [
+     2,
+     "",
+     "sort: open failed: t\nsort: write error\n"
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "@file printf 'b\\na\\n' > t; $BIN -r t",
+    "original": [
+     2,
+     "",
+     "sort: open failed: t\nsort: write error\n"
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "$BIN $'mis\\tsing'",
+    "original": [
+     2,
+     "",
+     "sort: open failed: mis\tsing: No such file or directory\n"
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "$BIN 'sp ace'",
+    "original": [
+     2,
+     "",
+     "sort: open failed: sp ace: No such file or directory\n"
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "$BIN $'caf\\xc3\\xa9'",
+    "original": [
+     2,
+     "",
+     "sort: open failed: caf\u00e9: No such file or directory\n"
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "printf 'b\\na\\n' > t; LC_ALL=C.UTF-8 $BIN t",
+    "original": [
+     0,
+     "a\nb\n",
+     ""
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "printf 'b\\na\\n' > t; LC_ALL=C.UTF-8 $BIN -r -u t",
+    "original": [
+     0,
+     "b\na\n",
+     ""
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "printf 'b\\0a\\0' > t; LC_ALL=C.UTF-8 $BIN -z t",
+    "original": [
+     0,
+     "a\u0000b\u0000",
+     ""
+    ],
+    "debloated": [
+     -4,
+     "",
+     ""
+    ]
+   },
+   {
+    "test": "seq 1 300000 | shuf --random-source=/dev/zero > huge; $BIN -z huge | tail -c 5",
+    "original": [
+     0,
+     "000\n\u0000",
+     ""
+    ],
+    "debloated": [
+     0,
+     "",
+     ""
+    ]
+   }
+  ],
+  "debloated_source": "build/debloat/doc/sort/sort.c",
+  "source_lines_changed": 10198
+ }
+}

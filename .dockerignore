@@ -1,0 +1,5 @@
+build/
+vendor/
+programs/*/src/
+programs/*/fixtures/
+**/__pycache__/

@@ -16,6 +16,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import tools  # noqa: E402
 import cov  # noqa: E402  (harness/, path set by tools)
+from collect import EVAL_RUNS  # noqa: E402  (runs of the eval set per program)
 
 CASES = [("sort", "$BIN -r t", True), ("sort", "printf 'b\\na\\n' | $BIN -n", False), ("sort", "$BIN --rev t", True),
          ("sort", "$BIN --num t", False), ("sort", "$BIN -rk1 t", False), ("sort", "$BIN --sort=numeric t", False),
@@ -43,11 +44,13 @@ def main():
         needed = {u for u, v in lab.items() if v["label"] == "needed"}
         reached, rejected = set(), []
         for c in cov.read_inputs(p, "eval"):
-            r = tools.run_command(p, c)
-            if not r["allowed"]:
-                rejected.append({"command": c, "reason": r["reason"]})
-                continue
-            reached |= set(r["units_reached"])
+            # sort's threaded code: repeat as harness/collect.py does for the labels
+            for _ in range(EVAL_RUNS.get(p, 1)):
+                r = tools.run_command(p, c)
+                if not r["allowed"]:
+                    rejected.append({"command": c, "reason": r["reason"]})
+                    break
+                reached |= set(r["units_reached"])
         excl = cov.read_inputs(p, "excl")
         out["programs"][p] = {
             "eval_commands": len(cov.read_inputs(p, "eval")), "eval_rejected": rejected,

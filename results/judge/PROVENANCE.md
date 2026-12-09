@@ -26,8 +26,9 @@ The code that ran was identified by the SHA-1 of each file (`sha1sum`) after the
   after every answer (no change to prompts, parsing, sampling or decisions).
 - The committed `judge/judge.py` is that file plus the `--blind` option (the version
   used for the name-blind run and by the prove-it agent, SHA-1 `56b3ed35e782…`), with
-  an unused second API backend removed. Prompt construction, reply parsing, sampling and
-  decisions are unchanged.
+  an unused second API backend removed and the default `--model` set to
+  `gemini-3.5-flash-lite` (every reported run passed `--model` explicitly). Prompt
+  construction, reply parsing, sampling and decisions are unchanged.
 - `judge/prompt.txt`, `harness/labels.py`, `programs/*/spec.json` and
   `results/{coverage,units,labels}/*.json` on the laptop were identical to this repo.
 

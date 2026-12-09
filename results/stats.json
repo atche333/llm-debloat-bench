@@ -156,6 +156,32 @@
     4220
    ]
   },
+  "doc inputs + random kept-feature tests (no LLM)": {
+   "needed_deleted": [
+    55,
+    152,
+    [
+     29.0,
+     44.1
+    ]
+   ],
+   "removable_removed": [
+    191,
+    193,
+    [
+     96.3,
+     99.7
+    ]
+   ],
+   "needed_deleted_lines": [
+    490,
+    2470
+   ],
+   "removable_removed_lines": [
+    4201,
+    4220
+   ]
+  },
   "LLM only [gemini-3.1-flash-lite] (>=3/5 remove)": {
    "needed_deleted": [
     29,
@@ -361,6 +387,84 @@
    ],
    "removable_removed_lines": [
     3065,
+    4220
+   ]
+  },
+  "doc + LLM [gemini-3.5-flash-lite] + random kept-feature tests (no LLM)": {
+   "needed_deleted": [
+    11,
+    152,
+    [
+     4.1,
+     12.5
+    ]
+   ],
+   "removable_removed": [
+    153,
+    193,
+    [
+     73.0,
+     84.4
+    ]
+   ],
+   "needed_deleted_lines": [
+    182,
+    2470
+   ],
+   "removable_removed_lines": [
+    3141,
+    4220
+   ]
+  },
+  "doc + LLM [gemini-3.5-flash-lite] + prove-it agent [gemini-3.5-flash-lite]": {
+   "needed_deleted": [
+    11,
+    152,
+    [
+     4.1,
+     12.5
+    ]
+   ],
+   "removable_removed": [
+    155,
+    193,
+    [
+     74.1,
+     85.3
+    ]
+   ],
+   "needed_deleted_lines": [
+    182,
+    2470
+   ],
+   "removable_removed_lines": [
+    3160,
+    4220
+   ]
+  },
+  "doc + LLM [gemini-3.5-flash-lite] + prove-it agent [gemini-3.5-flash-lite] + random tests": {
+   "needed_deleted": [
+    11,
+    152,
+    [
+     4.1,
+     12.5
+    ]
+   ],
+   "removable_removed": [
+    153,
+    193,
+    [
+     73.0,
+     84.4
+    ]
+   ],
+   "needed_deleted_lines": [
+    182,
+    2470
+   ],
+   "removable_removed_lines": [
+    3141,
     4220
    ]
   },

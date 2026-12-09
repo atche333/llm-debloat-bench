@@ -1,0 +1,5 @@
+# Keep Unix line endings in every checkout (also on Windows), so the shell scripts run
+# in Docker and `git status results/` compares like with like.
+* text=auto eol=lf
+*.png binary
+*.pdf binary

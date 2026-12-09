@@ -834,7 +834,7 @@
     "debloated": [
      132,
      "",
-     "bash: line 1: 19337 Illegal instruction     $BIN data.txt > /dev/full\n"
+     "bash: line 1: Illegal instruction     $BIN data.txt > /dev/full\n"
     ]
    },
    {
@@ -847,7 +847,7 @@
     "debloated": [
      132,
      "",
-     "bash: line 1: 19343 Illegal instruction     $BIN -c data.txt > /dev/full\n"
+     "bash: line 1: Illegal instruction     $BIN -c data.txt > /dev/full\n"
     ]
    },
    {
@@ -1295,7 +1295,7 @@
     "debloated": [
      132,
      "",
-     "bash: line 1: 20273 Illegal instruction     $BIN t > /dev/full\n"
+     "bash: line 1: Illegal instruction     $BIN t > /dev/full\n"
     ]
    },
    {
@@ -1308,7 +1308,7 @@
     "debloated": [
      132,
      "",
-     "bash: line 1: 20279 Illegal instruction     $BIN -u t > /dev/full\n"
+     "bash: line 1: Illegal instruction     $BIN -u t > /dev/full\n"
     ]
    },
    {
@@ -1334,7 +1334,7 @@
     "debloated": [
      132,
      "",
-     "bash: line 1: 20294 Done                    printf 'b\\na\\n'\n     20295 Illegal instruction     | $BIN\n"
+     "bash: line 1: Done                    printf 'b\\na\\n'\n     Illegal instruction     | $BIN\n"
     ]
    },
    {

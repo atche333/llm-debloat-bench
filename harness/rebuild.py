@@ -13,6 +13,7 @@ import json
 import os
 import re
 import shutil
+import signal
 import subprocess
 import sys
 
@@ -52,13 +53,20 @@ def run_test(line, binary, prog):
     shutil.rmtree(d, ignore_errors=True)
     fixtures = os.path.join(cov.ROOT, "programs", prog, "fixtures")
     shutil.copytree(fixtures, d) if os.path.isdir(fixtures) else os.makedirs(d)
-    shutil.copy(binary, os.path.join(WORK, "prog"))  # same path for both binaries
-    env = dict(os.environ, BIN=os.path.join(WORK, "prog"), LC_ALL="C")
+    exe = os.path.join(WORK, "prog")  # same path for both binaries
+    # copy then rename: a binary still running from the previous test cannot be overwritten
+    shutil.copy(binary, exe + ".new")
+    os.replace(exe + ".new", exe)
+    env = dict(os.environ, BIN=exe, LC_ALL="C")
+    p = subprocess.Popen(["bash", "-c", line], cwd=d, env=env, stdout=subprocess.PIPE,
+                         stderr=subprocess.PIPE, start_new_session=True)
     try:
-        r = subprocess.run(["bash", "-c", line], cwd=d, env=env, capture_output=True, timeout=10)
-        return (r.returncode, r.stdout, r.stderr)
+        out, err = p.communicate(timeout=10)
     except subprocess.TimeoutExpired:
+        os.killpg(p.pid, signal.SIGKILL)  # kill the whole test, not only bash
+        p.communicate()
         return ("timeout", b"", b"")
+    return (p.returncode, out, err)
 
 
 def main(method_name, progs):

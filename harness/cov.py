@@ -15,6 +15,14 @@ import subprocess
 import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+# sort's coverage depends on the processor count (it starts min(nproc, 8) threads) and on
+# whether TMPDIR is set. Pin both as run_all.sh does (2 CPUs, TMPDIR=/tmp), so a script run
+# on its own (selftest.py, prove.py verify, debloat.py, ...) sees the same machine as the
+# committed results. Child processes inherit both.
+os.environ.setdefault("TMPDIR", "/tmp")
+if hasattr(os, "sched_setaffinity") and len(os.sched_getaffinity(0)) > 2:
+    os.sched_setaffinity(0, sorted(os.sched_getaffinity(0))[:2])
 # variant -> extra object built from harness/faults.c (see that file for why)
 VARIANTS = {"normal": None, "mem": "-DMEMFAIL", "file": "-DFILEFAIL"}
 TIMEOUT_S = 10

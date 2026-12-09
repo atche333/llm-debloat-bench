@@ -1,6 +1,6 @@
 """ProveIt debloater: produce a debloated program and measure what it costs.
 
-  python3 debloat.py sort                       # default method: llm+prove+tests
+  python3 debloat.py sort                       # default method: llm+prove (ProveIt, report Table VII)
   python3 debloat.py sort --method llm          # another method (see METHODS)
   python3 debloat.py --all                      # every method x program -> results/debloat/
 
@@ -34,6 +34,7 @@ import json
 import os
 import re
 import shutil
+import signal
 import subprocess
 import sys
 
@@ -49,6 +50,9 @@ LDFLAGS = ["-Wl,--gc-sections", "-ldl", "-lpthread"]
 TRAP = "__builtin_trap();"
 OUT = os.path.join(ROOT, "build", "debloat")
 RUN = os.path.join(OUT, "run")
+# bash job reports ("bash: line 1: 20279 Illegal instruction ...") carry the process id
+PID_RE = re.compile(r"(?m)(^bash: line \d+: |^ +)\d+ (?=(Done|Illegal instruction|Segmentation fault|"
+                    r"Aborted|Killed|Bus error|Floating point exception|Exit \d+)\b)")
 
 
 def _union(*fs):
@@ -203,14 +207,22 @@ def run_test(line, bins, prog):
     fx = os.path.join(ROOT, "programs", prog, "fixtures")
     shutil.copytree(fx, d) if os.path.isdir(fx) else os.makedirs(d)
     exe = os.path.join(RUN, prog)  # same path for both binaries: identical messages
-    shutil.copy(bins[variant], exe)
+    # copy then rename: a binary still running from the previous test cannot be overwritten
+    shutil.copy(bins[variant], exe + ".new")
+    os.replace(exe + ".new", exe)
     env = {"PATH": "/usr/bin:/bin", "HOME": d, "TMPDIR": "/tmp", "LC_ALL": "C", "BIN": exe}
+    p = subprocess.Popen(["bash", "-c", line], cwd=d, env=env, stdout=subprocess.PIPE,
+                         stderr=subprocess.PIPE, start_new_session=True)
     try:
-        r = subprocess.run(["bash", "-c", line], cwd=d, env=env, capture_output=True, timeout=20)
-        clean = lambda x: x.decode(errors="replace").replace(exe, prog)  # no machine paths
-        return [r.returncode, clean(r.stdout), clean(r.stderr)]
+        out, err = p.communicate(timeout=20)
     except subprocess.TimeoutExpired:
+        os.killpg(p.pid, signal.SIGKILL)  # kill the whole test, not only bash
+        p.communicate()
         return ["timeout", "", ""]
+    clean = lambda x: x.decode(errors="replace").replace(exe, prog)  # no machine paths
+    # bash's crash report on stderr: drop the process id and core-dump note, which vary
+    err_s = PID_RE.sub(r"\1", clean(err)).replace(" (core dumped)", "")
+    return [p.returncode, clean(out), err_s]
 
 
 def compare(tests, orig, debl, prog):
@@ -277,7 +289,7 @@ def summary(reports):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("program", nargs="?", choices=PROGS)
-    ap.add_argument("--method", default="llm+prove+tests", choices=list(METHODS))
+    ap.add_argument("--method", default="llm+prove", choices=list(METHODS))
     ap.add_argument("--all", action="store_true", help="every method on every program")
     a = ap.parse_args()
     if not a.all and not a.program:

@@ -7,7 +7,7 @@ reason. Each unit is asked N times (default 5) to measure consistency.
 
 Backends (pick with --backend):
   gemini     needs GEMINI_KEYS_FILE (one key per line, optional "name key") or GEMINI_API_KEY
-             (default model gemini-3.5-flash; thinking level from GEMINI_THINKING)
+             (default model gemini-3.5-flash-lite; thinking level from GEMINI_THINKING)
   mock       no key; deterministic keyword rule, only for testing the pipeline
 
 Several Gemini keys are used in rotation. A key that hits a per-minute limit cools down
@@ -25,7 +25,7 @@ Output (results/judge/<model>/):
 Keys are never written to any file; only sha256(key)[:10] fingerprints are.
 Runs resume: units that already have N samples are skipped.
 
-Example:
+Example (./run_gemini.sh wraps these):
   python3 judge/judge.py --backend gemini --progs mkdir --units labeled --dry-run
   python3 judge/judge.py --backend mock --units labeled
 """
@@ -50,7 +50,7 @@ from labels import reference_graph, strip_comments_strings  # noqa: E402
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PROMPT_FILE = os.path.join(ROOT, "judge", "prompt.txt")
 MAX_CONTEXT_LINES = 220
-DEFAULT_MODELS = {"gemini": "gemini-3.5-flash", "mock": "mock"}
+DEFAULT_MODELS = {"gemini": "gemini-3.5-flash-lite", "mock": "mock"}
 _lock = threading.Lock()
 
 

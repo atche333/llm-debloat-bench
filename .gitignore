@@ -10,3 +10,7 @@ __pycache__/
 *key*.txt
 *.key
 .env
+
+# local outputs
+results/judge/mock/
+results-rerun/

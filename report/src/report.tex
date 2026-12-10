@@ -1,0 +1,740 @@
+\documentclass[conference,onecolumn]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[scaled=0.85]{beramono}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{cite}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\usepackage{microtype}
+\DisableLigatures[-]{family=tt*}
+
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\cov}{\mathrm{cov}}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\renewcommand{\arraystretch}{1.12}
+\setlength{\tabcolsep}{4pt}
+
+% Build (from report/src): pdflatex report.tex; pdflatex report.tex
+% Figures: python3 report/src/make_figures.py (needs matplotlib), from the repository root.
+
+\begin{document}
+
+\title{ProveIt: An LLM Debloater That Must Prove\\Before It Deletes}
+
+\author{\IEEEauthorblockN{Mahesh Kandula, Sravya Atche, Sisnu Sivakumar}
+\IEEEauthorblockA{AMS 691.01 Topics in Applied Mathematics -- Fall 2026, Group 3\\
+Stony Brook University, Stony Brook, NY, USA\\
+Code and all results: \url{https://github.com/atche333/llm-debloat-bench}}}
+
+\maketitle
+
+\begin{abstract}
+Debloaters delete code a program's tests never run, but untested code is not always unneeded: error handling and rare
+inputs are exactly what tests miss. We present \textbf{ProveIt}, a debloater in which an LLM decides which never-tested code to
+remove, but a unit is kept whenever a kept-feature command, written by the LLM and run in a sandbox, executes it; and a
+benchmark that grades each keep-or-remove decision. On mkdir, uniq and sort from ChiselBench we label 345 of 624
+never-tested code units from held-out executions that no method sees. Removing everything that documentation examples do
+not reach deletes 133 of 152 needed units and breaks 106 of 194 held-out tests in the rebuilt programs. An LLM judge
+(Gemini 3.5 Flash-Lite) reduces this to 22 needed units (14\%). Requiring execution evidence before deletion halves this
+again to 11 (7\%) with 11 broken tests, while the rebuilt programs keep 60.8\% less machine code. The evidence matters more
+than its source: random kept-feature commands with no LLM reach the same 11 units, although they need about four times as
+many executions. The remaining errors follow a \emph{removed-feature trap}: needed code that kept features share with
+removed ones. Hiding all identifier names does not reduce these deletions (15/21 either way), so the trap is semantic, and
+the model's confidence gives no warning.
+\end{abstract}
+
+\begin{IEEEkeywords}
+software debloating, large language models, LLM agents, test coverage, program analysis
+\end{IEEEkeywords}
+
+% ---------------------------------------------------------------------------------------
+\section{Introduction and Contributions}
+
+Programs ship far more code than any one user needs, and every unneeded line is attack surface and maintenance cost.
+\emph{Debloating} removes code a user does not need. Most practical debloaters are dynamic: they run the program on
+representative inputs and delete what was not executed~\cite{heo2018chisel,qian2019razor}. The weak point is the inference
+``this code did not run, so it is not needed.'' Bilal et al.\ hand-built ground-truth debloated versions of eleven programs
+and found that dynamic-analysis debloaters can remove up to 94\% of the code that should be retained; even the
+coverage-based tool Cov removes up to 72\% (55\% on average)~\cite{bilal2026revisiting}. Untested code is often the error
+handling, rare-input paths and edge cases that tests exercise least.
+
+LEADER~\cite{lin2025leader} adds an LLM to debloating: it generates extra inputs from documentation and lets the LLM decide
+whether code outside the traced set should be removed. It is evaluated only end to end, so how reliable the LLM is at each
+individual keep-or-remove decision is unknown. That decision is the gap we address. We first benchmark it directly, against
+ground truth no method sees. We then use what we learn to build a debloater that does not trust the LLM's judgment alone:
+before any unit is removed, the LLM must try to produce a command, restricted to kept features, that executes the unit, and
+if any allowed command does, the unit stays.
+
+\textbf{Contributions.} Everything below is implemented, run and committed in the repository; unfinished items are listed
+in Section~\ref{sec:limits}.
+\begin{enumerate}
+\item \textbf{A per-decision benchmark.} 624 units of never-tested code from mkdir, uniq and sort, each labeled needed,
+removable or unknown from held-out executions with fault injection, and a harness that scores any keep/remove method on the
+same units.
+\item \textbf{ProveIt, a working debloater with a checked evidence loop.} One command (\code{debloat.py}) removes whole
+functions and blocks inside functions at the source level, rebuilds at \code{-O2}, and reports binary size and held-out test
+results. Its evidence loop combines a checker that parses each command's options against the feature spec, a sandbox with
+per-command coverage, a self-test against the ground truth, and a no-LLM baseline. Evidence cuts needed units deleted from
+22 to 11 and broken held-out tests from 16 to 11, for 1.7 points less size reduction.
+\item \textbf{Findings about the LLM and the evidence.} The judge's confidence carries no safety signal; its errors
+concentrate in a removed-feature trap that a name-blind rerun shows is semantic; as an agent it mostly declines to look for
+evidence or reaches for the removed options themselves; and on these programs random commands find the same evidence with
+about four times as many executions.
+\end{enumerate}
+Table~\ref{tab:deliverables} lists the deliverables and their status.
+
+\begin{table}[!t]
+\caption{Deliverables and status (frozen repository version)}
+\label{tab:deliverables}
+\centering\small
+\begin{tabularx}{\linewidth}{@{}P{0.27\linewidth}P{0.11\linewidth}L@{}}
+\toprule
+Deliverable & Status & What exists \\
+\midrule
+D1 Coverage harness & Done & gcov on 3 programs, 3 builds (normal, malloc fails, stdio fails); crash and \code{\_exit} flushing \\
+D2 Benchmark (answer key) & Done & 345 of 624 units labeled; 279 unknown; 2 label errors found (Section~\ref{sec:results}); a sample hand-checked \\
+D3 LLM judge & Done & 2 Gemini models $\times$ 5 samples on all 345 labeled units; full call logs \\
+D4 Prove-it agent & Done & checker, sandbox, 2 rounds on the 177 units the judge removes; random-command baseline \\
+D5 Debloater (\code{debloat.py}) & Done & source-level removal of functions and blocks, \code{-O2} build, size and test check \\
+D6 Evaluation & Done & all methods on the same labels, 95\% intervals, real rebuilds \\
+D7 Report and repository & Done & this report (LaTeX source and figure script in \code{report/src/}); public repository with README and logs \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ---------------------------------------------------------------------------------------
+\section{Background and Related Work}
+
+\textbf{Dynamic debloaters.} Chisel~\cite{heo2018chisel} reduces a program with reinforcement learning against a
+user-written test script that says which behavior must be preserved; RAZOR~\cite{qian2019razor} traces executions and
+expands the traced code with control-flow heuristics to recover related code the tests missed. Both keep what the tests
+justify, so their safety depends on test completeness, and neither knows which features the untested code belongs to.
+
+\textbf{Ground truth.} Bilal et al.~\cite{bilal2026revisiting} built correct debloated versions of eleven programs, including
+mkdir-5.2.1, uniq-8.16 and sort-8.16 from ChiselBench~\cite{chiselbench}, and measured how much needed code each tool
+removed. On these three programs Chisel removes 67--78\% and Cov 56--66\% of the lines that should be retained (their
+Table~2). Their labels are not public (the authors did not share them with us), so we derive our own
+(Section~\ref{sec:problem}) and measure the same failure per decision instead of per line.
+
+\textbf{LLM-aided debloating.} LEADER~\cite{lin2025leader} uses an LLM for documentation-guided test augmentation and for
+removal decisions, evaluated by test pass rate, robustness, size and vulnerabilities, never per decision. Our FIND step is a
+minimal version of its documentation-driven inputs, and our judge isolates its removal decision. Deciding whether code
+belongs to a described feature is also studied as feature location~\cite{razzaq2019feature}.
+
+\textbf{LLMs and names.} Renaming identifiers can mislead neural code models~\cite{gao2022identifiers}, and stripping names
+degrades LLM code understanding~\cite{le2025names}; our name-blind rerun tests whether the debloating errors are such a name
+effect. \textbf{Calibration.} Whether LLMs know when they are right has been studied for question
+answering~\cite{kadavath2022know}; we test it for keep-or-remove decisions.
+
+% ---------------------------------------------------------------------------------------
+\section{Problem Formulation and Objectives}
+\label{sec:problem}
+
+\textbf{Programs and features.} A program $P$ comes with a \emph{feature specification}: a plain-English list of features to
+keep and to remove (\nolinkurl{programs/*/spec.json}). For mkdir we keep creating directories, \code{-m} and \code{-p} (with
+their error reporting) and remove \code{-v}, \code{--help} and \code{--version}; for uniq we keep the default behavior and
+\code{-c}, \code{-d}, \code{-u}, \code{-i}, \code{-f}, \code{-s}, \code{-w} and remove \code{-D}, \code{-z} and the obsolete
+\code{-N}/\code{+N} syntax; for sort we keep the default behavior and \code{-r}, \code{-s}, \code{-u}, \code{-z} and remove
+every other option.
+
+\textbf{Coverage and units.} Let $E$ be the executable lines of $P$ reported by gcov~\cite{gcov}. For a set of shell commands
+$S$, $\cov(S) \subseteq E$ is the set of lines executed by at least one command of $S$ on any of three builds (normal, every
+malloc failing, every stdio call failing). We use four command sets: the \emph{bench} set $B$, ChiselBench's own tests and the
+only input a coverage-based debloater sees; the \emph{doc} set $D$, six commands per program written from the man page using
+kept features; the held-out \emph{eval} set $H$, 194 commands that use only kept features, including bad arguments, missing
+files, full disks and the two fault builds, which no method sees; and the \emph{excl} set $X$, 66 commands that use only
+removed features. The never-tested code $E \setminus \cov(B)$ is partitioned into \emph{units} $U$: a whole function none of
+whose lines ran, or a maximal stretch of consecutive never-run lines inside a function that did run.
+
+\textbf{Ground truth.} Writing a unit $u$ as its set of lines, its label is
+\begin{equation*}
+\ell(u) = \begin{cases}
+\text{needed} & \text{if } u \cap \cov(H) \neq \emptyset,\\
+\text{removable} & \text{otherwise, if } u \cap \cov(X) \neq \emptyset \text{ or } u \text{ is an unreachable function},\\
+\text{unknown} & \text{otherwise,}
+\end{cases}
+\end{equation*}
+where a function is unreachable if no chain of name references (calls or taken addresses) leads to it from \code{main} or a
+global initializer. $\mathcal{N}$ and $\mathcal{R}$ denote the needed and removable units; unknown units are not scored. The
+labels are asymmetric: \emph{needed} is direct evidence (a kept-feature command executes the unit), while \emph{removable}
+only says that our held-out set never reached it, so it can be wrong (we found two such errors, Section~\ref{sec:results}).
+Table~\ref{tab:examples} gives examples.
+
+\begin{table}[!t]
+\caption{Example units, their labels, the evidence, and Gemini 3.5 Flash-Lite's majority answer as judge (quotes are from
+the logged replies)}
+\label{tab:examples}
+\centering\small
+\begin{tabularx}{\linewidth}{@{}P{0.25\linewidth}P{0.09\linewidth}LL@{}}
+\toprule
+Unit (program) & Label & Evidence & LLM judge \\
+\midrule
+\code{xalloc\_die()}, whole function (mkdir) & needed & run by \code{mkdir -m 755 a} when every malloc fails & keep (5/5): out-of-memory handling \\
+\code{emit\_try\_help()}, whole function (uniq) & needed & run by any invalid option (prints ``\code{Try uniq --help}'') & remove (5/5): ``the \code{--help} feature is explicitly requested to be removed'' (wrong; the agent later proves it needed) \\
+\code{merge()}, whole function (sort) & needed & run by sorting an empty file & remove (3/5): ``merging functionality has been removed per the feature specification'' (wrong) \\
+\code{version\_etc()}, whole function (mkdir) & removable & run only by \code{mkdir --version} & remove (5/5): handles \code{--version} \\
+1-line stretch in \code{quotearg\_buffer\_restyled} (mkdir) & unknown & no test reaches this quoting case & keep (not scored) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Methods and metrics.} A method $M$ decides keep or remove for every unit; $M(U) \subseteq U$ is the set it removes.
+On the labeled units we measure
+\begin{equation*}
+\mathrm{ND}(M) = \frac{|M(U) \cap \mathcal{N}|}{|\mathcal{N}|}, \qquad
+\mathrm{RR}(M) = \frac{|M(U) \cap \mathcal{R}|}{|\mathcal{R}|}, \qquad
+\mathrm{Prec}(M) = \frac{|M(U) \cap \mathcal{R}|}{|M(U) \cap (\mathcal{N} \cup \mathcal{R})|},
+\end{equation*}
+\emph{needed deleted} (lower is safer), \emph{removable removed} (higher removes more) and \emph{precision}. ND is the
+unit-level analogue, restricted to never-tested code, of the per-line false-removal rate of Bilal et
+al.~\cite{bilal2026revisiting}. Two program-level measures complete the picture: \emph{tests broken},
+$\mathrm{TB}(M) = |\{h \in H : \cov(\{h\}) \cap \bigcup M(U) \neq \emptyset\}|$, estimated from per-test coverage and also
+measured on real rebuilds (a test is broken if its exit code, stdout or stderr changes), and \emph{size reduction}
+$1 - |\mathrm{.text}(P_M)| / |\mathrm{.text}(P)|$ of the debloated build $P_M$.
+
+\textbf{Evidence rule.} ProveIt starts from the removal set of the doc + LLM method, $M_0(U)$, and a set $C$ of commands that
+pass the kept-features checker. A unit with $u \cap \cov(C) \neq \emptyset$ has a \emph{witness}, and ProveIt removes
+$M_0(U) \setminus \{u : u \cap \cov(C) \neq \emptyset\}$. The rule only takes units out of the removal set, so ND, TB and RR
+can only fall; the question is how much of each. Because $C$ uses only kept features, a witness on a unit labeled removable
+exposes a label error.
+
+\textbf{The problem.} No method sees $H$ or $X$. Given $P$, its source, the specification, $B$ and $D$, choose $M(U)$ to keep
+ND low while keeping RR and the size reduction high. There is no single objective: keep-all has $\mathrm{ND} = 0$ and removes
+nothing, coverage-only removes everything, so we report the trade-off. \textbf{Objectives.} (O1) Measure ND and RR for every
+method on the same units. (O2) Check the effect for real: delete the code, rebuild, measure size, rerun held-out tests.
+(O3) Characterize the LLM: consistency, whether its confidence is a safety signal, and where it fails. (O4) Reduce ND with
+execution evidence while keeping most of the size reduction.
+
+% ---------------------------------------------------------------------------------------
+\section{System Architecture and Methodology}
+\label{sec:method}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.8\linewidth]{fig1.png}
+\caption{ProveIt. Steps 1--2 are what coverage-based debloaters do; step 3 is the LLM judge; step 4 lets a unit be removed
+only if no kept-feature command the LLM writes executes it; step 5 produces and checks the smaller program. Labels come from
+input sets hidden from every step.}
+\label{fig:arch}
+\end{figure}
+
+Fig.~\ref{fig:arch} shows the pipeline. \textbf{MEASURE and FIND.} Each program is compiled three times with
+\code{gcc -O0 --coverage}: normally, with every malloc failing, and with every stdio call failing (ChiselBench's fault
+semantics). Every command runs in a fresh directory with the program's fixtures; gcov line counts from the three builds are
+summed. FIND runs the doc set; units it reaches are kept, a minimal version of LEADER's documentation-driven
+inputs~\cite{lin2025leader}.
+
+\textbf{JUDGE.} For each unit the LLM receives the feature specification, the enclosing function with the unit's lines
+marked \code{>>} and benchmark-executed lines marked \code{ran}, and the functions that reference it, and answers
+\code{\{"decision": "keep" | "remove" | "uncertain", "confidence", "reason"\}} (\code{judge/prompt.txt}, fixed before any
+result was seen). Each unit is asked five times at temperature 1.0 to expose disagreement; a unit is removed if at least $k$
+of 5 answers say remove ($k = 3$ unless stated); ``uncertain'' and unparseable answers count as keep.
+
+\textbf{PROVE IT.} For every labeled unit the judge would remove (177), the LLM gets the same code view plus the fixture file
+names and must return up to three shell commands that use only kept features and execute a marked line, or an empty list
+(\code{agent/prompt\_prove.txt}; temperature 0, one reply). A deterministic checker (\code{agent/tools.py}) parses every
+argument passed to the program the way \code{getopt\_long} does (clustered short options, option arguments, unique-prefix
+long options, \code{--}) and rejects any option the spec removes; invalid options stay allowed, because reporting them is a
+kept feature. It also rejects commands outside a small allowlist (\code{printf}, \code{seq}, \code{cat}, \ldots), command
+substitution, background jobs, environment variables other than the locale, and paths leaving the sandbox. Allowed commands
+run on the coverage build in Linux user namespaces: no network, a read-only file system except the command's own directory,
+a private \code{/tmp}, a 10\,s limit. \textbf{Any unit an allowed command executes, not only the one it was written for, has
+a witness and is kept}; otherwise the judge's decision stands, so this step can only keep more code. In round 2 the LLM sees
+what each round-1 command did (rejected and why, or exit code, error output and which lines of the function ran); where it
+had returned nothing, a fixed message says that a command which does not reach the code costs nothing. Round 2 was added
+after seeing round 1 and is reported separately. As a \textbf{no-LLM baseline}, \code{agent/fuzz.py} generates 1,000 random
+commands per program from kept options, small generated inputs and error cases (seed 691) under the same checker and witness
+rule.
+
+\textbf{REMOVE.} \code{debloat.py} applies a method's decisions to the source. A removed whole function keeps its signature
+and its body becomes \code{\_\_builtin\_trap()}, so callers still link; in a removed block inside a partly used function, a
+trap is inserted at every statement start and the compiler deletes the code that can no longer run. A block with no
+statement start to trap is kept (2 units for ProveIt, at most 4 per method), and an edit that does not compile would be
+undone (none was). Original and debloated sources, with line numbers preserved, are built identically
+(\code{gcc -O2 -ffunction-sections -fdata-sections -Wl,--gc-sections}, plus the two fault-injection variants). Both binaries
+run the bench set, which never executes removed code, so any difference would be a transformation bug, and the eval set.
+
+\textbf{Methods compared.} References: \emph{keep-all} and \emph{coverage-only} (removes every unit, so all needed units by
+construction). Rule-based: \emph{random 50\%} (seed 691), a \emph{keyword heuristic} (keep units mentioning error, errno,
+exit, abort, quote, \ldots), \emph{doc inputs} (FIND), \emph{doc inputs + heuristic}, and \emph{doc + random commands} (FIND
+plus the random-command witnesses, no LLM). LLM: \emph{LLM only}; \emph{doc + LLM} ($k = 3, 4, 5$; two models); \emph{doc +
+both models agree}; \emph{doc + LLM + random commands}; and \textbf{ProveIt} (\emph{doc + LLM + prove-it agent}). Chisel,
+RAZOR and LEADER were not run; our rules are simpler stand-ins, so no claim is made against those tools.
+
+% ---------------------------------------------------------------------------------------
+\section{Implementation and GitHub Source Code Walkthrough}
+\label{sec:impl}
+
+The repository holds about 3,300 lines of Python, shell and C on top of the pinned ChiselBench sources
+and uses only the Python standard library (the optional MCP server needs the \code{mcp} package and the figure script needs
+matplotlib). Table~\ref{tab:repo} lists the files in execution order. Each step reads the JSON files the previous step
+committed under \code{results/} and writes its own, so every step can be rerun and checked on its own. This section follows
+one program through them.
+
+\begin{table}[!t]
+\caption{Repository map (execution order)}
+\label{tab:repo}
+\centering\small
+\begin{tabularx}{\linewidth}{@{}P{0.36\linewidth}L@{}}
+\toprule
+File & Role \\
+\midrule
+\code{setup.sh} & Clones ChiselBench at commit 490ae19, copies the three merged sources and fixtures, applies the sort fix below \\
+\code{programs/<p>/spec.json}, \code{inputs/*.txt} & Feature spec; four input sets (bench, doc, eval, excl), one shell command per line with \code{\$BIN} \\
+\code{harness/cov.py}, \code{collect.py}, \code{faults.c}, \code{gcov\_crash.c} & Coverage builds, fault injection, per-set and per-eval-command coverage $\rightarrow$ \code{results/coverage/} \\
+\code{harness/units.py}, \code{labels.py} & Never-run code $\rightarrow$ units; needed/removable/unknown labels $\rightarrow$ \code{results/units/}, \code{results/labels/} \\
+\code{judge/judge.py}, \code{prompt.txt}, \code{run\_gemini.sh} & LLM judge: prompts, Gemini and mock (keyword rule, no key) backends, key rotation, logging, resume \\
+\code{agent/tools.py}, \code{prove.py}, \code{prompt\_prove.txt} & Checker, sandbox, per-command coverage; prove-it rounds: propose (LLM) and verify (rerun, no key) \\
+\code{agent/fuzz.py}, \code{selftest.py} & Random kept-feature commands (no LLM); checker vs.\ ground truth \\
+\code{harness/score.py}, \code{judge/stats.py}, \code{name\_traps.py}, \code{blind\_compare.py}, \code{analyze.py} & Scores, intervals and paired tests, removed-feature-trap and name-blind analyses, consistency and calibration \\
+\code{debloat.py}, \code{harness/rebuild.py} & The debloater: source-level removal, \code{-O2} build, size, own and held-out tests $\rightarrow$ \code{results/debloat/}; rebuild check of the estimate \\
+\code{agent/mcp\_server.py} & The same tools over the Model Context Protocol for interactive agents (no reported number uses it) \\
+\code{run\_all.sh}, \code{Dockerfile}, \code{report/src/} & Reproduces every result from the committed LLM replies; container with the pinned toolchain; report source and figure script \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Coverage harness} (\code{harness/cov.py}, \code{faults.c}, \code{gcov\_crash.c}, \code{collect.py}).
+\code{cov.build} compiles each program three times at \code{-O0 --coverage}: plain, linked with \code{faults.c} built with
+\code{-DMEMFAIL} (every \code{malloc}, \code{realloc} and \code{calloc} returns \code{NULL}), and with \code{-DFILEFAIL} (every
+stdio call fails), the failures of ChiselBench's \code{libmemwrap} and \code{libfilewrap}. Input lines prefixed \code{@mem} or
+\code{@file} run on the matching build. Every build also links \code{gcov\_crash.c}, which writes the counters on SIGSEGV,
+SIGABRT, SIGBUS, SIGFPE and SIGPIPE and, through \code{-Wl,--wrap=\_exit}, before \code{\_exit}. \code{run\_line} runs one
+input line in a fresh temporary directory holding the program's fixtures, with \code{\$BIN} bound to the binary;
+\code{read\_counts} sums the gcov line counts of the three builds, and \code{all\_executable\_lines} takes the executable lines
+and the function table from a build that never ran. \code{collect.py} runs the four input sets, and each eval command on its
+own (for threaded sort, both 15 times, keeping every line any run covers), and writes \code{results/coverage/<prog>.json} with \code{executable}, \code{functions} (name $\rightarrow$ start, end),
+\code{sets} (set $\rightarrow$ covered lines) and \code{eval\_tests} (command, exit code, covered lines), the per-test coverage
+behind TB.
+
+\textbf{Units and labels} (\code{harness/units.py}, \code{labels.py}). \code{units.py} assigns every executable line the
+bench set never ran to its enclosing function and emits a \code{function} unit when none of the function's lines ran,
+otherwise one \code{stretch} unit per maximal run of consecutive never-run lines. Units are numbered in source order
+(\code{sort-0249}) and stored as id, kind, function, lines, start and end. \code{labels.py} applies the rule below. For
+reachability it strips comments and string literals, builds a graph with an edge $f \rightarrow g$ whenever $g$'s name occurs
+in $f$'s body (calls and taken addresses, so function pointers count), and starts from \code{main} and every function named
+outside a function body, i.e.\ in a global initializer. Each label is stored with a short reason.
+\par\noindent\begin{minipage}{\linewidth}\small
+\begin{verbatim}
+# label rule (harness/labels.py), checked in order
+if lines & eval_coverage:      label = "needed"     # a kept feature ran it
+elif lines & excl_coverage:    label = "removable"  # only removed features ran it
+elif unit is a function and not reachable(unit.function): label = "removable"
+else:                          label = "unknown"    # not scored
+\end{verbatim}
+\end{minipage}\par\smallskip
+
+\textbf{LLM judge} (\code{judge/judge.py}, \code{prompt.txt}, \code{analyze.py}). \code{build\_prompt} fills
+\code{prompt.txt} with the program, the feature specification, the enclosing function from \code{function\_context} (unit
+lines marked \code{>>}, bench-executed lines marked \code{ran}, source line numbers) and the functions that reference it
+(\code{callers\_of}, from the same reference graph). \code{parse\_reply} takes the first JSON object in the reply; a missing
+or unknown decision becomes \code{invalid} and counts as keep. \code{KeyPool} rotates over the API keys: a key that receives
+HTTP 429 for a per-minute limit cools down for the delay the API returns, a key out of daily quota is retired, and when every
+key is retired the run saves and stops; rerunning resumes, skipping units that already have five samples. Each model gets
+three logs: \code{calls.jsonl} (every attempt with its status), \code{raw/<prog>.jsonl} (every answer with prompt, reply,
+reported model version, settings, latency and tokens) and \code{runs.jsonl} (command line, code and prompt hashes, Python
+and OS, key fingerprints). With \code{--blind}, the class \code{Blinder} renames the program's own functions and every
+identifier containing a removed-feature word to \code{f\_1}, \code{v\_1}, \ldots{} and drops comments, leaving string
+literals, the specification and the markers unchanged. A \code{mock} backend (keyword rule, no key) tests the pipeline and
+is ignored by scoring. \code{analyze.py} computes consistency, accuracy, calibration by stated confidence and failure
+categories.
+
+\textbf{Prove-it agent} (\code{agent/tools.py}, \code{prove.py}, \code{fuzz.py}, \code{selftest.py}).
+\code{check\_command} is the deterministic gate. \code{tokenize} splits a command, respecting quotes, into words and shell
+operators; every pipeline stage must start with \code{\$BIN} or one of 21 allowlisted helpers (\code{printf}, \code{seq},
+\code{cat}, \code{head}, \ldots); only \code{\$BIN} and \code{\$PWD} may be expanded and only locale variables may be set;
+and \code{\_path\_problem} rejects paths outside \code{\$PWD}. \code{check\_bin\_args} parses the arguments of every
+\code{\$BIN} call against the program's own option table as \code{getopt\_long} would and rejects, with a recorded reason,
+any option the spec removes. \code{run\_command} resets the counters, runs the command in the sandbox and returns the exit
+code, the output and the units whose lines ran. The sandbox is \code{unshare -rnm} (user, network and mount namespaces, no
+root): the root file system is bind-mounted read-only, the command's scratch directory and the coverage directory are
+remounted writable, \code{/tmp} is a private 256\,MB tmpfs, and the command has 10\,s. \code{prove.py propose} asks the LLM
+for up to three commands per target unit and saves the replies as \code{round<N>.json}; \code{verify} runs every command and
+saves each try (allowed or rejected and why, exit code, lines hit) in \code{verify<N>.json}, and \code{witnesses} collects the
+units any allowed command executed. \code{fuzz.py} draws 1,000 commands per program (seed 691) from kept options, generated
+inputs (duplicates, case, blanks, missing final newline, NUL bytes, UTF-8), error cases (missing file, directory,
+\code{/nonexistent}, \code{/dev/full}, bad numbers, invalid option) and the fault builds, under the same checker, and also
+records the needed units still deleted at budgets of 1 to 1,000 commands per program. \code{selftest.py} runs 41 checker
+cases, every eval and excl command, and a sandbox-escape attempt. \code{mcp\_server.py} exposes the same tools over the Model
+Context Protocol for interactive use; no reported number uses it.
+
+\textbf{Scoring, statistics and the rebuild check} (\code{harness/score.py}, \code{judge/stats.py}, \code{name\_traps.py},
+\code{blind\_compare.py}, \code{harness/rebuild.py}). In \code{score.py} every method is a function from a program's units to
+the set it removes (\code{coverage\_only}, \code{doc\_inputs}, \code{heuristic}, \code{llm\_method(model, use\_doc, k)},
+\code{agree\_method}, \code{evidence\_method(base, witnesses)}, \ldots), so a new method is one entry in \code{methods()}, and
+\code{score} turns a removed set into the metrics of Section~\ref{sec:problem}. \code{stats.py} adds Wilson intervals, exact
+McNemar tests on paired decisions and line-weighted metrics; \code{name\_traps.py} derives removed-feature words from each
+program's long-option table and applies Fisher's exact test; \code{blind\_compare.py} compares the normal and name-blind runs.
+\code{rebuild.py} checks the TB estimate: it traps every removed whole function, rebuilds, and runs each eval test on both
+binaries in the same directory.
+
+\textbf{Debloater} (\code{debloat.py}). \code{transform} edits a copy of the source line by line, so line numbers stay the
+same. For a removed function, \code{delete\_body} finds the body's braces and replaces the body with
+\code{\_\_builtin\_trap();}. For a removed block, \code{statement\_starts} selects the unit's lines that can begin a statement
+(the previous code line ends in \code{;}, \code{\{}, \code{\}} or \code{:}, and the line does not start with \code{else},
+\code{case}, a label, an operator or a preprocessor directive) and prefixes each with a trap; GCC treats the code after a
+trap as unreachable and drops it. \code{safe\_transform} compiles the result and undoes any unit whose edit breaks the build.
+\code{build} compiles the original and the debloated source with \code{-O2 -ffunction-sections -fdata-sections
+-Wl,--gc-sections} (plus the fault variants) and strips them; size is the \code{.text} section and the stripped file.
+\code{compare} runs the bench and eval sets on both binaries and lists every command whose exit code, stdout or stderr
+differs. \code{--all} writes one JSON file per method and \code{summary.md}.
+
+\textbf{Five bugs, found and fixed.} Each would have hidden or distorted exactly the code this project is about. (1) Every
+sort run segfaulted on 64-bit builds: sort calls \code{fopen} without a prototype, truncating the returned pointer;
+\code{setup.sh} adds the declaration. (2) Fault-injection runs lost all coverage because gcov's own malloc failed at exit;
+\code{faults.c} switches failures off in a destructor that runs before gcov's. (3) Runs ending in a write error lost coverage
+because \code{close\_stdout()} calls \code{\_exit()}; the build wraps \code{\_exit} to flush first. (4) The first sandbox let
+\code{mkdir -p /nonexistent/x} create a directory outside it, changing later runs; the random-command baseline exposed this,
+and the file system is now read-only for commands. (5) The first \code{verify} credited a command only with the unit it was
+written for; \code{sort -q t} still crashed after its target units were kept, because the path to \code{usage()} crosses
+other removed blocks. A unit executed by any allowed command is now kept, the rule the random baseline already used (both
+versions are documented in \code{results/agent/PROVENANCE.md}).
+
+\textbf{Logging and reproducibility.} Keys never reach a file; logs identify them only by a neutral label and
+\code{sha256(key)[:10]}. The LLM steps ran on a team member's laptop, which has API access; the checking steps are
+deterministic and rerun from the saved replies byte for byte without a key.
+
+% ---------------------------------------------------------------------------------------
+\section{Experimental Setup}
+\label{sec:setup}
+
+\begin{table}[!t]
+\caption{Programs, input sets, coverage (executable lines covered) and labels}
+\label{tab:programs}
+\centering\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+ & mkdir 5.2.1 & uniq 8.16 & sort 8.16 \\
+\midrule
+C source lines / executable lines & 5,134 / 1,738 & 7,374 / 2,167 & 14,665 / 7,418 \\
+bench (ChiselBench tests): commands / lines covered & 13 / 521 & 16 / 453 & 135 / 970 \\
+doc (man-page examples): commands / lines covered & 6 / 386 & 6 / 457 & 6 / 943 \\
+eval (held out, kept features): commands / lines covered & 81 / 856 & 62 / 912 & 51 / 1,272 \\
+excl (removed features): commands / lines covered & 10 / 574 & 17 / 1,033 & 39 / 3,069 \\
+Units (whole functions) / never-run lines & 184 (19) / 1,217 & 113 (40) / 1,714 & 327 (168) / 6,448 \\
+Labels: needed / removable / unknown & 56 / 9 / 119 & 41 / 25 / 47 & 55 / 159 / 113 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Benchmark and workloads.} Table~\ref{tab:programs} summarizes the programs and input sets: the ``merged''
+single-file sources of mkdir 5.2.1, uniq 8.16 and sort 8.16 from ChiselBench commit 490ae19, unchanged except for the
+\code{fopen} prototype. The bench set is ChiselBench's own test commands (for sort, each of its 27 AFL-derived input files
+with each kept option). We wrote the other three sets. The doc set has six commands per program taken from the man page's
+description of kept features. The eval set uses every kept option alone and combined, empty, duplicate and
+missing-final-newline inputs, a UTF-8 locale, large inputs (up to 600,000 lines for sort), invalid options and operands, bad
+numbers, missing files and directories, writes to \code{/dev/full}, and runs on the two fault builds. The excl set uses each
+removed option. The 624 units cover 9,379 of 11,323 executable lines (82.8\%).
+
+\textbf{Methods and parameters.} The methods are those of Section~\ref{sec:method}. Judge: temperature 1.0, 5 samples per
+unit, $k \in \{3, 4, 5\}$ ($k = 3$ by default), one prompt template (SHA-1 \code{889fb13}). Agent: temperature 0, one reply
+per unit per round, up to 3 commands, 2 rounds, 177 target units in round 1 and 174 in round 2. Random baselines: seed 691;
+1,000 commands per program, plus budgets of 1 to 1,000. Command timeout 10\,s.
+
+\textbf{Metrics and statistics.} ND, RR, precision, TB and size as defined in Section~\ref{sec:problem}, with 95\% Wilson
+intervals; exact two-sided McNemar tests between methods on the same units; two-sided Fisher exact tests for the name-trap
+tables. Reported $p$-values are not corrected for multiple comparisons.
+
+\textbf{Hardware and software.} Harness and debloater: Ubuntu 24.04.5, x86\_64, 2 vCPUs, gcc/gcov 13.3.0, Python 3.13; the
+repository's Docker image (Ubuntu 24.04, gcc/gcov 13.3.0, Python 3.12.3) reproduces the results. LLM steps: a team member's
+MacBook (macOS 26.3, arm64, Python 3.9.6, as recorded in \code{runs.jsonl}) calling the Gemini API free tier with several keys
+in rotation. Judge: \code{gemini-3.5-flash-lite} (main) and \code{gemini-3.1-flash-lite}, 2026-11-29 (2,680 answers logged for
+\code{gemini-3.5-flash-lite}). Prove-it agent: \code{gemini-3.5-flash-lite}, 2026-11-30 (177 + 174 replies). All LLM runs
+together made 7,956 API attempts (6,352 successful) with about 13.9M input and 0.34M output tokens.
+
+\textbf{Measurement procedure.} Every command runs in a fresh temporary directory with \code{TMPDIR=/tmp} on 2 CPUs; coverage
+is the sum of gcov counts over the three builds, and labels come from the eval and excl coverage of the same run. TB is first
+estimated from per-test coverage, then measured by running original and debloated binaries on each command in identical fresh
+directories and comparing exit code, stdout and stderr. Size is the \code{.text} section and the stripped file of the
+\code{-O2} build. Scores use five judge samples per unit; every answer, including 16 extra answers not used, is in the
+logs (\code{results/judge/PROVENANCE.md}).
+
+\textbf{Reproduction.} \code{./run\_all.sh} (about 3 minutes, no API key) reproduces coverage, labels, scores, statistics,
+the agent's verification, the random baseline and the debloater from the committed LLM replies; it fixes \code{TMPDIR} and
+2 CPUs, on which sort's coverage depends (every script sets both itself, too). \code{./run\_gemini.sh} and \code{./run\_gemini.sh prove N} rerun the LLM steps.
+Table~\ref{tab:repro} maps each table and figure to its command. A single run of sort's eval set misses two needed
+merge-queue units in some runs, so we take the union of 15; every label and count has matched since, and only a few
+covered sort lines vary (1,272 or 1,274 eval lines in Table~\ref{tab:programs}; README Section 5).
+
+\begin{table}[!t]
+\caption{How to reproduce each table and figure (all but the figures run by \code{./run\_all.sh})}
+\label{tab:repro}
+\centering\small
+\begin{tabularx}{\linewidth}{@{}P{0.30\linewidth}P{0.36\linewidth}L@{}}
+\toprule
+Result & Command & Output \\
+\midrule
+Tables~\ref{tab:examples} and~\ref{tab:programs} & \code{harness/collect.py}, \code{units.py}, \code{labels.py} & \code{results/coverage/}, \code{units/}, \code{labels/} \\
+Table~\ref{tab:methods}; O1 and O3 intervals and tests & \code{harness/score.py}, \code{judge/stats.py} & \code{results/scores.md}, \code{stats.md} \\
+Table~\ref{tab:debloat} & \code{debloat.py --all} & \code{results/debloat/summary.md} \\
+Table~\ref{tab:traps}; name-blind rerun & \code{judge/name\_traps.py}, \code{judge/blind\_compare.py} & \code{results/name\_traps.md}, \code{blind.md} \\
+Consistency, calibration (O3) & \code{judge/analyze.py} & \code{results/judge/<model>/analysis.md} \\
+Agent, random baseline, self-test (O4) & \code{agent/prove.py verify}, \code{fuzz.py}, \code{selftest.py} & \code{results/agent/} \\
+Figs.~\ref{fig:arch}--\ref{fig:tradeoff} & \code{report/src/make\_figures.py} (matplotlib) & \code{report/src/fig1.png}--\code{fig3.png} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ---------------------------------------------------------------------------------------
+\section{Results and Implications}
+\label{sec:results}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.8\linewidth]{fig2.png}
+\caption{The debloated programs (Table~\ref{tab:debloat}): needed units deleted (labeled units), held-out tests whose
+result changed in the real rebuild, and reduction in machine code (\code{.text} bytes, mkdir + uniq + sort).}
+\label{fig:results}
+\end{figure}
+
+\begin{table}[!t]
+\caption{Main methods (all 19 are in \code{results/scores.md}), three programs, labeled units. Brackets: 95\% Wilson
+interval. Tests broken: held-out commands that would execute a removed line (per-test coverage)}
+\label{tab:methods}
+\centering\small
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Method & Needed deleted [95\% CI] & Removable removed & Precision & Tests broken \\
+\midrule
+Keep-all (reference) & 0/152 (0.0\%) [0--2\%] & 0/193 (0.0\%) & n/a & 0/194 \\
+Coverage-only (reference) & 152/152 (100.0\%) [98--100\%] & 193/193 (100.0\%) & 56\% & 130/194 \\
+Random 50\% (seed 691) & 81/152 (53.3\%) [45--61\%] & 94/193 (48.7\%) & 54\% & 108/194 \\
+Keyword heuristic & 122/152 (80.3\%) [73--86\%] & 151/193 (78.2\%) & 55\% & 119/194 \\
+Doc inputs (FIND) & 134/152 (88.2\%) [82--92\%] & 193/193 (100.0\%) & 59\% & 105/194 \\
+Doc + random commands (no LLM) & 55/152 (36.2\%) [29--44\%] & 191/193 (99.0\%) & 78\% & 34/194 \\
+LLM only, Gemini 3.5 Flash-Lite & 24/152 (15.8\%) [11--22\%] & 155/193 (80.3\%) & 87\% & 20/194 \\
+Doc + Gemini 3.1 Flash-Lite (3/5) & 28/152 (18.4\%) [13--25\%] & 159/193 (82.4\%) & 85\% & 31/194 \\
+Doc + Gemini 3.5 Flash-Lite (3/5) & 22/152 (14.5\%) [10--21\%] & 155/193 (80.3\%) & 88\% & 15/194 \\
+Doc + Gemini 3.5 Flash-Lite (5/5) & 17/152 (11.2\%) [7--17\%] & 145/193 (75.1\%) & 90\% & 15/194 \\
+Doc + both models agree & 17/152 (11.2\%) [7--17\%] & 150/193 (77.7\%) & 90\% & 15/194 \\
+Doc + 3.5 Flash-Lite + random commands & 11/152 (7.2\%) [4--12\%] & 153/193 (79.3\%) & 93\% & 10/194 \\
+\textbf{ProveIt}: doc + 3.5 Flash-Lite + prove-it & \textbf{11/152 (7.2\%) [4--12\%]} & 155/193 (80.3\%) & 93\% & 10/194 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.84\linewidth]{fig3.png}
+\caption{(a) All 19 methods in \code{results/scores.json}, as \% of the 152 needed and 193 removable units (grey: other
+judge thresholds, models and combinations); top left is best. (b) Needed units the doc + LLM judge still deletes when
+random commands supply the evidence (\code{results/agent/fuzz\_budget.json}), against the LLM agent's 15 commands.}
+\label{fig:tradeoff}
+\end{figure}
+
+\textbf{O1: the LLM judge avoids most of the damage} (Table~\ref{tab:methods}, Fig.~\ref{fig:tradeoff}a). Against the documentation-input baseline
+(134 of 152 needed units deleted), Gemini 3.5 Flash-Lite deletes 22 (14.5\%, 95\% CI 10--21\%) while still removing 155 of
+193 removable units. The keyword heuristic is no better than random. The two Gemini models do not differ significantly in
+needed units deleted (22 vs.\ 28; McNemar $p = 0.21$), although weighted by size the older model deletes 67\% of needed
+lines against 17\%. Random commands alone (no LLM) still delete 55 needed units: evidence is not a substitute for the judge.
+
+\begin{table}[!t]
+\caption{The debloater, real rebuilds (mkdir + uniq + sort). Own tests: the bench set (must not change). Held-out: the eval
+set, incl.\ fault-injection builds. One needed sort unit could not be edited and was kept, so doc inputs delete 133 here
+vs.\ 134 in Table~\ref{tab:methods}}
+\label{tab:debloat}
+\centering\small
+\begin{tabularx}{\linewidth}{@{}P{0.17\linewidth}P{0.08\linewidth}P{0.12\linewidth}LP{0.17\linewidth}P{0.07\linewidth}P{0.07\linewidth}@{}}
+\toprule
+Method & Needed deleted & Units removed (fns / blocks) & \code{.text} bytes & Stripped file bytes & Own tests changed & Held-out broken \\
+\midrule
+Doc inputs only & 133 & 602 (227 / 375) & 87,862 $\rightarrow$ 14,534 ($-$83.5\%) & 179,336 $\rightarrow$ 72,352 & 0/164 & 106/194 \\
+Doc + LLM judge & 22 & 210 (109 / 101) & 87,862 $\rightarrow$ 32,934 ($-$62.5\%) & 179,336 $\rightarrow$ 97,048 & 0/164 & 16/194 \\
+\textbf{ProveIt} (+ prove it) & \textbf{11} & 199 (103 / 96) & 87,862 $\rightarrow$ 34,406 ($-$60.8\%) & 179,336 $\rightarrow$ 105,240 & 0/164 & \textbf{11/194} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{O2: the rebuilt programs confirm it.} Table~\ref{tab:debloat} and Fig.~\ref{fig:results} delete the code for real.
+Removing everything documentation examples miss makes the programs 83.5\% smaller but breaks 106 of 194 held-out tests. With
+the LLM judge, 62.5\% smaller with 16 broken. The benchmark's own 164 tests never change in any build, so the source edits do
+not disturb code that runs. Real and estimated breakage agree closely (16 real vs.\ 15 estimated for the judge; 11 vs.\ 10
+for ProveIt). Sizes differ by program: sort, where most options are removed, shrinks most.
+
+\textbf{O4: execution evidence halves the damage.} With the agent's evidence, ProveIt deletes 11 needed units instead of 22
+(95\% CI 4--12\%) and breaks 11 held-out tests instead of 16, still removes every removable unit the judge removed
+(155/193), and gives up only 1.7 points of size.
+
+\textbf{What the agent does.} The agent itself is weak. In round 1 it returned no commands for 150 of 177 units, usually
+restating the judge's reason (for \code{version\_etc\_va}: ``only used for \code{--version} output''); round 2 still left
+157 of 174 empty. Of 52 commands proposed in both rounds, 37 were rejected, 35 of them for using a removed option: asked to
+prove code is needed, the model often ``proves'' it with the very feature being removed. All 5 target witnesses are
+invalid-option or extra-operand commands that reach the usage path, and the 15 allowed commands together execute 27 needed
+units and 0 removable units.
+
+\textbf{Against random commands} (Fig.~\ref{fig:tradeoff}b). Random kept-feature commands reach every unit the agent
+reaches and give the same 11 needed units deleted; at an equal budget of 15 executed commands random testing still deletes 18, and it needs about 60 to
+match the agent. Random commands cost milliseconds while the agent needed 351 LLM replies, so on programs this small the
+evidence, not the LLM that writes it, is what halves the damage; the agent's advantage is only the number of executions.
+
+\textbf{Checker self-test.} With no LLM involved, the checker accepts 192 of 194 eval commands (two use a shell loop or
+\code{su}, which the rules forbid), which reach exactly the 152 needed units, and rejects 66 of 66 excl commands.
+\textbf{Label errors found.} Random commands also reach 2 units labeled removable (mkdir's invalid-option path, which our
+unit boundaries lump with \code{-v} and \code{--help} code and our eval set never tests) and 13 unknown units; we report
+these instead of changing the frozen labels.
+
+\textbf{O3: confidence is not a safety signal.} The five judge samples agree on 92\% of units, yet the majority answer is
+right on 82\% of labeled units. The model reports confidence ${\geq}\,0.9$ on 337 of 345 labeled units, including all 24
+needed units its majority answer would remove, and never answered ``uncertain''. Requiring 5 of 5 votes deletes 17 instead of 22 needed units
+($p = 0.06$) but removes significantly less removable code ($p = 0.002$); two models agreeing is not significantly better
+($p = 0.06$). Neither confidence nor the uncertain option, both in our proposal, works as a safety switch (a negative result);
+executed evidence does.
+
+\textbf{The removed-feature trap.} The 11 needed units ProveIt still deletes (the 3.5 Flash-Lite judge at $k = 3$ deletes all
+of them as well; Gemini 3.1 Flash-Lite deletes 7) share one pattern. Month and locale comparison (\code{struct\_month\_cmp},
+\code{strcoll\_loop}, \code{inittables}) is deleted as part of \code{-M} (``compares month names for the month-sort (-M)
+feature, which is explicitly listed for removal''), but plain sort uses it in a UTF-8 locale; the merge queue and thread code
+(\code{compare\_nodes}, \code{queue\_pop}, \code{sortlines\_thread}) as part of \code{-m} and \code{--parallel}, but plain sort
+uses it on 200,000 lines; the rest are reached only by \code{sort -- t} and \code{uniq -f 1x}. The agent declined these; the
+random generator never uses large inputs or a locale (we did not tune it after seeing this). To measure the pattern without
+choosing words by hand, \code{name\_traps.py} takes each program's option table, keeps the options the spec removes and splits
+their names into words (e.g., merge, month, help). Table~\ref{tab:traps} compares needed units whose code mentions one of
+these words with those that do not.
+
+\begin{table}[!t]
+\caption{Needed units deleted by the judge (Gemini 3.5 Flash-Lite), by whether the unit's code mentions a removed feature's
+name (two-sided Fisher exact test). mkdir has no needed unit that mentions one}
+\label{tab:traps}
+\centering\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Program & Mentions a removed feature & Does not & $p$ \\
+\midrule
+uniq & 2/3 & 2/38 & 0.021 \\
+sort & 13/18 & 7/37 & $2\times10^{-4}$ \\
+All three (3.5 Flash-Lite) & 15/21 (71\%) & 9/131 (7\%) & $2\times10^{-10}$ \\
+All three (3.1 Flash-Lite) & 16/21 & 13/131 & $5\times10^{-10}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{It is not the names.} We reran the judge on all 345 labeled units with every program-defined function and every
+identifier containing a removed feature's name renamed (e.g., \code{merge} $\rightarrow$ \code{f\_223}) and comments removed
+(\code{judge.py --blind}; majority of 3 samples). Deletions of needed code that mentions a removed feature did not fall:
+15/21 with names, 15/21 without ($p = 1.00$). For the renamed \code{merge} the model still answers that \code{f\_223}
+``handles multi-way merging of temporary sort files \ldots\ part of the removed features''. Without names it removes slightly
+more code overall (removable 154 $\rightarrow$ 166 of 193, $p = 0.036$; other needed units 9 $\rightarrow$ 15). The trap is
+semantic: the model recognizes what code does and maps it to a removed option, missing that a kept feature reuses it.
+
+\textbf{Implications.} An LLM judge is a large, cheap safety gain over coverage-based debloating, but should not be trusted
+alone where kept and removed features share code, and its confidence cannot say when. Executed evidence halves the remaining
+damage at little cost in size; here random testing supplies it as well as the LLM does.
+
+% ---------------------------------------------------------------------------------------
+\section{Limitations and Conclusion}
+\label{sec:limits}
+
+\begin{itemize}
+\item \textbf{Labels.} 279 of 624 units (45\%) have no label. Removable labels mean only that our eval set never reached the
+code; we found 2 such errors in mkdir (Section~\ref{sec:results}). Specs and held-out sets were written by our team with an
+AI coding assistant, the same people who built the method. The team hand-checked a sample of the labels against the source
+and executions and found them correct (informal; no Cohen's $\kappa$).
+\item \textbf{Agent and evidence.} One prompt per step, two small Gemini models. Round 2 was designed after round 1.
+Temperature 0 makes replies repeatable in practice but not guaranteed; the committed replies are the record, and their
+verification reruns exactly. Random testing matches the agent here.
+\item \textbf{Debloater.} Removed blocks are disabled with traps and deleted by the compiler rather than cut from the text;
+2 to 4 units per method could not be edited and were kept. Size is \code{.text} and file size at \code{-O2}; no security or
+performance measurement. Three small coreutils programs.
+\item \textbf{Not done from the proposal.} The fuzzer-driven coverage loop was dropped after proposal feedback on scope (our
+random-command baseline is a small stand-in). Chisel, RAZOR and LEADER were not run for comparison.
+\end{itemize}
+
+\textbf{Conclusion.} Grading every keep-or-remove decision shows that an LLM given a plain feature list avoids most of the
+needed-code deletion of coverage-based debloating (14\% vs.\ 100\%), but its failures are systematic, confident and
+semantic. ProveIt turns this into a safer debloater by letting code go only when no kept-feature command executes it: 11
+needed units deleted instead of 22, 11 held-out tests broken, 60.8\% less machine code. \textbf{Future work:} larger
+programs where random inputs fail, an agent that reasons about indirect paths, a formal label check with two raters (Cohen's
+$\kappa$), and more ChiselBench programs.
+
+% ---------------------------------------------------------------------------------------
+\section*{Team Contributions}
+
+Table~\ref{tab:team} lists each member's responsibilities and repository parts; the code was written with an AI coding
+assistant under the team's direction (see Use of AI).
+
+\begin{table}[!h]
+\caption{Team contributions}
+\label{tab:team}
+\centering\small
+\begin{tabularx}{\linewidth}{@{}P{0.13\linewidth}LP{0.25\linewidth}@{}}
+\toprule
+Member & Responsibilities & Repository \\
+\midrule
+Mahesh Kandula & \textbf{Benchmark, coverage and ground truth.} Prepared ChiselBench (mkdir, uniq, sort), the
+keep/remove feature specifications, the benchmark, documentation, held-out and excluded-feature test sets, gcov coverage with
+malloc and I/O fault injection, splitting never-run code into units, the needed/removable/unknown labels, and the
+coverage-only, random and error-handling heuristic baselines.
+& \code{setup.sh}, \code{programs/}, \code{harness/cov.py}, \code{faults.c}, \code{collect.py}, \code{units.py},
+\code{labels.py}, baselines in \code{score.py} \\
+\addlinespace
+Sisnu Sivakumar & \textbf{LLM classification and statistics.} The feature-membership prompt, the Gemini
+integration and two-model comparison, keep/remove/uncertain decisions with five samples per unit and 3/5, 4/5, 5/5 voting
+thresholds, the precision, needed-deletion and code-reduction metrics, Wilson intervals with McNemar and Fisher tests, the
+name-blind and name-trap ablations, consistency and calibration analysis, and the result tables and figures.
+& \code{judge/} (\code{judge.py}, \code{prompt.txt}, \code{analyze.py}, \code{stats.py}, \code{name\_traps.py},
+\code{blind\_compare.py}), \code{report/src/make\_figures.py} \\
+\addlinespace
+Sravya Atche & \textbf{Agentic verification, debloating and integration.} The ProveIt agent (LLM-proposed
+execution witnesses), the sandboxed witness checker and its self-test, the random-command baseline, the debloater (source
+transformation, rebuild, held-out tests, \code{.text} size) and the integrated pipeline.
+& \code{agent/}, \code{debloat.py}, \code{harness/rebuild.py}, \code{run\_all.sh}, \code{run\_gemini.sh} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section*{Use of AI}
+
+An AI coding assistant (Claude) wrote most of the harness, agent, debloater and analysis scripts under the team's direction;
+the team ran the LLM experiments, reviewed the code and results, and checked each number against the committed result
+files. The Gemini models are the object of study, not authors.
+
+% ---------------------------------------------------------------------------------------
+\begin{thebibliography}{10}
+
+\bibitem{heo2018chisel}
+K.~Heo, W.~Lee, P.~Pashakhanloo, and M.~Naik, ``Effective program debloating via reinforcement learning,'' in \emph{Proc.
+ACM SIGSAC Conf. Computer and Communications Security (CCS)}, 2018.
+
+\bibitem{qian2019razor}
+C.~Qian, H.~Hu, M.~Alharthi, P.~H. Chung, T.~Kim, and W.~Lee, ``RAZOR: A framework for post-deployment software
+debloating,'' in \emph{Proc. USENIX Security Symp.}, 2019.
+
+\bibitem{bilal2026revisiting}
+M.~Bilal, M.~Ali, M.~Kumar, F.~Zaffar, F.~Shaon, A.~Gehani, and S.~Rahaman, ``Revisiting code debloating with ground
+truth-based evaluation,'' arXiv:2604.17717, 2026.
+
+\bibitem{lin2025leader}
+B.~Lin, S.~Wang, Y.~Qin, L.~Chen, and X.~Mao, ``Large language models-aided program debloating,'' arXiv:2503.08969, 2025.
+
+\bibitem{chiselbench}
+ChiselBench. [Online]. Available: \url{https://github.com/aspire-project/chiselbench} (commit 490ae19)
+
+\bibitem{razzaq2019feature}
+A.~Razzaq, A.~Wasala, C.~Exton, and J.~Buckley, ``The state of empirical evaluation in static feature location,''
+\emph{ACM Trans. Softw. Eng. Methodol.}, 2019.
+
+\bibitem{gao2022identifiers}
+S.~Gao, C.~Gao, C.~Wang, J.~Sun, D.~Lo, and Y.~Yu, ``Two sides of the same coin: Exploiting the impact of identifiers in
+neural code comprehension,'' arXiv:2207.11104, 2022.
+
+\bibitem{le2025names}
+C.~C. Le, M.~V.~T. Pham, C.~D. Van, H.~N. Phan, H.~N. Phan, and T.~N. Nguyen, ``When names disappear: Revealing what LLMs
+actually understand about code,'' arXiv:2510.03178, 2025.
+
+\bibitem{kadavath2022know}
+S.~Kadavath \emph{et al.}, ``Language models (mostly) know what they know,'' arXiv:2207.05221, 2022.
+
+\bibitem{gcov}
+GCC documentation, ``gcov---a test coverage program.'' [Online]. Available:
+\url{https://gcc.gnu.org/onlinedocs/gcc/Gcov.html}
+
+\end{thebibliography}
+
+\end{document}

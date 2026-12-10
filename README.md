@@ -37,6 +37,7 @@ The debloated programs, rebuilt and tested (`results/debloat/summary.md`; report
 | Item | Value |
 |---|---|
 | This repository | branch `main` (the only branch); its latest commit is the version the report describes |
+| Report | [`report/Final_Report.pdf`](report/Final_Report.pdf); LaTeX source and figure script in `report/src/` |
 | Benchmark | [ChiselBench](https://github.com/aspire-project/chiselbench), pinned to commit `490ae19d7f9cd49185e6fd70541785ad78a82dc5` (fetched by `setup.sh`) |
 | Programs | mkdir 5.2.1, uniq 8.16, sort 8.16 (ChiselBench "merged" single-file sources) |
 | Results | everything under `results/` is committed, so every table can be checked without rerunning |
@@ -79,6 +80,7 @@ agent/mcp_server.py     the same tools as an MCP server (interactive use only; s
 debloat.py              the debloater: remove code, build -O2, measure size, rerun tests -> results/debloat/
 run_all.sh              reproduces every result from the committed LLM replies
 run_gemini.sh           runs the LLM steps (judge, name-blind run, prove-it rounds) with Gemini
+report/src/             report.tex, fig1.png to fig3.png and make_figures.py (draws the figures from results/)
 ```
 
 Execution path for one program:
@@ -129,7 +131,7 @@ The committed results were produced on Ubuntu 24.04.5 LTS, x86_64, 2 vCPUs, gcc/
 | Dependency | Notes |
 |---|---|
 | gcc / gcov 13.3 | other versions number never-run lines differently |
-| Python 3.12 or 3.13 | standard library only; optional extra: `mcp>=2.3` for the MCP server (install it in a virtual environment, `python3 -m venv .venv && .venv/bin/pip install ...`; on Ubuntu 24.04 a plain `pip install` is refused) |
+| Python 3.12 or 3.13 | standard library only; optional extras: `mcp>=2.3` for the MCP server, `matplotlib` to redraw the figures (install them in a virtual environment, `python3 -m venv .venv && .venv/bin/pip install ...`; on Ubuntu 24.04 a plain `pip install` is refused) |
 | util-linux (`unshare`, `taskset`) | the agent sandbox needs unprivileged user namespaces; verify refuses to run without them |
 | bash, coreutils, git | |
 | Gemini API key | only to re-ask the LLM; reproduction uses the committed replies |
@@ -209,6 +211,8 @@ The report gives the same map in Table V.
 | Label examples (Table II) | read from the files above | `results/labels/<prog>.json`, `results/units/<prog>.json` |
 | Main methods (Table VI; all 19 in the output) | `python3 harness/score.py` | `results/scores.md` |
 | Debloater: real rebuilds, size, tests (Table VII) | `python3 debloat.py --all` | `results/debloat/summary.md`, `results/debloat/<method>.json` |
+| Figures 1 to 3 (Fig. 2 plots Table VII, Fig. 3 plots `results/scores.json` and `results/agent/fuzz_budget.json`) | `python3 report/src/make_figures.py` (needs `matplotlib`, see section 3; not run by `run_all.sh`) | `report/src/fig1.png`, `fig2.png`, `fig3.png` |
+| Report PDF | in `report/src/`: `pdflatex report.tex` twice | `report/src/report.pdf` (committed as `report/Final_Report.pdf`) |
 | Name trap (Table VIII) | `python3 judge/name_traps.py` | `results/name_traps.md` |
 | 95% intervals, paired tests | `python3 judge/stats.py` | `results/stats.md` |
 | Name-blind ablation | `./run_gemini.sh blind`, then `python3 judge/blind_compare.py gemini-3.5-flash-lite 3` | `results/judge/<model>-blind/`, `results/blind.md` |
@@ -276,7 +280,7 @@ the source and executions and found them correct (informal; no Cohen's κ).
 | Member | Area | Responsibilities | Repository |
 |---|---|---|---|
 | Mahesh Kandula | Benchmark, coverage and ground truth | ChiselBench preparation (mkdir, uniq, sort); keep/remove feature specifications; benchmark, documentation, held-out and excluded-feature test sets; gcc/gcov instrumentation; malloc and I/O fault injection; splitting never-run code into units; needed/removable/unknown labels; coverage-only, random and error-handling heuristic baselines | `setup.sh`, `programs/`, `harness/cov.py`, `harness/faults.c`, `harness/gcov_crash.c`, `harness/collect.py`, `harness/units.py`, `harness/labels.py`, baselines in `harness/score.py` |
-| Sisnu Sivakumar | LLM classification and statistics | feature-membership prompt; Gemini API integration and two-model comparison; keep/remove/uncertain decisions, five samples per unit; 3/5, 4/5 and 5/5 voting thresholds; precision, needed units deleted, code reduction; Wilson intervals, McNemar and Fisher tests; name-blind and name-trap ablations; consistency and calibration analysis; result tables and figures | `judge/` (`judge.py`, `prompt.txt`, `analyze.py`, `stats.py`, `name_traps.py`, `blind_compare.py`, `quota_gemini.py`), LLM methods in `harness/score.py` |
+| Sisnu Sivakumar | LLM classification and statistics | feature-membership prompt; Gemini API integration and two-model comparison; keep/remove/uncertain decisions, five samples per unit; 3/5, 4/5 and 5/5 voting thresholds; precision, needed units deleted, code reduction; Wilson intervals, McNemar and Fisher tests; name-blind and name-trap ablations; consistency and calibration analysis; result tables and figures | `judge/` (`judge.py`, `prompt.txt`, `analyze.py`, `stats.py`, `name_traps.py`, `blind_compare.py`, `quota_gemini.py`), LLM methods in `harness/score.py`, `report/src/make_figures.py` |
 | Sravya Atche | Agentic verification, debloating and integration | ProveIt agent (LLM-proposed execution witnesses); sandboxed witness checker and its self-test; random-command baseline; source transformation, rebuild, held-out tests and machine-code size; MCP server; integration of all components into one pipeline | `agent/`, `debloat.py`, `harness/rebuild.py`, `run_all.sh`, `run_gemini.sh` |
 
 The development history was committed under a shared group identity; the table above is

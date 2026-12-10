@@ -12,5 +12,9 @@ __pycache__/
 .env
 
 # local outputs
+report/src/*.aux
+report/src/*.log
+report/src/*.out
+report/src/report.pdf
 results/judge/mock/
 results-rerun/
